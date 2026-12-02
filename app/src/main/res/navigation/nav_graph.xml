@@ -54,6 +54,26 @@
         tools:layout="@layout/fragment_progreso" />
 
     <fragment
+        android:id="@+id/podioFragment"
+        android:name="com.itsoeh.sbsc.buti.progreso.PodioFragment"
+        android:label="Podio"
+        tools:layout="@layout/fragment_podio" />
+
+    <!-- Tienda de diamantes -->
+    <fragment
+        android:id="@+id/tiendaFragment"
+        android:name="com.itsoeh.sbsc.buti.perfil.TiendaFragment"
+        android:label="Tienda"
+        tools:layout="@layout/fragment_tienda" />
+
+    <!-- Comunidad: fotos de los usuarios (revisadas por el admin) -->
+    <fragment
+        android:id="@+id/comunidadFragment"
+        android:name="com.itsoeh.sbsc.buti.comunidad.ComunidadFragment"
+        android:label="Comunidad"
+        tools:layout="@layout/fragment_comunidad" />
+
+    <fragment
         android:id="@+id/editarPerfilFragment"
         android:name="com.itsoeh.sbsc.buti.perfil.EditarPerfilFragment"
         android:label="Editar perfil"
@@ -106,6 +126,24 @@
         android:name="com.itsoeh.sbsc.buti.juegos.DiferenciasFragment"
         android:label="Encuentra las diferencias"
         tools:layout="@layout/fragment_diferencias" />
+
+    <fragment
+        android:id="@+id/contraRelojFragment"
+        android:name="com.itsoeh.sbsc.buti.juegos.ContraRelojFragment"
+        android:label="Contra reloj"
+        tools:layout="@layout/fragment_contra_reloj" />
+
+    <fragment
+        android:id="@+id/sopaLetrasFragment"
+        android:name="com.itsoeh.sbsc.buti.juegos.SopaLetrasFragment"
+        android:label="Sopa de letras"
+        tools:layout="@layout/fragment_sopa_letras" />
+
+    <fragment
+        android:id="@+id/dueloFragment"
+        android:name="com.itsoeh.sbsc.buti.juegos.DueloFragment"
+        android:label="Duelo"
+        tools:layout="@layout/fragment_duelo" />
 
     <!-- Acerca de -->
     <fragment

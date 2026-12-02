@@ -39,6 +39,7 @@ public class GoogleOnboardingActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_google_onboarding);
+        PantallaButi.centrarActividad(this);   // tablets
 
         usuario = FirebaseAuth.getInstance().getCurrentUser();
 
@@ -66,17 +67,17 @@ public class GoogleOnboardingActivity extends AppCompatActivity {
         // Nombre e iniciales reales de la cuenta de Google.
         nombre = usuario.getDisplayName();
         if (TextUtils.isEmpty(nombre)) {
-            nombre = "Usuario";
+            nombre = getString(R.string.t_usuario);
         }
 
         String primerNombre = nombre.trim().split("\\s+")[0];
         String iniciales = obtenerIniciales(nombre);
 
         ((TextView) findViewById(R.id.txtInicialesPaso3)).setText(iniciales);
-        ((TextView) findViewById(R.id.txtSaludoPaso3)).setText("¡Ya casi, " + primerNombre + "!");
+        ((TextView) findViewById(R.id.txtSaludoPaso3)).setText(getString(R.string.onb_ya_casi, primerNombre));
 
         ((TextView) findViewById(R.id.txtInicialesPaso4)).setText(iniciales);
-        ((TextView) findViewById(R.id.txtSaludoPaso4)).setText("¡Te damos la bienvenida, " + primerNombre + "!");
+        ((TextView) findViewById(R.id.txtSaludoPaso4)).setText(getString(R.string.onb_bienvenida, primerNombre));
 
         // Paso 3 -> Guardar motivo y datos del usuario
         btnContinuarMotivo.setOnClickListener(v -> {
@@ -84,7 +85,7 @@ public class GoogleOnboardingActivity extends AppCompatActivity {
             int seleccion = rgMotivoAprendizaje.getCheckedRadioButtonId();
 
             if (seleccion == -1) {
-                ButiAviso.mostrar(this, "Elige una opción para continuar.", ButiAviso.Tipo.INFO);
+                ButiAviso.mostrar(this, getString(R.string.t_elige_una_opcion_para_continuar), ButiAviso.Tipo.INFO);
                 return;
             }
 
@@ -140,10 +141,10 @@ public class GoogleOnboardingActivity extends AppCompatActivity {
                     } else {
 
                         android.util.Log.e("GoogleOnboarding",
-                                "No se pudo guardar el usuario", task.getException());
+                                getString(R.string.t_no_se_pudo_guardar_el_usuario), task.getException());
 
                         ButiAviso.mostrar(this,
-                                "No pudimos guardar tus datos. Revisa tu internet e inténtalo de nuevo.",
+                                getString(R.string.t_no_pudimos_guardar_tus_datos_revisa_tu_i),
                                 ButiAviso.Tipo.ERROR);
                     }
                 });

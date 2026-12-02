@@ -28,7 +28,7 @@
             android:layout_height="44dp"
             android:background="@drawable/bg_boton_volver"
             android:clickable="true"
-            android:contentDescription="Regresar"
+            android:contentDescription="@string/t_regresar"
             android:focusable="true"
             android:padding="11dp"
             android:scaleType="fitCenter"
@@ -45,7 +45,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:letterSpacing="0.1"
-                android:text="MEMORAMA"
+                android:text="@string/t_memorama"
                 android:textColor="@color/buti_titulo"
                 android:textSize="22sp"
                 android:textStyle="bold" />
@@ -53,7 +53,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Encuentra todas las parejas"
+                android:text="@string/t_encuentra_todas_las_parejas"
                 android:textColor="@color/buti_texto_secundario"
                 android:textSize="12sp" />
 
@@ -62,7 +62,7 @@
         <ImageView
             android:layout_width="44dp"
             android:layout_height="44dp"
-            android:contentDescription="Colibrí B'ÜTI"
+            android:contentDescription="@string/t_colibri_b_uti"
             android:scaleType="fitCenter"
             android:src="@drawable/ic_colibri_normal" />
 
@@ -133,7 +133,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="4dp"
                     android:letterSpacing="0.06"
-                    android:text="TIEMPO"
+                    android:text="@string/t_tiempo"
                     android:textColor="@color/buti_texto_secundario"
                     android:textSize="10sp"
                     android:textStyle="bold" />
@@ -178,7 +178,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="4dp"
                     android:letterSpacing="0.06"
-                    android:text="MOVIMIENTOS"
+                    android:text="@string/t_movimientos"
                     android:textColor="@color/buti_texto_secundario"
                     android:textSize="10sp"
                     android:textStyle="bold" />
@@ -223,7 +223,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="4dp"
                     android:letterSpacing="0.06"
-                    android:text="PAREJAS"
+                    android:text="@string/t_parejas"
                     android:textColor="@color/buti_texto_secundario"
                     android:textSize="10sp"
                     android:textStyle="bold" />
@@ -257,7 +257,7 @@
         android:paddingTop="6dp"
         android:paddingEnd="16dp"
         android:paddingBottom="6dp"
-        android:text="¡Encuentra las imágenes iguales!"
+        android:text="@string/t_encuentra_las_imagenes_iguales"
         android:textColor="@color/buti_titulo"
         android:textSize="14sp"
         android:textStyle="bold" />
@@ -283,7 +283,7 @@
         android:layout_marginTop="12dp"
         android:insetTop="0dp"
         android:insetBottom="0dp"
-        android:text="Reiniciar partida"
+        android:text="@string/t_reiniciar_partida"
         android:textAllCaps="false"
         android:textColor="@color/buti_sobre_acento"
         android:textSize="16sp"

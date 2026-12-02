@@ -42,6 +42,8 @@ import com.itsoeh.sbsc.buti.ProgresoButi;
 import com.itsoeh.sbsc.buti.ResultadoButi;
 import com.itsoeh.sbsc.buti.MainActivity;
 import com.itsoeh.sbsc.buti.R;
+import com.itsoeh.sbsc.buti.vocabulario.PalabrasIngles;
+import com.itsoeh.sbsc.buti.TextosButi;
 import com.itsoeh.sbsc.buti.vocabulario.VocabularioNube;
 
 import java.text.Normalizer;
@@ -456,67 +458,67 @@ public class PracticarFragment extends Fragment {
         agregarTarjetaCategoria(
                 "Saludos",
                 R.drawable.img_cat_saludos,
-                "Palabras y expresiones para saludar."
+                getString(R.string.t_palabras_y_expresiones_para_saludar)
         );
 
         agregarTarjetaCategoria(
                 "Números",
                 R.drawable.img_cat_numeros,
-                "Aprende a contar en Hñähñu."
+                getString(R.string.t_aprende_a_contar_en_hnahnu)
         );
 
         agregarTarjetaCategoria(
                 "Colores",
                 R.drawable.img_cat_colores,
-                "Identifica los colores."
+                getString(R.string.t_identifica_los_colores)
         );
 
         agregarTarjetaCategoria(
                 "Animales",
                 R.drawable.img_cat_animales,
-                "Conoce los nombres de los animales."
+                getString(R.string.t_conoce_los_nombres_de_los_animales)
         );
 
         agregarTarjetaCategoria(
                 "Plantas",
                 R.drawable.img_cat_plantas,
-                "Descubre palabras relacionadas con plantas."
+                getString(R.string.t_descubre_palabras_relacionadas_con_plant)
         );
 
         agregarTarjetaCategoria(
                 "Objetos",
                 R.drawable.img_cat_objetos,
-                "Aprende los nombres de objetos."
+                getString(R.string.t_aprende_los_nombres_de_objetos)
         );
 
         agregarTarjetaCategoria(
                 "Alimentos",
                 R.drawable.img_cat_comida,
-                "Practica palabras de comida."
+                getString(R.string.t_practica_palabras_de_comida)
         );
 
         agregarTarjetaCategoria(
                 "Cuerpo",
                 R.drawable.img_cat_cuerpo,
-                "Conoce las partes del cuerpo."
+                getString(R.string.t_conoce_las_partes_del_cuerpo)
         );
 
         agregarTarjetaCategoria(
                 "Tiempo",
                 R.drawable.img_cat_tiempo,
-                "Aprende palabras relacionadas con el tiempo."
+                getString(R.string.t_aprende_palabras_relacionadas_con_el_tie)
         );
 
         agregarTarjetaCategoria(
                 "Naturaleza",
                 R.drawable.img_cat_naturaleza,
-                "Descubre palabras de nuestro entorno."
+                getString(R.string.t_descubre_palabras_de_nuestro_entorno)
         );
 
         agregarTarjetaCategoria(
                 "Lugares",
                 R.drawable.img_cat_lugares,
-                "Conoce diferentes lugares."
+                getString(R.string.t_conoce_diferentes_lugares)
         );
     }
 
@@ -599,7 +601,7 @@ public class PracticarFragment extends Fragment {
 
         TextView titulo = new TextView(requireContext());
 
-        titulo.setText(nombre);
+        titulo.setText(TextosButi.categoria(requireContext(), nombre));
         titulo.setTextColor(color(R.color.buti_titulo));
         titulo.setTextSize(16);
         titulo.setTypeface(null, Typeface.BOLD);
@@ -866,7 +868,7 @@ public class PracticarFragment extends Fragment {
             // pregunta[5] conserva la palabra en español porque
             // VocabularioNube usa esa palabra para localizar su audio hñähñu.
             resultado.add(new String[]{
-                    "Escucha la palabra en hñähñu. ¿Qué significa?",
+                    getString(R.string.t_escucha_la_palabra_en_hnahnu_que_signifi),
                     opciones.get(0),
                     opciones.get(1),
                     opciones.get(2),
@@ -900,7 +902,7 @@ public class PracticarFragment extends Fragment {
                 break;
         }
 
-        String palabra = normalizar(espanol)
+        String palabra = normalizar(PalabrasIngles.aEspanol(espanol))
                 .replace("¿", "")
                 .replace("?", "")
                 .replace("¡", "")
@@ -978,7 +980,7 @@ public class PracticarFragment extends Fragment {
 
             ButiAviso.mostrar(
                     this,
-                    "No hay suficientes palabras para esta categoría.",
+                    getString(R.string.t_no_hay_suficientes_palabras_para_esta_ca),
                     ButiAviso.Tipo.ERROR
             );
 
@@ -1008,7 +1010,7 @@ public class PracticarFragment extends Fragment {
 
             ButiAviso.mostrar(
                     this,
-                    "No hay suficientes palabras para crear el reto.",
+                    getString(R.string.t_no_hay_suficientes_palabras_para_crear_e),
                     ButiAviso.Tipo.ERROR
             );
 
@@ -1026,7 +1028,7 @@ public class PracticarFragment extends Fragment {
 
             ButiAviso.mostrar(
                     this,
-                    "No se pudieron generar las preguntas.",
+                    getString(R.string.t_no_se_pudieron_generar_las_preguntas),
                     ButiAviso.Tipo.ERROR
             );
 
@@ -1254,7 +1256,7 @@ public class PracticarFragment extends Fragment {
             Collections.shuffle(opciones);
 
             resultado.add(new String[]{
-                    "¿Cómo se dice \"" + espanol + "\"?",
+                    getString(R.string.pra_como_se_dice, espanol),
                     opciones.get(0),
                     opciones.get(1),
                     opciones.get(2),
@@ -1324,13 +1326,13 @@ public class PracticarFragment extends Fragment {
         if (rondaRepaso) {
 
             txtContadorPreguntas.setText(
-                    "Repaso " + (preguntaActual + 1) + "/" + total
+                    getString(R.string.pra_repaso_n, preguntaActual + 1, total)
             );
 
         } else {
 
             txtContadorPreguntas.setText(
-                    "Pregunta " + (preguntaActual + 1) + "/" + total
+                    getString(R.string.pra_pregunta_n, preguntaActual + 1, total)
             );
         }
 
@@ -1362,7 +1364,7 @@ public class PracticarFragment extends Fragment {
 
             btnAudioPregunta.setVisibility(View.GONE);
             txtIndicacionPregunta.setText(
-                    "Observa la imagen y elige su traducción en hñähñu."
+                    getString(R.string.t_observa_la_imagen_y_elige_su_traduccion)
             );
 
         } else {
@@ -1372,12 +1374,11 @@ public class PracticarFragment extends Fragment {
             btnAudioPregunta.setVisibility(View.VISIBLE);
             if (modoEscuchar) {
                 txtIndicacionPregunta.setText(
-                        "Escucha el audio y elige su significado en español. "
-                                + "Puedes tocar el botón para repetirlo."
+                        getString(R.string.t_escucha_el_audio_y_elige_su_significado)
                 );
             } else {
                 txtIndicacionPregunta.setText(
-                        "Escucha la pronunciación y elige."
+                        getString(R.string.t_escucha_la_pronunciacion_y_elige)
                 );
             }
 
@@ -1387,8 +1388,8 @@ public class PracticarFragment extends Fragment {
         }
 
         ponerMensajePersonaje(rondaRepaso
-                ? "¡Vamos a reforzar esta palabra!"
-                : "¿Cuál es la respuesta? ¡Tú puedes!");
+                ? getString(R.string.t_vamos_a_reforzar_esta_palabra)
+                : getString(R.string.t_cual_es_la_respuesta_tu_puedes));
 
         actualizarColibri();
 
@@ -1419,7 +1420,7 @@ public class PracticarFragment extends Fragment {
 
             ButiAviso.mostrar(
                     this,
-                    "No hay una palabra para reproducir.",
+                    getString(R.string.t_no_hay_una_palabra_para_reproducir),
                     ButiAviso.Tipo.ERROR
             );
 
@@ -1439,7 +1440,7 @@ public class PracticarFragment extends Fragment {
 
             ButiAviso.mostrar(
                     this,
-                    "No se encontró el audio de: " + palabraActualAudio,
+                    getString(R.string.pra_sin_audio, palabraActualAudio),
                     ButiAviso.Tipo.ERROR
             );
 
@@ -1471,7 +1472,7 @@ public class PracticarFragment extends Fragment {
 
                 ButiAviso.mostrar(
                         this,
-                        "No se pudo reproducir el audio.",
+                        getString(R.string.t_no_se_pudo_reproducir_el_audio),
                         ButiAviso.Tipo.ERROR
                 );
             }
@@ -1482,7 +1483,7 @@ public class PracticarFragment extends Fragment {
 
             ButiAviso.mostrar(
                     this,
-                    "Ocurrió un error al reproducir el audio.",
+                    getString(R.string.t_ocurrio_un_error_al_reproducir_el_audio),
                     ButiAviso.Tipo.ERROR
             );
         }
@@ -1564,7 +1565,7 @@ public class PracticarFragment extends Fragment {
                 palabrasReforzadas++;
 
                 txtRetroalimentacion.setText(
-                        "¡Muy bien! Reforzaste esta palabra. +" + puntosGanados + " puntos"
+                        getString(R.string.pra_reforzaste, puntosGanados)
                 );
 
             } else {
@@ -1574,7 +1575,7 @@ public class PracticarFragment extends Fragment {
                 correctasPrimeraRonda++;
 
                 txtRetroalimentacion.setText(
-                        "¡Excelente! Tu respuesta es correcta. +" + puntosGanados + " puntos"
+                        getString(R.string.pra_correcta, puntosGanados)
                 );
             }
 
@@ -1601,23 +1602,22 @@ public class PracticarFragment extends Fragment {
 
             if (rondaRepaso) {
 
-                mensaje = "¡No te preocupes! Este era el último repaso "
-                        + "de esta palabra. ";
+                mensaje = getString(R.string.t_no_te_preocupes_este_era_el_ultimo_repas);
 
             } else {
 
                 String[] mensajes = {
-                        "¡No te rindas! Cada intento te ayuda a aprender. ",
-                        "¡Sigue practicando! Vas por buen camino. ",
-                        "¡Equivocarse también es parte de aprender! ",
-                        "¡Ánimo! Poco a poco recordarás todas las palabras. "
+                        getString(R.string.t_no_te_rindas_cada_intento_te_ayuda_a_apr),
+                        getString(R.string.t_sigue_practicando_vas_por_buen_camino),
+                        getString(R.string.t_equivocarse_tambien_es_parte_de_aprender),
+                        getString(R.string.t_animo_poco_a_poco_recordaras_todas_las_p)
                 };
 
                 mensaje = mensajes[random.nextInt(mensajes.length)];
             }
 
             txtRetroalimentacion.setText(
-                    mensaje + "La respuesta correcta es: " + correcta
+                    mensaje + getString(R.string.pra_la_correcta_es, correcta)
             );
 
             txtRetroalimentacion.setTextColor(
@@ -1788,7 +1788,7 @@ public class PracticarFragment extends Fragment {
 
         TextView etiqueta = new TextView(requireContext());
 
-        etiqueta.setText("RETO HÑÄHÑU");
+        etiqueta.setText(getString(R.string.t_reto_hnahnu));
         etiqueta.setTextSize(11);
         etiqueta.setTypeface(null, Typeface.BOLD);
         etiqueta.setTextColor(dorado);
@@ -1826,7 +1826,7 @@ public class PracticarFragment extends Fragment {
         TextView titulo = new TextView(requireContext());
 
         titulo.setText(
-                acierto ? "¡Excelente!" : "¡Sigue intentando!"
+                acierto ? getString(R.string.t_excelente) : getString(R.string.t_sigue_intentando)
         );
 
         titulo.setTextSize(23);
@@ -1852,8 +1852,8 @@ public class PracticarFragment extends Fragment {
 
         mensaje.setText(
                 acierto
-                        ? "¡Lo estás haciendo increíble! Sigue aprendiendo Hñähñu."
-                        : "No te preocupes, equivocarse también es aprender. ¡Tú puedes!"
+                        ? getString(R.string.t_lo_estas_haciendo_increible_sigue_aprend)
+                        : getString(R.string.t_no_te_preocupes_equivocarse_tambien_es_a)
         );
 
         mensaje.setTextSize(15);
@@ -1905,8 +1905,8 @@ public class PracticarFragment extends Fragment {
 
         puntosTexto.setText(
                 acierto
-                        ? "+" + puntosGanados + " PUNTOS"
-                        : "+0 PUNTOS"
+                        ? getString(R.string.pra_mas_puntos, puntosGanados)
+                        : getString(R.string.t_0_puntos)
         );
 
         puntosTexto.setTextSize(27);
@@ -1919,7 +1919,7 @@ public class PracticarFragment extends Fragment {
         TextView acumulado = new TextView(requireContext());
 
         acumulado.setText(
-                "Total acumulado: " + puntos + " puntos"
+                getString(R.string.pra_total_acumulado, puntos)
         );
 
         acumulado.setTextSize(14);
@@ -1946,8 +1946,7 @@ public class PracticarFragment extends Fragment {
             TextView respuesta = new TextView(requireContext());
 
             respuesta.setText(
-                    "LA RESPUESTA CORRECTA ERA\n\n"
-                            + preguntas[preguntaActual][4]
+                    getString(R.string.pra_correcta_era, preguntas[preguntaActual][4])
             );
 
             respuesta.setTextSize(15);
@@ -1972,8 +1971,8 @@ public class PracticarFragment extends Fragment {
 
         detalle.setText(
                 acierto
-                        ? "¡Una palabra más aprendida!"
-                        : "Cada intento te hace mejorar"
+                        ? getString(R.string.t_una_palabra_mas_aprendida)
+                        : getString(R.string.t_cada_intento_te_hace_mejorar)
         );
 
         detalle.setTextSize(12);
@@ -2204,9 +2203,7 @@ public class PracticarFragment extends Fragment {
 
         ButiAviso.mostrar(
                 this,
-                "¡Comienza el repaso! Vamos a reforzar las palabras "
-                        + "que fueron más difíciles. Cada acierto vale "
-                        + ProgresoButi.PUNTOS_PRACTICA_REPASO + " puntos.",
+                getString(R.string.pra_comienza_repaso, ProgresoButi.PUNTOS_PRACTICA_REPASO),
                 ButiAviso.Tipo.INFO
         );
 
@@ -2357,7 +2354,7 @@ public class PracticarFragment extends Fragment {
                 personajesFelices[personajeNina ? 0 : 1]
         );
 
-        ponerMensajePersonaje("¡Muy bien! El colibrí avanza contigo.");
+        ponerMensajePersonaje(getString(R.string.t_muy_bien_el_colibri_avanza_contigo));
 
         animarCelebracion(imgPersonaje);
     }
@@ -2369,8 +2366,8 @@ public class PracticarFragment extends Fragment {
         );
 
         ponerMensajePersonaje(rondaRepaso
-                ? "¡Ya casi! La seguiremos practicando."
-                : "¡No te rindas! La repasaremos al final.");
+                ? getString(R.string.t_ya_casi_la_seguiremos_practicando)
+                : getString(R.string.t_no_te_rindas_la_repasaremos_al_final));
 
         animarElemento(imgPersonaje);
         sacudir(imgPersonaje);
@@ -2465,28 +2462,21 @@ public class PracticarFragment extends Fragment {
 
         if (correctasPrimeraRonda == totalPreguntasIniciales) {
 
-            txtTituloResultado.setText("¡Increíble!");
+            txtTituloResultado.setText(getString(R.string.t_increible));
 
         } else if (correctasPrimeraRonda >= totalPreguntasIniciales / 2) {
 
-            txtTituloResultado.setText("¡Muy bien!");
+            txtTituloResultado.setText(getString(R.string.t_muy_bien));
 
         } else {
 
-            txtTituloResultado.setText("¡Buen esfuerzo!");
+            txtTituloResultado.setText(getString(R.string.t_buen_esfuerzo));
         }
 
         txtSubtituloResultado.setText(
-                "Terminaste la práctica de " + temaSeleccionado
-                        + ".\n\n"
-                        + "Aciertos iniciales: "
-                        + correctasPrimeraRonda
-                        + " de " + totalPreguntasIniciales
-                        + ".\n"
-                        + "Palabras reforzadas: "
-                        + palabrasReforzadas
-                        + ".\n\n"
-                        + "¡Cada palabra que aprendes cuenta!"
+                getString(R.string.pra_resumen,
+                        TextosButi.categoria(requireContext(), temaSeleccionado),
+                        correctasPrimeraRonda, totalPreguntasIniciales, palabrasReforzadas)
         );
 
         progresoVisual = totalVisual;
@@ -2517,9 +2507,10 @@ public class PracticarFragment extends Fragment {
         boolean bien = correctasPrimeraRonda >= Math.max(1, (totalPreguntasIniciales + 1) / 2);
 
         ResultadoButi.Datos datos = new ResultadoButi.Datos();
-        datos.etiqueta = "PRÁCTICA · " + temaSeleccionado.toUpperCase();
+        datos.etiqueta = getString(R.string.pra_etiqueta,
+                TextosButi.categoria(requireContext(), temaSeleccionado).toUpperCase());
         datos.titulo = txtTituloResultado.getText().toString();
-        datos.mensaje = "¡Cada palabra que aprendes cuenta!";
+        datos.mensaje = getString(R.string.t_cada_palabra_que_aprendes_cuenta);
         datos.correctas = correctasPrimeraRonda;
         datos.total = totalPreguntasIniciales;
         datos.repasoCorrectas = palabrasReforzadas;
@@ -2531,7 +2522,7 @@ public class PracticarFragment extends Fragment {
 
         pantallaResultado = ResultadoButi.mostrar(
                 requireContext(), datos,
-                "Ver resumen", null,
+                getString(R.string.t_ver_resumen), null,
                 null, null
         );
 

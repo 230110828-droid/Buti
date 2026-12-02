@@ -25,7 +25,7 @@
                 android:layout_width="44dp"
                 android:layout_height="44dp"
                 android:background="@drawable/bg_boton_volver"
-                android:contentDescription="Regresar"
+                android:contentDescription="@string/t_regresar"
                 android:padding="10dp"
                 android:scaleType="fitCenter"
                 android:src="@drawable/ic_flecha_atras" />
@@ -38,7 +38,7 @@
                 android:gravity="center"
                 android:layout_marginHorizontal="8dp"
                 android:maxLines="2"
-                android:text="Nivel 1: Saludos"
+                android:text="@string/t_nivel_1_saludos"
                 android:textColor="@color/buti_titulo"
                 android:textSize="20sp"
                 android:textStyle="bold" />
@@ -85,7 +85,7 @@
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Tu aventura comienza aquí"
+                        android:text="@string/t_tu_aventura_comienza_aqui"
                         android:textColor="@color/buti_crema"
                         android:textSize="21sp"
                         android:textStyle="bold" />
@@ -94,7 +94,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
-                        android:text="Completa cada desafío para avanzar en tu aprendizaje."
+                        android:text="@string/t_completa_cada_desafio_para_avanzar_en_tu"
                         android:textColor="@color/buti_crema_oscuro"
                         android:textSize="13sp" />
 
@@ -116,7 +116,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:text="0 de 5 etapas completadas"
+                android:text="@string/t_0_de_5_etapas_completadas"
                 android:textColor="@color/buti_dorado"
                 android:textSize="13sp"
                 android:textStyle="bold" />
@@ -160,7 +160,7 @@
                     android:padding="8dp"
                     android:scaleType="fitCenter"
                     android:src="@drawable/ic_maguey_brote"
-                    android:contentDescription="Descubre" />
+                    android:contentDescription="@string/t_descubre" />
 
                 <LinearLayout
                     android:layout_width="0dp"
@@ -172,7 +172,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="ETAPA 1"
+                        android:text="@string/t_etapa_1"
                         android:textColor="@color/buti_resalte"
                         android:textSize="11sp"
                         android:textStyle="bold" />
@@ -180,7 +180,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Descubre"
+                        android:text="@string/t_descubre"
                         android:textColor="@color/buti_titulo"
                         android:textSize="19sp"
                         android:textStyle="bold" />
@@ -188,7 +188,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Conoce nuevas palabras y sus sonidos."
+                        android:text="@string/t_conoce_nuevas_palabras_y_sus_sonidos"
                         android:textColor="@color/buti_texto_secundario"
                         android:textSize="12sp" />
                 </LinearLayout>
@@ -229,7 +229,7 @@
                     android:padding="8dp"
                     android:scaleType="fitCenter"
                     android:src="@drawable/ic_libro1"
-                    android:contentDescription="Completa palabras" />
+                    android:contentDescription="@string/t_completa_palabras" />
 
                 <LinearLayout
                     android:layout_width="0dp"
@@ -241,7 +241,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="ETAPA 2"
+                        android:text="@string/t_etapa_2"
                         android:textColor="@color/buti_resalte"
                         android:textSize="11sp"
                         android:textStyle="bold" />
@@ -249,7 +249,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Completa palabras"
+                        android:text="@string/t_completa_palabras"
                         android:textColor="@color/buti_titulo"
                         android:textSize="18sp"
                         android:textStyle="bold" />
@@ -257,7 +257,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Resuelve palabras incompletas."
+                        android:text="@string/t_resuelve_palabras_incompletas"
                         android:textColor="@color/buti_texto_secundario"
                         android:textSize="12sp" />
                 </LinearLayout>
@@ -298,7 +298,7 @@
                     android:padding="8dp"
                     android:scaleType="fitCenter"
                     android:src="@drawable/ic_manitas"
-                    android:contentDescription="Relaciona" />
+                    android:contentDescription="@string/t_relaciona" />
 
                 <LinearLayout
                     android:layout_width="0dp"
@@ -310,7 +310,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="ETAPA 3"
+                        android:text="@string/t_etapa_3"
                         android:textColor="@color/buti_resalte"
                         android:textSize="11sp"
                         android:textStyle="bold" />
@@ -318,7 +318,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Relaciona"
+                        android:text="@string/t_relaciona"
                         android:textColor="@color/buti_titulo"
                         android:textSize="19sp"
                         android:textStyle="bold" />
@@ -326,7 +326,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Une imágenes, sonidos y significados."
+                        android:text="@string/t_une_imagenes_sonidos_y_significados"
                         android:textColor="@color/buti_texto_secundario"
                         android:textSize="12sp" />
                 </LinearLayout>
@@ -367,7 +367,7 @@
                     android:padding="8dp"
                     android:scaleType="fitCenter"
                     android:src="@drawable/ic_trofeo"
-                    android:contentDescription="Reto especial" />
+                    android:contentDescription="@string/t_reto_especial" />
 
                 <LinearLayout
                     android:layout_width="0dp"
@@ -379,7 +379,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="ETAPA 4"
+                        android:text="@string/t_etapa_4"
                         android:textColor="@color/buti_resalte"
                         android:textSize="11sp"
                         android:textStyle="bold" />
@@ -387,7 +387,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Reto especial"
+                        android:text="@string/t_reto_especial"
                         android:textColor="@color/buti_titulo"
                         android:textSize="19sp"
                         android:textStyle="bold" />
@@ -395,7 +395,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Supera un desafío diferente."
+                        android:text="@string/t_supera_un_desafio_diferente"
                         android:textColor="@color/buti_texto_secundario"
                         android:textSize="12sp" />
                 </LinearLayout>
@@ -437,7 +437,7 @@
                     android:padding="8dp"
                     android:scaleType="fitCenter"
                     android:src="@drawable/ic_cirestrella"
-                    android:contentDescription="Evaluación final" />
+                    android:contentDescription="@string/t_evaluacion_final" />
 
                 <LinearLayout
                     android:layout_width="0dp"
@@ -449,7 +449,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="ETAPA 5"
+                        android:text="@string/t_etapa_5"
                         android:textColor="@color/buti_resalte"
                         android:textSize="11sp"
                         android:textStyle="bold" />
@@ -457,7 +457,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Evaluación final"
+                        android:text="@string/t_evaluacion_final"
                         android:textColor="@color/buti_titulo"
                         android:textSize="19sp"
                         android:textStyle="bold" />
@@ -465,7 +465,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Demuestra lo que has aprendido."
+                        android:text="@string/t_demuestra_lo_que_has_aprendido"
                         android:textColor="@color/buti_texto_secundario"
                         android:textSize="12sp" />
                 </LinearLayout>
@@ -479,6 +479,49 @@
 
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
+
+        <!-- Certificados: aparecen al completar el nivel -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnCertificadoNivel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:minHeight="56dp"
+            android:text="@string/t_descargar_mi_certificado_del_nivel"
+            app:icon="@drawable/ic_certificado"
+            app:iconGravity="textStart"
+            app:iconPadding="10dp"
+            app:iconSize="28dp"
+            app:iconTint="@null"
+            android:textAllCaps="false"
+            android:textColor="@color/buti_sobre_acento"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:visibility="gone"
+            app:backgroundTint="@color/buti_acento"
+            app:cornerRadius="18dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnCertificadoFinal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:minHeight="56dp"
+            android:text="@string/t_certificado_del_camino_completo"
+            app:icon="@drawable/ic_trofeo"
+            app:iconGravity="textStart"
+            app:iconPadding="10dp"
+            app:iconSize="28dp"
+            app:iconTint="@null"
+            android:textAllCaps="false"
+            android:textColor="@color/buti_titulo"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:visibility="gone"
+            app:backgroundTint="@color/buti_superficie"
+            app:cornerRadius="18dp"
+            app:strokeColor="@color/buti_dorado"
+            app:strokeWidth="2dp" />
 
     </LinearLayout>
 </ScrollView>

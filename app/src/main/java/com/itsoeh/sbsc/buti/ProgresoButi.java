@@ -11,6 +11,7 @@ import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.MutableData;
 import com.google.firebase.database.Transaction;
+import com.google.firebase.database.ValueEventListener;
 
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
@@ -51,6 +52,25 @@ public final class ProgresoButi {
     public static final int PUNTOS_DIFERENCIAS = 15;
     public static final int PUNTOS_ROMPECABEZAS_POR_NIVEL = 10; // 3x3=10, 4x4=20, 5x5=30
     public static final int PUNTOS_ATRAPA_POR_ACIERTO = 5;
+
+    // Diamantes (moneda para gastar en la tienda).
+    public static final int DIAMANTES_ETAPA = 2;    // primera vez que se aprueba una etapa
+    public static final int DIAMANTES_NIVEL = 10;   // primera vez que se completa un nivel (5 etapas)
+    public static final int DIAMANTES_TRES_ESTRELLAS = 5; // primera vez que un nivel llega a 3 estrellas
+    public static final int DIAMANTES_RACHA_7 = 20;  // cada 7 días seguidos de racha
+
+    public static final int TOTAL_NIVELES = 11;
+    public static final int ETAPAS_POR_NIVEL = 5;
+
+    // Diamantes ganados en el último guardado (para avisar en pantalla).
+    private static volatile int ultimosDiamantes = 0;
+
+    /** Diamantes que se ganaron en el último guardado. Solo los devuelve una vez. */
+    public static int tomarDiamantesGanados() {
+        int d = ultimosDiamantes;
+        ultimosDiamantes = 0;
+        return d;
+    }
 
     /** Respuesta de Firebase: cuántos puntos se sumaron y la racha actual. */
     public interface AlGuardar {
@@ -122,6 +142,21 @@ public final class ProgresoButi {
             int puntos,
             boolean aprobada,
             @Nullable AlGuardar alGuardar) {
+        guardarEtapa(nivel, etapa, puntos, aprobada, 0, -1, alGuardar);
+    }
+
+    /**
+     * Guarda una etapa con su tiempo (segundos) y su porcentaje de aciertos (0-100, -1 si no aplica).
+     * La primera vez que se aprueba da diamantes; si con ella se completa el nivel, da más.
+     */
+    public static void guardarEtapa(
+            int nivel,
+            int etapa,
+            int puntos,
+            boolean aprobada,
+            int segundos,
+            int porcentaje,
+            @Nullable AlGuardar alGuardar) {
 
         DatabaseReference ref = usuario();
 
@@ -131,6 +166,8 @@ public final class ProgresoButi {
         }
 
         final int[] mejora = {0};
+        // 1 si es la primera vez que se aprueba esta etapa.
+        final int[] primeraVez = {0};
 
         ref.child("progresoLecciones")
                 .child("nivel" + nivel)
@@ -155,6 +192,30 @@ public final class ProgresoButi {
                         datos.child("intentos").setValue(intentos == null ? 1 : intentos + 1);
                         datos.child("completada").setValue(Boolean.TRUE.equals(completada) || aprobada);
 
+                        primeraVez[0] = (aprobada && !Boolean.TRUE.equals(completada)) ? 1 : 0;
+
+                        // Tiempo: el total jugado y el mejor tiempo al aprobar.
+                        if (segundos > 0) {
+                            Integer totalTiempo = datos.child("tiempoTotal").getValue(Integer.class);
+                            datos.child("tiempoTotal").setValue((totalTiempo == null ? 0 : totalTiempo) + segundos);
+                            datos.child("ultimoTiempo").setValue(segundos);
+
+                            if (aprobada) {
+                                Integer mejorTiempo = datos.child("mejorTiempo").getValue(Integer.class);
+                                if (mejorTiempo == null || mejorTiempo <= 0 || segundos < mejorTiempo) {
+                                    datos.child("mejorTiempo").setValue(segundos);
+                                }
+                            }
+                        }
+
+                        // Mejor porcentaje de aciertos (sirve para las estrellas).
+                        if (porcentaje >= 0) {
+                            Integer mejorPorcentaje = datos.child("mejorPorcentaje").getValue(Integer.class);
+                            if (mejorPorcentaje == null || porcentaje > mejorPorcentaje) {
+                                datos.child("mejorPorcentaje").setValue(Math.min(100, porcentaje));
+                            }
+                        }
+
                         if (aprobada) {
                             datos.child("fecha").setValue(
                                     new SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.US)
@@ -170,11 +231,46 @@ public final class ProgresoButi {
                                            @Nullable DataSnapshot snapshot) {
 
                         int sumados = (error == null && confirmado) ? mejora[0] : 0;
+                        boolean nueva = error == null && confirmado && primeraVez[0] == 1;
 
                         sumarAlDia(ref, sumados);
-                        registrarRacha(ref, racha -> {
+
+                        Runnable seguir = () -> registrarRacha(ref, racha -> {
+                            actualizarRanking(nivel);
                             if (alGuardar != null) alGuardar.listo(sumados, racha);
                         });
+
+                        // Revisar el nivel: diamantes de la primera vez y de las 3 estrellas.
+                        ref.child("progresoLecciones").child("nivel" + nivel)
+                                .addListenerForSingleValueEvent(new ValueEventListener() {
+                                    @Override
+                                    public void onDataChange(@NonNull DataSnapshot nivelSnap) {
+
+                                        int completas = completasDe(nivelSnap);
+                                        int ganados = 0;
+
+                                        if (nueva) {
+                                            ganados += DIAMANTES_ETAPA;
+                                            if (completas >= ETAPAS_POR_NIVEL) ganados += DIAMANTES_NIVEL;
+                                        }
+
+                                        boolean yaPremiado = Boolean.TRUE.equals(
+                                                nivelSnap.child("premioTresEstrellas").getValue(Boolean.class));
+
+                                        if (!yaPremiado && estrellasDe(nivelSnap) == 3) {
+                                            ganados += DIAMANTES_TRES_ESTRELLAS;
+                                            ref.child("progresoLecciones").child("nivel" + nivel)
+                                                    .child("premioTresEstrellas").setValue(true);
+                                        }
+
+                                        sumarDiamantes(ref, ganados, seguir);
+                                    }
+
+                                    @Override
+                                    public void onCancelled(@NonNull DatabaseError e) {
+                                        sumarDiamantes(ref, nueva ? DIAMANTES_ETAPA : 0, seguir);
+                                    }
+                                });
                     }
                 });
     }
@@ -214,6 +310,7 @@ public final class ProgresoButi {
 
                 sumarAlDia(ref, sumados);
                 registrarRacha(ref, racha -> {
+                    actualizarRanking(0);
                     if (alGuardar != null) alGuardar.listo(sumados, racha);
                 });
             }
@@ -330,13 +427,304 @@ public final class ProgresoButi {
             public void onComplete(@Nullable DatabaseError error,
                                    boolean confirmado,
                                    @Nullable DataSnapshot snapshot) {
+                // Para el recordatorio diario: hoy ya hubo actividad.
+                if (error == null && confirmado && ButiApp.contexto() != null) {
+                    NotificacionesButi.registrarActividad(ButiApp.contexto(), hoy, resultado[0]);
+                }
+
                 if (error == null && confirmado && resultado[1] == 1) {
                     rachaNuevaHoy = true;
                     rachaDescongeladaHoy = resultado[2] == 1;
+
+                    // Premio: cada 7 días seguidos de racha.
+                    if (resultado[0] > 0 && resultado[0] % 7 == 0) {
+                        sumarDiamantes(ref, DIAMANTES_RACHA_7, () -> alRacha.listo(resultado[0]));
+                        return;
+                    }
                 }
                 alRacha.listo(resultado[0]);
             }
         });
+    }
+
+    // =========================================
+    // DIAMANTES
+    // =========================================
+
+    private static void sumarDiamantes(DatabaseReference ref, int cantidad, Runnable alTerminar) {
+
+        if (cantidad <= 0) {
+            alTerminar.run();
+            return;
+        }
+
+        ref.child("diamantes").runTransaction(new Transaction.Handler() {
+            @NonNull
+            @Override
+            public Transaction.Result doTransaction(@NonNull MutableData datos) {
+                Integer actual = datos.getValue(Integer.class);
+                datos.setValue((actual == null ? 0 : actual) + cantidad);
+                return Transaction.success(datos);
+            }
+
+            @Override
+            public void onComplete(@Nullable DatabaseError error, boolean confirmado,
+                                   @Nullable DataSnapshot snapshot) {
+                if (error == null && confirmado) ultimosDiamantes += cantidad;
+                alTerminar.run();
+            }
+        });
+    }
+
+    public static int diamantes(DataSnapshot usuario) {
+        Long d = usuario.child("diamantes").getValue(Long.class);
+        return d == null ? 0 : d.intValue();
+    }
+
+    // =========================================
+    // ESTRELLAS (1 a 3 por nivel)
+    // =========================================
+
+    private static int completasDe(DataSnapshot nivelSnap) {
+        int completas = 0;
+        for (int e = 1; e <= ETAPAS_POR_NIVEL; e++) {
+            if (Boolean.TRUE.equals(nivelSnap.child("etapa" + e).child("completada").getValue(Boolean.class))) {
+                completas++;
+            }
+        }
+        return completas;
+    }
+
+    /**
+     * Estrellas de un nivel: 0 si no está completo; si lo está, según el promedio
+     * del mejor porcentaje de aciertos de sus 5 etapas:
+     * 1 estrella al completarlo, 2 con 70 % o más, 3 con 90 % o más.
+     */
+    private static int estrellasDe(DataSnapshot nivelSnap) {
+
+        if (completasDe(nivelSnap) < ETAPAS_POR_NIVEL) return 0;
+
+        int suma = 0;
+        int conDato = 0;
+
+        for (int e = 1; e <= ETAPAS_POR_NIVEL; e++) {
+            Long p = nivelSnap.child("etapa" + e).child("mejorPorcentaje").getValue(Long.class);
+            if (p != null) {
+                suma += p.intValue();
+                conDato++;
+            }
+        }
+
+        // Niveles terminados antes de que se guardara el porcentaje: 1 estrella.
+        if (conDato == 0) return 1;
+
+        int promedio = suma / conDato;
+        if (promedio >= 90) return 3;
+        if (promedio >= 70) return 2;
+        return 1;
+    }
+
+    /** Estrellas a partir del nodo de un nivel (progresoLecciones/nivelN). */
+    public static int estrellasDeNivel(DataSnapshot nivelSnap) {
+        return estrellasDe(nivelSnap);
+    }
+
+    public static int estrellasNivel(DataSnapshot usuario, int nivel) {
+        return estrellasDe(usuario.child("progresoLecciones").child("nivel" + nivel));
+    }
+
+    /** Mejor tiempo total del nivel (suma de los mejores tiempos de sus etapas). */
+    private static int tiempoDe(DataSnapshot nivelSnap) {
+        int total = 0;
+        for (int e = 1; e <= ETAPAS_POR_NIVEL; e++) {
+            Long t = nivelSnap.child("etapa" + e).child("mejorTiempo").getValue(Long.class);
+            if (t != null && t > 0) total += t.intValue();
+        }
+        return total;
+    }
+
+    private static int puntosDe(DataSnapshot nivelSnap) {
+        int total = 0;
+        for (DataSnapshot etapa : nivelSnap.getChildren()) {
+            Long p = etapa.child("puntos").getValue(Long.class);
+            if (p != null && p > 0) total += p.intValue();
+        }
+        return total;
+    }
+
+    // =========================================
+    // RANKING (podio general y Top 3 por nivel)
+    //   ranking/general/{uid}         = {nombre, avatar, xp}
+    //   ranking/niveles/nivelN/{uid}  = {nombre, avatar, xp, tiempo, estrellas}
+    // =========================================
+
+    /** Actualiza mi lugar en el podio y, si nivel > 0, en el Top de ese nivel. */
+    public static void actualizarRanking(int nivel) {
+
+        FirebaseUser u = FirebaseAuth.getInstance().getCurrentUser();
+        DatabaseReference ref = usuario();
+        if (u == null || ref == null) return;
+
+        String uid = u.getUid();
+        DatabaseReference ranking = FirebaseDatabase.getInstance().getReference("ranking");
+
+        ref.child("nombre").addListenerForSingleValueEvent(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot nombreSnap) {
+
+                String nombre = nombreSnap.getValue(String.class);
+                if (nombre == null || nombre.trim().isEmpty()) {
+                    nombre = u.getDisplayName() != null ? u.getDisplayName() : "Estudiante";
+                }
+                final String nombreFinal = nombre;
+
+                ref.child("avatar").addListenerForSingleValueEvent(new ValueEventListener() {
+                    @Override
+                    public void onDataChange(@NonNull DataSnapshot avatarSnap) {
+
+                        String avatar = avatarSnap.getValue(String.class);
+
+                        ref.child("progresoLecciones").addListenerForSingleValueEvent(new ValueEventListener() {
+                            @Override
+                            public void onDataChange(@NonNull DataSnapshot lecciones) {
+
+                                ref.child("puntosActividades").addListenerForSingleValueEvent(new ValueEventListener() {
+                                    @Override
+                                    public void onDataChange(@NonNull DataSnapshot actividades) {
+
+                                        int xp = 0;
+                                        for (DataSnapshot n : lecciones.getChildren()) xp += puntosDe(n);
+                                        Long extra = actividades.getValue(Long.class);
+                                        if (extra != null && extra > 0) xp += extra.intValue();
+
+                                        java.util.Map<String, Object> general = new java.util.HashMap<>();
+                                        general.put("nombre", nombreFinal);
+                                        general.put("avatar", avatar);
+                                        general.put("xp", xp);
+                                        ranking.child("general").child(uid).setValue(general);
+
+                                        if (nivel > 0) {
+                                            DataSnapshot n = lecciones.child("nivel" + nivel);
+                                            java.util.Map<String, Object> deNivel = new java.util.HashMap<>();
+                                            deNivel.put("nombre", nombreFinal);
+                                            deNivel.put("avatar", avatar);
+                                            deNivel.put("xp", puntosDe(n));
+                                            deNivel.put("tiempo", tiempoDe(n));
+                                            deNivel.put("estrellas", estrellasDe(n));
+                                            ranking.child("niveles").child("nivel" + nivel).child(uid).setValue(deNivel);
+                                        }
+                                    }
+
+                                    @Override public void onCancelled(@NonNull DatabaseError e) { }
+                                });
+                            }
+
+                            @Override public void onCancelled(@NonNull DatabaseError e) { }
+                        });
+                    }
+
+                    @Override public void onCancelled(@NonNull DatabaseError e) { }
+                });
+            }
+
+            @Override public void onCancelled(@NonNull DatabaseError e) { }
+        });
+    }
+
+    /** Un lugar en el ranking. */
+    public static final class Lugar {
+        public String uid;
+        public String nombre;
+        @Nullable public String avatar;
+        public int xp;
+        public int tiempo;
+        public int estrellas;
+    }
+
+    public interface AlLeerRanking {
+        void listo(java.util.List<Lugar> lugares);
+    }
+
+    /** Top de un nivel (nivel > 0) o podio general (nivel = 0), ordenado de mayor a menor. */
+    public static void leerRanking(int nivel, int cuantos, AlLeerRanking alLeer) {
+
+        DatabaseReference ref = FirebaseDatabase.getInstance().getReference("ranking");
+        ref = nivel > 0 ? ref.child("niveles").child("nivel" + nivel) : ref.child("general");
+
+        ref.orderByChild("xp").limitToLast(Math.max(cuantos, 10))
+                .addListenerForSingleValueEvent(new ValueEventListener() {
+                    @Override
+                    public void onDataChange(@NonNull DataSnapshot snapshot) {
+
+                        java.util.List<Lugar> lista = new java.util.ArrayList<>();
+
+                        for (DataSnapshot hijo : snapshot.getChildren()) {
+                            Lugar l = new Lugar();
+                            l.uid = hijo.getKey();
+                            l.nombre = hijo.child("nombre").getValue(String.class);
+                            if (l.nombre == null) l.nombre = "Estudiante";
+                            l.avatar = hijo.child("avatar").getValue(String.class);
+                            Long xp = hijo.child("xp").getValue(Long.class);
+                            Long tiempo = hijo.child("tiempo").getValue(Long.class);
+                            Long estrellas = hijo.child("estrellas").getValue(Long.class);
+                            l.xp = xp == null ? 0 : xp.intValue();
+                            l.tiempo = tiempo == null ? 0 : tiempo.intValue();
+                            l.estrellas = estrellas == null ? 0 : estrellas.intValue();
+                            if (l.xp > 0) lista.add(l);
+                        }
+
+                        // Más XP primero; si empatan, menos tiempo.
+                        java.util.Collections.sort(lista, (a, b) -> {
+                            if (a.xp != b.xp) return Integer.compare(b.xp, a.xp);
+                            int ta = a.tiempo <= 0 ? Integer.MAX_VALUE : a.tiempo;
+                            int tb = b.tiempo <= 0 ? Integer.MAX_VALUE : b.tiempo;
+                            return Integer.compare(ta, tb);
+                        });
+
+                        alLeer.listo(lista.size() > cuantos ? lista.subList(0, cuantos) : lista);
+                    }
+
+                    @Override
+                    public void onCancelled(@NonNull DatabaseError error) {
+                        alLeer.listo(new java.util.ArrayList<>());
+                    }
+                });
+    }
+
+    // =========================================
+    // PORCENTAJES
+    // =========================================
+
+    /** Etapas completadas de un nivel (0 a 5). */
+    public static int etapasCompletadas(DataSnapshot usuario, int nivel) {
+        DataSnapshot n = usuario.child("progresoLecciones").child("nivel" + nivel);
+        int completas = 0;
+        for (int e = 1; e <= ETAPAS_POR_NIVEL; e++) {
+            if (Boolean.TRUE.equals(n.child("etapa" + e).child("completada").getValue(Boolean.class))) {
+                completas++;
+            }
+        }
+        return completas;
+    }
+
+    /** Porcentaje completado de un nivel (0-100). */
+    public static int porcentajeNivel(DataSnapshot usuario, int nivel) {
+        return Math.round(etapasCompletadas(usuario, nivel) * 100f / ETAPAS_POR_NIVEL);
+    }
+
+    /** Porcentaje completado de todo el camino (0-100). */
+    public static int porcentajeGeneral(DataSnapshot usuario) {
+        int completas = 0;
+        for (int n = 1; n <= TOTAL_NIVELES; n++) completas += etapasCompletadas(usuario, n);
+        return Math.round(completas * 100f / (TOTAL_NIVELES * ETAPAS_POR_NIVEL));
+    }
+
+    /** Segundos como «2 min 35 s». */
+    public static String formatoTiempo(int segundos) {
+        if (segundos <= 0) return "—";
+        int m = segundos / 60;
+        int s = segundos % 60;
+        return m > 0 ? m + " min " + s + " s" : s + " s";
     }
 
     // =========================================

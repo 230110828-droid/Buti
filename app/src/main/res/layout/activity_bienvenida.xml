@@ -60,7 +60,7 @@
                     android:layout_width="176dp"
                     android:layout_height="176dp"
                     android:layout_gravity="center"
-                    android:contentDescription="Logo de B'ÜTI"
+                    android:contentDescription="@string/comun_logo"
                     android:scaleType="fitCenter"
                     android:src="@drawable/principla_logo" />
 
@@ -72,7 +72,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
                 android:letterSpacing="0.14"
-                android:text="VALLE DEL MEZQUITAL · HIDALGO"
+                android:text="@string/t_valle_del_mezquital_hidalgo"
                 android:textColor="@color/buti_resalte"
                 android:textSize="10sp"
                 android:textStyle="bold" />
@@ -85,7 +85,7 @@
                 android:layout_marginTop="6dp"
                 android:gravity="center"
                 android:letterSpacing="0.01"
-                android:text="¡Bienvenido a B'ÜTI!"
+                android:text="@string/t_bienvenido_a_b_uti"
                 android:textColor="@color/buti_titulo"
                 android:textSize="29sp"
                 android:textStyle="bold" />
@@ -106,7 +106,7 @@
                 android:layout_marginTop="12dp"
                 android:gravity="center"
                 android:lineSpacingExtra="4dp"
-                android:text="Descubre, aprende y conecta con la riqueza de la lengua hñähñu y la cultura de Ixmiquilpan."
+                android:text="@string/t_descubre_aprende_y_conecta_con_la_riquez"
                 android:textColor="@color/buti_texto_secundario"
                 android:textSize="15sp" />
 
@@ -129,7 +129,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:letterSpacing="0.12"
-                    android:text="UN VIAJE A NUESTRAS RAÍCES"
+                    android:text="@string/t_un_viaje_a_nuestras_raices"
                     android:textColor="@color/buti_resalte"
                     android:textSize="10sp"
                     android:textStyle="bold" />
@@ -191,7 +191,7 @@
                 android:layout_marginTop="16dp"
                 android:gravity="center"
                 android:lineSpacingExtra="3dp"
-                android:text="Nuestra lengua, nuestras raíces,\nnuestra identidad."
+                android:text="@string/t_nuestra_lengua_nuestras_raices_nuestra_i"
                 android:textColor="@color/buti_titulo"
                 android:textSize="15sp"
                 android:textStyle="italic" />
@@ -242,7 +242,7 @@
                 android:elevation="6dp"
                 android:insetTop="0dp"
                 android:insetBottom="0dp"
-                android:text="Comenzar"
+                android:text="@string/t_comenzar"
                 android:textAllCaps="false"
                 android:textColor="@color/buti_sobre_acento"
                 android:textSize="18sp"
@@ -261,7 +261,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
                 android:gravity="center"
-                android:text="Cultura y lengua hñähñu de Ixmiquilpan"
+                android:text="@string/t_cultura_y_lengua_hnahnu_de_ixmiquilpan"
                 android:textColor="@color/buti_texto_secundario"
                 android:textSize="12sp" />
 

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Vocabulario: lugar donde se dice la palabra (español) -->
+<resources>
+    <string name="voc_de_lugar">Se dice así en %s</string>
+</resources>

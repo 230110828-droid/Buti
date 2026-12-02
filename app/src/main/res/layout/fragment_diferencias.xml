@@ -31,7 +31,7 @@
                 android:layout_height="44dp"
                 android:background="@drawable/bg_boton_volver"
                 android:clickable="true"
-                android:contentDescription="Regresar"
+                android:contentDescription="@string/t_regresar"
                 android:focusable="true"
                 android:padding="11dp"
                 android:scaleType="fitCenter"
@@ -43,7 +43,7 @@
                 android:layout_weight="1"
                 android:gravity="center"
                 android:letterSpacing="0.04"
-                android:text="ENCUENTRA LAS DIFERENCIAS"
+                android:text="@string/t_encuentra_las_diferencias"
                 android:textColor="@color/buti_titulo"
                 android:textSize="17sp"
                 android:textStyle="bold" />
@@ -51,7 +51,7 @@
             <ImageView
                 android:layout_width="44dp"
                 android:layout_height="44dp"
-                android:contentDescription="Colibrí B'ÜTI"
+                android:contentDescription="@string/t_colibri_b_uti"
                 android:scaleType="fitCenter"
                 android:src="@drawable/ic_colibri_feliz" />
 
@@ -94,7 +94,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="7dp"
                         android:letterSpacing="0.1"
-                        android:text="OJO DE COLIBRÍ"
+                        android:text="@string/t_ojo_de_colibri"
                         android:textColor="@color/buti_dorado"
                         android:textSize="10sp"
                         android:textStyle="bold" />
@@ -105,7 +105,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="6dp"
-                    android:text="5 detalles escondidos"
+                    android:text="@string/t_5_detalles_escondidos"
                     android:textColor="@color/buti_crema"
                     android:textSize="19sp"
                     android:textStyle="bold" />
@@ -114,7 +114,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-                    android:text="Encuentra lo que cambió en cada bordado del Valle."
+                    android:text="@string/t_encuentra_lo_que_cambio_en_cada_bordado"
                     android:textColor="#F5DCCB"
                     android:textSize="13sp" />
 
@@ -159,7 +159,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Elige un lugar"
+                        android:text="@string/t_elige_un_lugar"
                         android:textColor="@color/buti_titulo"
                         android:textSize="19sp"
                         android:textStyle="bold" />
@@ -168,7 +168,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
-                        android:text="Cada postal esconde 5 cambios."
+                        android:text="@string/t_cada_postal_esconde_5_cambios"
                         android:textColor="@color/buti_texto_secundario"
                         android:textSize="12sp" />
 
@@ -199,7 +199,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
                 android:gravity="center"
-                android:text="Lugar seleccionado"
+                android:text="@string/t_lugar_seleccionado"
                 android:textColor="@color/buti_titulo"
                 android:textSize="20sp"
                 android:textStyle="bold" />
@@ -235,7 +235,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="6dp"
-                        android:text="Encontradas: 0 / 5"
+                        android:text="@string/t_encontradas_0_5"
                         android:textColor="@color/buti_titulo"
                         android:textSize="12sp"
                         android:textStyle="bold" />
@@ -266,7 +266,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="6dp"
-                        android:text="Intentos fallidos: 0"
+                        android:text="@string/t_intentos_fallidos_0"
                         android:textColor="@color/buti_titulo"
                         android:textSize="12sp"
                         android:textStyle="bold" />
@@ -280,7 +280,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
                 android:gravity="center"
-                android:text="Toca en cualquiera de las dos imágenes donde veas un cambio"
+                android:text="@string/t_toca_en_cualquiera_de_las_dos_imagenes_d"
                 android:textColor="@color/buti_texto_secundario"
                 android:textSize="12sp" />
 
@@ -296,7 +296,7 @@
                 android:paddingTop="4dp"
                 android:paddingEnd="12dp"
                 android:paddingBottom="4dp"
-                android:text="ORIGINAL"
+                android:text="@string/t_original"
                 android:textColor="@color/buti_resalte"
                 android:textSize="11sp"
                 android:textStyle="bold" />
@@ -319,7 +319,7 @@
                         android:id="@+id/imgOriginalDiferencias"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
-                        android:contentDescription="Imagen original"
+                        android:contentDescription="@string/t_imagen_original"
                         android:scaleType="fitXY" />
 
                 </FrameLayout>
@@ -338,7 +338,7 @@
                 android:paddingTop="4dp"
                 android:paddingEnd="12dp"
                 android:paddingBottom="4dp"
-                android:text="¿QUÉ CAMBIÓ?"
+                android:text="@string/t_que_cambio"
                 android:textColor="@color/nivel_rosa"
                 android:textSize="11sp"
                 android:textStyle="bold" />
@@ -361,7 +361,7 @@
                         android:id="@+id/imgCambiosDiferencias"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
-                        android:contentDescription="Imagen con cambios"
+                        android:contentDescription="@string/t_imagen_con_cambios"
                         android:scaleType="fitXY" />
 
                 </FrameLayout>
@@ -375,7 +375,7 @@
                 android:layout_marginTop="18dp"
                 android:insetTop="0dp"
                 android:insetBottom="0dp"
-                android:text="Pedir una pista"
+                android:text="@string/t_pedir_una_pista"
                 android:textAllCaps="false"
                 android:textColor="@color/buti_sobre_acento"
                 android:textSize="15sp"
@@ -395,7 +395,7 @@
                 android:layout_marginTop="10dp"
                 android:insetTop="0dp"
                 android:insetBottom="0dp"
-                android:text="Empezar de nuevo"
+                android:text="@string/t_empezar_de_nuevo"
                 android:textAllCaps="false"
                 android:textColor="@color/buti_sobre_acento"
                 android:textSize="15sp"
@@ -415,7 +415,7 @@
                 android:layout_marginTop="10dp"
                 android:insetTop="0dp"
                 android:insetBottom="0dp"
-                android:text="Elegir otro lugar"
+                android:text="@string/t_elegir_otro_lugar"
                 android:textAllCaps="false"
                 android:textColor="@color/buti_titulo"
                 android:textSize="15sp"
@@ -451,7 +451,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="8dp"
                 android:layout_marginEnd="8dp"
-                android:text="B'ÜTI · Nuestra cultura, nuestro orgullo"
+                android:text="@string/t_b_uti_nuestra_cultura_nuestro_orgullo"
                 android:textColor="@color/buti_resalte"
                 android:textSize="12sp"
                 android:textStyle="bold" />

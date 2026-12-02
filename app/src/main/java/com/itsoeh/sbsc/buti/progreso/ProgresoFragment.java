@@ -28,6 +28,7 @@ import com.google.firebase.database.ValueEventListener;
 import com.itsoeh.sbsc.buti.FotoPerfil;
 import com.itsoeh.sbsc.buti.ProgresoButi;
 import com.itsoeh.sbsc.buti.R;
+import com.itsoeh.sbsc.buti.TextoConIconos;
 import com.itsoeh.sbsc.buti.RachaMaguey;
 
 import java.text.ParseException;
@@ -162,11 +163,11 @@ public class ProgresoFragment extends Fragment {
 
         if (usuario == null) {
 
-            txtNombre.setText("Usuario");
+            txtNombre.setText(getString(R.string.t_usuario));
             txtIniciales.setText("U");
             txtRacha.setText("0");
             txtPuntos.setText("0");
-            txtNivel.setText("Nv. 1");
+            txtNivel.setText(getString(R.string.t_nv_1));
 
             imgRacha.setImageResource(
                     RachaMaguey.dibujoPorRacha(0)
@@ -177,7 +178,7 @@ public class ProgresoFragment extends Fragment {
             cargarGraficas(null, null);
 
             txtActividadReciente.setText(
-                    "Todavía no tienes actividades registradas."
+                    getString(R.string.t_todavia_no_tienes_actividades_registrada)
             );
 
             return;
@@ -190,7 +191,7 @@ public class ProgresoFragment extends Fragment {
         String nombreInicial = usuario.getDisplayName();
 
         if (TextUtils.isEmpty(nombreInicial)) {
-            nombreInicial = "Usuario";
+            nombreInicial = getString(R.string.t_usuario);
         }
 
         mostrarNombre(nombreInicial);
@@ -217,7 +218,7 @@ public class ProgresoFragment extends Fragment {
                 }
 
                 if (TextUtils.isEmpty(nombre)) {
-                    nombre = "Usuario";
+                    nombre = getString(R.string.t_usuario);
                 }
 
                 mostrarNombre(nombre);
@@ -231,7 +232,7 @@ public class ProgresoFragment extends Fragment {
                 int diasRacha = estadoRacha.dias;
 
                 txtRacha.setText(estadoRacha.estado == ProgresoButi.Estado.CONGELADA
-                        ? diasRacha + " ❄"
+                        ? TextoConIconos.aplicar(requireContext(), diasRacha + " [copo]", txtRacha.getTextSize())
                         : String.valueOf(diasRacha));
 
                 imgRacha.setImageResource(RachaMaguey.dibujo(estadoRacha));
@@ -373,7 +374,7 @@ public class ProgresoFragment extends Fragment {
             }
         }
 
-        txtNivel.setText("Nv. " + nivelActual);
+        txtNivel.setText(getString(R.string.pro_nivel_corto, nivelActual));
     }
 
     // =====================================================
@@ -468,7 +469,7 @@ public class ProgresoFragment extends Fragment {
 
             tarjeta.setAlpha(1.0f);
 
-            estado.setText("Desbloqueada");
+            estado.setText(getString(R.string.t_desbloqueada));
             estado.setTextColor(ContextCompat.getColor(requireContext(), R.color.buti_exito));
 
             // Aro dorado cuando la insignia ya es tuya.
@@ -485,7 +486,7 @@ public class ProgresoFragment extends Fragment {
 
             tarjeta.setAlpha(0.75f);
 
-            estado.setText("Pendiente");
+            estado.setText(getString(R.string.t_pendiente));
             estado.setTextColor(ContextCompat.getColor(requireContext(), R.color.buti_texto_secundario));
 
             if (tarjeta instanceof MaterialCardView) {
@@ -602,7 +603,7 @@ public class ProgresoFragment extends Fragment {
         if (actividades.isEmpty()) {
 
             txtActividadReciente.setText(
-                    "Todavía no tienes actividades registradas."
+                    getString(R.string.t_todavia_no_tienes_actividades_registrada)
             );
 
             return;
@@ -639,10 +640,7 @@ public class ProgresoFragment extends Fragment {
                 resultado.append("  ");
             }
 
-            resultado.append("Nivel ")
-                    .append(nivel)
-                    .append(" · Etapa ")
-                    .append(etapa);
+            resultado.append(getString(R.string.pro_nivel_etapa, String.valueOf(nivel), String.valueOf(etapa)));
 
             if (actividad.fecha != null) {
 
@@ -651,7 +649,7 @@ public class ProgresoFragment extends Fragment {
 
             } else {
 
-                resultado.append("\n      Fecha no disponible");
+                resultado.append(getString(R.string.pro_fecha_no));
             }
 
             if (i < limite - 1) {
@@ -692,7 +690,7 @@ public class ProgresoFragment extends Fragment {
             }
 
             dias[i] = (i == 6)
-                    ? "Hoy"
+                    ? getString(R.string.t_hoy)
                     : inicialDia[calendario.get(Calendar.DAY_OF_WEEK) - 1];
 
             calendario.add(Calendar.DAY_OF_YEAR, 1);
@@ -772,8 +770,8 @@ public class ProgresoFragment extends Fragment {
 
         if (txtResumenSemana != null) {
             txtResumenSemana.setText(totalSemana == 0
-                    ? "Aún no tienes puntos esta semana. ¡Completa una lección, práctica o juego!"
-                    : "Ganaste " + totalSemana + " puntos en los últimos 7 días.");
+                    ? getString(R.string.t_aun_no_tienes_puntos_esta_semana_complet)
+                    : getString(R.string.pro_ganaste_semana, totalSemana));
         }
 
         int etapasTotales = 0;
@@ -784,8 +782,12 @@ public class ProgresoFragment extends Fragment {
         }
 
         if (txtResumenNiveles != null) {
-            txtResumenNiveles.setText("Etapas completadas: " + etapasTotales
-                    + " de " + (TOTAL_NIVELES * ETAPAS_POR_NIVEL));
+            int totalEtapas = TOTAL_NIVELES * ETAPAS_POR_NIVEL;
+            int porcentaje = Math.round(etapasTotales * 100f / totalEtapas);
+            int diamantes = usuario != null ? ProgresoButi.diamantes(usuario) : 0;
+            txtResumenNiveles.setText(TextoConIconos.aplicar(requireContext(), getString(
+                    diamantes == 1 ? R.string.pro_resumen_niveles_1 : R.string.pro_resumen_niveles_n,
+                    etapasTotales, totalEtapas, porcentaje, diamantes), txtResumenNiveles.getTextSize()));
         }
     }
 

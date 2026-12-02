@@ -104,7 +104,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="6dp"
                         android:gravity="center"
-                        android:text="Cuéntanos un poco más para personalizar tu aprendizaje."
+                        android:text="@string/t_cuentanos_un_poco_mas_para_personalizar"
                         android:textColor="@color/buti_texto_secundario"
                         android:textSize="14sp" />
 
@@ -142,7 +142,7 @@
                                     android:layout_height="wrap_content"
                                     android:layout_marginHorizontal="8dp"
                                     android:gravity="center"
-                                    android:text="¿Por qué quieres aprender hñähñu?"
+                                    android:text="@string/t_por_que_quieres_aprender_hnahnu"
                                     android:textColor="@color/buti_texto"
                                     android:textSize="16sp"
                                     android:textStyle="bold" />
@@ -170,7 +170,7 @@
                                     android:button="@null"
                                     android:gravity="center_vertical"
                                     android:paddingHorizontal="18dp"
-                                    android:text="Raíces familiares"
+                                    android:text="@string/t_raices_familiares"
                                     android:textColor="@color/sel_texto_motivo"
                                     android:textSize="15sp"
                                     android:textStyle="bold" />
@@ -184,7 +184,7 @@
                                     android:button="@null"
                                     android:gravity="center_vertical"
                                     android:paddingHorizontal="18dp"
-                                    android:text="Curiosidad cultural"
+                                    android:text="@string/t_curiosidad_cultural"
                                     android:textColor="@color/sel_texto_motivo"
                                     android:textSize="15sp"
                                     android:textStyle="bold" />
@@ -198,7 +198,7 @@
                                     android:button="@null"
                                     android:gravity="center_vertical"
                                     android:paddingHorizontal="18dp"
-                                    android:text="Trabajo o escuela"
+                                    android:text="@string/t_trabajo_o_escuela"
                                     android:textColor="@color/sel_texto_motivo"
                                     android:textSize="15sp"
                                     android:textStyle="bold" />
@@ -210,7 +210,7 @@
                                 android:layout_width="match_parent"
                                 android:layout_height="56dp"
                                 android:layout_marginTop="20dp"
-                                android:text="Continuar"
+                                android:text="@string/t_continuar"
                                 android:textAllCaps="false"
                                 android:textColor="@color/buti_sobre_acento"
                                 android:textSize="17sp"
@@ -285,7 +285,7 @@
                                 android:layout_marginTop="6dp"
                                 android:gravity="center"
                                 android:lineSpacingExtra="2dp"
-                                android:text="Tu cuenta ya está lista. Empecemos tu primera lección de hñähñu."
+                                android:text="@string/t_tu_cuenta_ya_esta_lista_empecemos_tu_pri"
                                 android:textColor="@color/buti_texto_secundario"
                                 android:textSize="14sp" />
 
@@ -294,7 +294,7 @@
                                 android:layout_width="match_parent"
                                 android:layout_height="56dp"
                                 android:layout_marginTop="20dp"
-                                android:text="Comenzar lección"
+                                android:text="@string/t_comenzar_leccion"
                                 android:textAllCaps="false"
                                 android:textColor="@color/buti_sobre_acento"
                                 android:textSize="17sp"

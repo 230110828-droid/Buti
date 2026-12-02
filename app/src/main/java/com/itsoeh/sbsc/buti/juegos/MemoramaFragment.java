@@ -18,6 +18,7 @@ import androidx.navigation.fragment.NavHostFragment;
 
 import com.itsoeh.sbsc.buti.ProgresoButi;
 import com.itsoeh.sbsc.buti.R;
+import com.itsoeh.sbsc.buti.vocabulario.PalabrasIngles;
 import com.itsoeh.sbsc.buti.SonidosJuego;
 import com.itsoeh.sbsc.buti.ResultadoButi;
 
@@ -152,7 +153,7 @@ public class MemoramaFragment extends Fragment {
         txtMovimientos.setText("0");
         txtParejas.setText("0 / " + TOTAL_PAREJAS);
 
-        txtMensaje.setText("¡Encuentra las imágenes iguales!");
+        txtMensaje.setText(getString(R.string.t_encuentra_las_imagenes_iguales));
 
         gridMemorama.removeAllViews();
 
@@ -249,7 +250,7 @@ public class MemoramaFragment extends Fragment {
 
             primeraCarta = carta;
 
-            txtMensaje.setText("¡Busca su pareja!");
+            txtMensaje.setText(getString(R.string.t_busca_su_pareja));
 
             return;
         }
@@ -304,11 +305,11 @@ public class MemoramaFragment extends Fragment {
             if (palabra != null) {
                 String hnahnu = SonidosJuego.hnahnu(palabra[0], palabra[1]);
                 txtMensaje.setText(hnahnu != null
-                        ? "¡" + palabra[1] + "! En hñähñu: " + hnahnu
-                        : "¡Encontraste una pareja!");
+                        ? getString(R.string.jue_en_hnahnu, PalabrasIngles.traducir(palabra[1]), hnahnu)
+                        : getString(R.string.t_encontraste_una_pareja));
                 SonidosJuego.decirPalabra(requireContext(), palabra[0], palabra[1], 450);
             } else {
-                txtMensaje.setText("¡Encontraste una pareja!");
+                txtMensaje.setText(getString(R.string.t_encontraste_una_pareja));
             }
 
             primeraCarta = null;
@@ -333,7 +334,7 @@ public class MemoramaFragment extends Fragment {
 
             SonidosJuego.tocar(requireContext(), SonidosJuego.Efecto.ERROR);
 
-            txtMensaje.setText("¡Inténtalo nuevamente!");
+            txtMensaje.setText(getString(R.string.t_intentalo_nuevamente));
 
             handler.postDelayed(() -> {
 
@@ -349,7 +350,7 @@ public class MemoramaFragment extends Fragment {
 
                 bloqueado = false;
 
-                txtMensaje.setText("¡Encuentra las imágenes iguales!");
+                txtMensaje.setText(getString(R.string.t_encuentra_las_imagenes_iguales));
 
             }, 900);
         }
@@ -386,16 +387,15 @@ public class MemoramaFragment extends Fragment {
                 restantes
         );
 
-        txtMensaje.setText("¡Completaste el memorama!");
+        txtMensaje.setText(getString(R.string.t_completaste_el_memorama));
 
         SonidosJuego.tocar(requireContext(), SonidosJuego.Efecto.VICTORIA);
 
         // Pantalla del colibrí: muestra el resultado y guarda puntos y racha.
         ResultadoButi.Datos datos = new ResultadoButi.Datos();
-        datos.etiqueta = "MEMORAMA";
-        datos.titulo = "¡Excelente!";
-        datos.mensaje = "¡Encontraste todas las parejas!\n"
-                + "Tiempo: " + tiempoFinal + " · Movimientos: " + movimientos;
+        datos.etiqueta = getString(R.string.t_memorama);
+        datos.titulo = getString(R.string.t_excelente);
+        datos.mensaje = getString(R.string.jue_memorama_msg, tiempoFinal, movimientos);
         datos.correctas = parejasEncontradas;
         datos.total = parejasEncontradas;
         datos.puntos = ProgresoButi.PUNTOS_MEMORAMA;
@@ -404,9 +404,9 @@ public class MemoramaFragment extends Fragment {
         ResultadoButi.mostrarYGuardar(
                 requireContext(),
                 datos,
-                "Jugar otra vez",
+                getString(R.string.t_jugar_otra_vez),
                 this::reiniciarJuego,
-                "Salir",
+                getString(R.string.t_salir),
                 () -> {
                     if (isAdded()) {
                         NavHostFragment.findNavController(this).popBackStack();

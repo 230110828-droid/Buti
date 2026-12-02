@@ -47,6 +47,7 @@ public class MantenimientoActivity extends AppCompatActivity {
 
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_mantenimiento);
+        PantallaButi.centrarActividad(this);   // tablets
 
         txtEstado = findViewById(R.id.txtEstadoMantenimiento);
 
@@ -109,15 +110,15 @@ public class MantenimientoActivity extends AppCompatActivity {
 
     private void verificarEstadoSistema() {
 
-        ponerEstado("Revisando…", R.color.buti_titulo);
+        ponerEstado(getString(R.string.t_revisando), R.color.buti_titulo);
 
         refMantenimiento.addListenerForSingleValueEvent(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
                 if (Boolean.TRUE.equals(snapshot.getValue(Boolean.class))) {
-                    ponerEstado("Seguimos trabajando. Gracias por tu paciencia.", R.color.buti_rosa);
+                    ponerEstado(getString(R.string.t_seguimos_trabajando_gracias_por_tu_pacie), R.color.buti_rosa);
                     LectorVoz.hablar(MantenimientoActivity.this,
-                            "B'ÜTI sigue en mantenimiento. Gracias por tu paciencia.");
+                            getString(R.string.t_b_uti_sigue_en_mantenimiento_gracias_por));
                 } else {
                     entrarALaApp();
                 }
@@ -125,7 +126,7 @@ public class MantenimientoActivity extends AppCompatActivity {
 
             @Override
             public void onCancelled(@NonNull DatabaseError error) {
-                ponerEstado("No se pudo revisar. Revisa tu conexión a internet.", R.color.buti_rosa);
+                ponerEstado(getString(R.string.t_no_se_pudo_revisar_revisa_tu_conexion_a), R.color.buti_rosa);
             }
         });
     }
@@ -139,8 +140,8 @@ public class MantenimientoActivity extends AppCompatActivity {
                 .edit().putBoolean("modo_mantenimiento", false).apply();
 
         new ButiDialogo(this).mostrarExito(
-                "¡B'ÜTI ya está lista!",
-                "Terminamos el mantenimiento. Puedes seguir aprendiendo hñähñu.",
+                getString(R.string.t_b_uti_ya_esta_lista),
+                getString(R.string.t_terminamos_el_mantenimiento_puedes_segui),
                 () -> {
                     Intent intent = new Intent(MantenimientoActivity.this, MainActivity.class);
                     intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);

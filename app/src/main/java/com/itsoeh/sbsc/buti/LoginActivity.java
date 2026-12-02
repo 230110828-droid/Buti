@@ -72,6 +72,7 @@ public class LoginActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_login);
+        PantallaButi.centrarActividad(this);   // tablets
 
         // Inicializar Firebase
         mAuth = FirebaseAuth.getInstance();
@@ -198,7 +199,7 @@ public class LoginActivity extends AppCompatActivity {
         if (TextUtils.isEmpty(correo)) {
 
             edtCorreoLogin.setError(
-                    "Ingresa tu correo electrónico"
+                    getString(R.string.login_err_correo_vacio)
             );
 
             edtCorreoLogin.requestFocus();
@@ -209,7 +210,7 @@ public class LoginActivity extends AppCompatActivity {
         if (!Patterns.EMAIL_ADDRESS.matcher(correo).matches()) {
 
             edtCorreoLogin.setError(
-                    "Ingresa un correo válido"
+                    getString(R.string.login_err_correo_invalido)
             );
 
             edtCorreoLogin.requestFocus();
@@ -220,7 +221,7 @@ public class LoginActivity extends AppCompatActivity {
         if (TextUtils.isEmpty(contrasena)) {
 
             edtContrasenaLogin.setError(
-                    "Ingresa tu contraseña"
+                    getString(R.string.login_hint_contrasena)
             );
 
             edtContrasenaLogin.requestFocus();
@@ -232,9 +233,8 @@ public class LoginActivity extends AppCompatActivity {
 
         // Mostrar mensaje de carga personalizado
         butiDialogo.mostrarCargando(
-                "¡Un momento!",
-                "Estamos preparando tu camino para aprender hñähñu.\n\n"
-                        + "Verificando tus datos..."
+                getString(R.string.comun_un_momento),
+                getString(R.string.login_verificando)
         );
 
         // Verificar cuenta con Firebase
@@ -254,6 +254,13 @@ public class LoginActivity extends AppCompatActivity {
                         // (por si lo cambió desde Editar perfil).
                         FirebaseUser usuarioActual = mAuth.getCurrentUser();
 
+                        // Primero debe verificar su correo.
+                        if (!CuentaButi.puedeEntrar(usuarioActual)) {
+                            butiDialogo.cerrar();
+                            pedirVerificacion(usuarioActual);
+                            return;
+                        }
+
                         if (usuarioActual != null && usuarioActual.getEmail() != null) {
                             FirebaseDatabase.getInstance()
                                     .getReference("usuarios")
@@ -264,11 +271,8 @@ public class LoginActivity extends AppCompatActivity {
 
                         // Mensaje personalizado de bienvenida
                         butiDialogo.mostrarExito(
-                                "¡Qué alegría tenerte de vuelta!",
-                                "Has iniciado sesión correctamente.\n\n"
-                                        + "Tu camino para aprender hñähñu "
-                                        + "y descubrir nuestra cultura "
-                                        + "continúa aquí.",
+                                getString(R.string.login_bienvenida_titulo),
+                                getString(R.string.login_bienvenida_msg),
                                 this::abrirPantallaPrincipal
                         );
 
@@ -279,7 +283,7 @@ public class LoginActivity extends AppCompatActivity {
                         );
 
                         butiDialogo.mostrarError(
-                                "No pudimos iniciar sesión",
+                                getString(R.string.login_error_titulo),
                                 mensaje
                         );
                     }
@@ -315,7 +319,11 @@ public class LoginActivity extends AppCompatActivity {
 
                     @Override
                     public void onResult(GetCredentialResponse respuesta) {
-                        procesarCuentaGoogle(respuesta.getCredential());
+                        try {
+                            procesarCuentaGoogle(respuesta.getCredential());
+                        } catch (Exception e) {
+                            errorGoogle(getString(R.string.google_momento_leer), e);
+                        }
                     }
 
                     @Override
@@ -337,16 +345,15 @@ public class LoginActivity extends AppCompatActivity {
                         if (error instanceof NoCredentialException) {
 
                             butiDialogo.mostrarError(
-                                    "No encontramos cuentas de Google",
-                                    "Agrega una cuenta de Google en tu celular "
-                                            + "(Ajustes > Cuentas) e inténtalo de nuevo."
+                                    getString(R.string.google_sin_cuentas_titulo),
+                                    getString(R.string.google_sin_cuentas_msg)
                             );
                             return;
                         }
 
                         butiDialogo.mostrarError(
-                                "No pudimos conectar con Google",
-                                "Revisa tu conexión a internet e inténtalo nuevamente."
+                                getString(R.string.google_error_titulo),
+                                getString(R.string.google_error_conexion)
                         );
                     }
                 }
@@ -363,8 +370,8 @@ public class LoginActivity extends AppCompatActivity {
             btnGoogleLogin.setEnabled(true);
 
             butiDialogo.mostrarError(
-                    "No pudimos conectar con Google",
-                    "La cuenta seleccionada no es válida. Inténtalo nuevamente."
+                    getString(R.string.google_error_titulo),
+                    getString(R.string.google_cuenta_invalida)
             );
             return;
         }
@@ -381,37 +388,59 @@ public class LoginActivity extends AppCompatActivity {
                 );
 
         butiDialogo.mostrarCargando(
-                "¡Un momento!",
-                "Conectando tu cuenta de Google con B'ÜTI..."
+                getString(R.string.comun_un_momento),
+                getString(R.string.google_conectando)
         );
 
         mAuth.signInWithCredential(credencialFirebase)
                 .addOnCompleteListener(this, task -> {
+                    try {
 
-                    if (isFinishing() || isDestroyed()) {
-                        butiDialogo.cerrar();
-                        return;
+                        if (isFinishing() || isDestroyed()) {
+                            butiDialogo.cerrar();
+                            return;
+                        }
+
+                        if (!task.isSuccessful() || mAuth.getCurrentUser() == null) {
+
+                            btnGoogleLogin.setEnabled(true);
+
+                            android.util.Log.e(
+                                    "LoginActivity",
+                                    "Error al entrar a Firebase con Google",
+                                    task.getException()
+                            );
+
+                            butiDialogo.mostrarError(
+                                    getString(R.string.login_error_titulo),
+                                    obtenerMensajeError(task.getException())
+                            );
+                            return;
+                        }
+
+                        revisarSiEsNuevo(mAuth.getCurrentUser());
+                    } catch (Exception e) {
+                        errorGoogle(getString(R.string.google_momento_firebase), e);
                     }
-
-                    if (!task.isSuccessful() || mAuth.getCurrentUser() == null) {
-
-                        btnGoogleLogin.setEnabled(true);
-
-                        android.util.Log.e(
-                                "LoginActivity",
-                                "Error al entrar a Firebase con Google",
-                                task.getException()
-                        );
-
-                        butiDialogo.mostrarError(
-                                "No pudimos iniciar sesión",
-                                obtenerMensajeError(task.getException())
-                        );
-                        return;
-                    }
-
-                    revisarSiEsNuevo(mAuth.getCurrentUser());
                 });
+    }
+
+    /**
+     * En lugar de que la app se cierre, muestra qué falló con Google.
+     * (El detalle técnico también queda en Logcat con la etiqueta "LoginActivity".)
+     */
+    private void errorGoogle(String momento, Exception e) {
+        android.util.Log.e("LoginActivity", "Fallo con Google " + momento, e);
+
+        if (isFinishing() || isDestroyed()) return;
+
+        btnGoogleLogin.setEnabled(true);
+        butiDialogo.mostrarError(
+                getString(R.string.google_error_titulo),
+                getString(R.string.google_error_detalle, momento,
+                        e.getClass().getSimpleName()
+                                + (e.getMessage() != null ? " — " + e.getMessage() : ""))
+        );
     }
 
     // Si ya tiene datos en la base de datos entra directo;
@@ -423,41 +452,43 @@ public class LoginActivity extends AppCompatActivity {
                 .child(usuario.getUid())
                 .get()
                 .addOnCompleteListener(task -> {
+                    try {
 
-                    btnGoogleLogin.setEnabled(true);
+                        btnGoogleLogin.setEnabled(true);
 
-                    if (isFinishing() || isDestroyed()) {
-                        butiDialogo.cerrar();
-                        return;
-                    }
+                        if (isFinishing() || isDestroyed()) {
+                            butiDialogo.cerrar();
+                            return;
+                        }
 
-                    DataSnapshot datos = task.isSuccessful()
-                            ? task.getResult()
-                            : null;
+                        DataSnapshot datos = task.isSuccessful()
+                                ? task.getResult()
+                                : null;
 
-                    boolean yaRegistrado = datos != null
-                            && datos.child("nombre").exists();
+                        boolean yaRegistrado = datos != null
+                                && datos.child("nombre").exists();
 
-                    if (yaRegistrado) {
+                        if (yaRegistrado) {
 
-                        butiDialogo.mostrarExito(
-                                "¡Qué alegría tenerte de vuelta!",
-                                "Has iniciado sesión con Google.\n\n"
-                                        + "Tu camino para aprender hñähñu "
-                                        + "continúa aquí.",
-                                this::abrirPantallaPrincipal
-                        );
+                            butiDialogo.mostrarExito(
+                                    getString(R.string.login_bienvenida_titulo),
+                                    getString(R.string.google_bienvenida_msg),
+                                    this::abrirPantallaPrincipal
+                            );
 
-                    } else {
+                        } else {
 
-                        butiDialogo.cerrar();
+                            butiDialogo.cerrar();
 
-                        Intent intent = new Intent(
-                                LoginActivity.this,
-                                GoogleOnboardingActivity.class
-                        );
+                            Intent intent = new Intent(
+                                    LoginActivity.this,
+                                    GoogleOnboardingActivity.class
+                            );
 
-                        startActivity(intent);
+                            startActivity(intent);
+                        }
+                    } catch (Exception e) {
+                        errorGoogle(getString(R.string.google_momento_revisar), e);
                     }
                 });
     }
@@ -470,8 +501,7 @@ public class LoginActivity extends AppCompatActivity {
 
         if (error == null) {
 
-            return "Ocurrió un problema inesperado. "
-                    + "Inténtalo nuevamente.";
+            return getString(R.string.err_inesperado);
         }
 
         String codigo = error.getMessage() == null
@@ -480,8 +510,7 @@ public class LoginActivity extends AppCompatActivity {
 
         if (codigo.contains("network")) {
 
-            return "Parece que no tienes una conexión estable.\n\n"
-                    + "Revisa tu internet e inténtalo nuevamente.";
+            return getString(R.string.err_red);
         }
 
         if (codigo.contains("user-not-found")
@@ -489,29 +518,68 @@ public class LoginActivity extends AppCompatActivity {
                 || codigo.contains("wrong-password")
                 || codigo.contains("invalid-login-credentials")) {
 
-            return "El correo o la contraseña no son correctos.\n\n"
-                    + "Verifica tus datos e inténtalo nuevamente.";
+            return getString(R.string.err_credenciales);
         }
 
         if (codigo.contains("too-many-requests")) {
 
-            return "Se han realizado demasiados intentos.\n\n"
-                    + "Espera un momento antes de volver a intentarlo.";
+            return getString(R.string.err_intentos);
         }
 
         if (codigo.contains("user-disabled")) {
 
-            return "Esta cuenta se encuentra deshabilitada.\n\n"
-                    + "Comunícate con el administrador.";
+            return getString(R.string.err_deshabilitada);
         }
 
-        return "No pudimos verificar tus datos en este momento.\n\n"
-                + "Inténtalo nuevamente.";
+        return getString(R.string.err_verificar);
     }
 
     // =========================================
     // ABRIR PANTALLA PRINCIPAL
     // =========================================
+
+    // ------------------------------------------------
+    // VERIFICACIÓN DE CORREO
+    // ------------------------------------------------
+
+    private void pedirVerificacion(FirebaseUser usuario) {
+
+        String correo = usuario != null && usuario.getEmail() != null ? usuario.getEmail() : getString(R.string.verif_tu_correo);
+
+        butiDialogo.mostrarConfirmacion(
+                getString(R.string.verif_titulo),
+                getString(R.string.verif_msg, correo),
+                getString(R.string.verif_reenviar),
+                getString(R.string.comun_entendido),
+                () -> reenviarVerificacion(usuario),
+                () -> mAuth.signOut()
+        );
+    }
+
+    private void reenviarVerificacion(FirebaseUser usuario) {
+
+        if (usuario == null) return;
+
+        usuario.sendEmailVerification().addOnCompleteListener(envio -> {
+
+            mAuth.signOut();
+
+            if (isFinishing() || isDestroyed()) return;
+
+            if (envio.isSuccessful()) {
+                butiDialogo.mostrarExito(
+                        getString(R.string.verif_enviado_titulo),
+                        getString(R.string.verif_enviado_msg),
+                        null
+                );
+            } else {
+                butiDialogo.mostrarError(
+                        getString(R.string.verif_no_enviado_titulo),
+                        getString(R.string.verif_no_enviado_msg)
+                );
+            }
+        });
+    }
 
     private void abrirPantallaPrincipal() {
         verificarMantenimientoYNavegar();

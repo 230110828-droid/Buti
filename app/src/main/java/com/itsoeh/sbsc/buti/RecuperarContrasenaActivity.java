@@ -48,6 +48,7 @@ public class RecuperarContrasenaActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_recuperar_contrasena);
+        PantallaButi.centrarActividad(this);   // tablets
 
         mAuth = FirebaseAuth.getInstance();
 
@@ -85,13 +86,13 @@ public class RecuperarContrasenaActivity extends AppCompatActivity {
             correoUsuario = edtCorreoRecuperar.getText().toString().trim();
 
             if (TextUtils.isEmpty(correoUsuario)) {
-                edtCorreoRecuperar.setError("Ingresa tu correo electrónico");
+                edtCorreoRecuperar.setError(getString(R.string.login_err_correo_vacio));
                 edtCorreoRecuperar.requestFocus();
                 return;
             }
 
             if (!Patterns.EMAIL_ADDRESS.matcher(correoUsuario).matches()) {
-                edtCorreoRecuperar.setError("Ingresa un correo válido");
+                edtCorreoRecuperar.setError(getString(R.string.login_err_correo_invalido));
                 edtCorreoRecuperar.requestFocus();
                 return;
             }
@@ -146,15 +147,14 @@ public class RecuperarContrasenaActivity extends AppCompatActivity {
                     // Por seguridad, Firebase no dice si el correo existe,
                     // así que el mensaje es el mismo en ambos casos.
                     txtMensajeCodigoEnviado.setText(
-                            "Si " + correoUsuario + " está registrado en B'ÜTI, "
-                                    + "te llegará un enlace para crear tu nueva contraseña."
+                            getString(R.string.rec_si_registrado, correoUsuario)
                     );
 
                     if (primeraVez) {
                         layoutPaso1.setVisibility(View.GONE);
                         layoutPaso2.setVisibility(View.VISIBLE);
                     } else {
-                        ButiAviso.mostrar(this, "Te enviamos el enlace otra vez.", ButiAviso.Tipo.EXITO);
+                        ButiAviso.mostrar(this, getString(R.string.t_te_enviamos_el_enlace_otra_vez), ButiAviso.Tipo.EXITO);
                     }
 
                     iniciarEsperaReenvio();
@@ -176,12 +176,12 @@ public class RecuperarContrasenaActivity extends AppCompatActivity {
             @Override
             public void onTick(long restante) {
                 txtReenviarCodigo.setText(
-                        "Reenviar enlace en " + (restante / 1000) + " s");
+                        getString(R.string.rec_reenviar_en, (int) (restante / 1000)));
             }
 
             @Override
             public void onFinish() {
-                txtReenviarCodigo.setText("Reenviar enlace");
+                txtReenviarCodigo.setText(getString(R.string.t_reenviar_enlace));
                 txtReenviarCodigo.setEnabled(true);
             }
         }.start();
@@ -194,18 +194,18 @@ public class RecuperarContrasenaActivity extends AppCompatActivity {
                 : error.getMessage().toLowerCase();
 
         if (detalle.contains("network")) {
-            return "Revisa tu conexión a internet e inténtalo de nuevo.";
+            return getString(R.string.t_revisa_tu_conexion_a_internet_e_intental_2);
         }
 
         if (detalle.contains("too-many-requests") || detalle.contains("blocked")) {
-            return "Se hicieron demasiados intentos. Espera unos minutos.";
+            return getString(R.string.t_se_hicieron_demasiados_intentos_espera_u);
         }
 
         if (detalle.contains("invalid-email") || detalle.contains("badly formatted")) {
-            return "El correo no es válido.";
+            return getString(R.string.t_el_correo_no_es_valido);
         }
 
-        return "No pudimos enviar el enlace. Inténtalo de nuevo.";
+        return getString(R.string.t_no_pudimos_enviar_el_enlace_intentalo_de);
     }
 
     @Override

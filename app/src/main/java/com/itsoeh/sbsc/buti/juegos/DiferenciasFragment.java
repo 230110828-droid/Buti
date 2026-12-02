@@ -29,6 +29,7 @@ import com.google.android.material.card.MaterialCardView;
 import com.itsoeh.sbsc.buti.ButiAviso;
 import com.itsoeh.sbsc.buti.ProgresoButi;
 import com.itsoeh.sbsc.buti.R;
+import com.itsoeh.sbsc.buti.TextosButi;
 import com.itsoeh.sbsc.buti.SonidosJuego;
 import com.itsoeh.sbsc.buti.ResultadoButi;
 
@@ -242,22 +243,21 @@ public class DiferenciasFragment extends Fragment {
             textos.setPadding(dp(14), 0, dp(6), 0);
 
             TextView etiqueta = new TextView(requireContext());
-            etiqueta.setText(String.format(
-                    java.util.Locale.getDefault(), "POSTAL %02d", i + 1));
+            etiqueta.setText(getString(R.string.jue_postal, i + 1));
             etiqueta.setTextColor(color(R.color.buti_resalte));
             etiqueta.setTextSize(10);
             etiqueta.setLetterSpacing(0.1f);
             etiqueta.setTypeface(null, 1);
 
             TextView nombre = new TextView(requireContext());
-            nombre.setText(nombres[i]);
+            nombre.setText(TextosButi.texto(requireContext(), nombres[i]));
             nombre.setTextColor(color(R.color.buti_titulo));
             nombre.setTextSize(16);
             nombre.setTypeface(null, 1);
             nombre.setPadding(0, dp(3), 0, 0);
 
             TextView detalle = new TextView(requireContext());
-            detalle.setText("5 diferencias escondidas");
+            detalle.setText(getString(R.string.t_5_diferencias_escondidas));
             detalle.setTextColor(color(R.color.nivel_azul));
             detalle.setTextSize(12);
             detalle.setTypeface(null, 1);
@@ -299,7 +299,7 @@ public class DiferenciasFragment extends Fragment {
 
         if (bitmapOriginal == null || bitmapCambios == null) {
             ButiAviso.mostrar(this,
-                    "No se pudo cargar la imagen",
+                    getString(R.string.t_no_se_pudo_cargar_la_imagen),
                     ButiAviso.Tipo.ERROR);
             return;
         }
@@ -315,7 +315,7 @@ public class DiferenciasFragment extends Fragment {
         marcasOriginal.limpiar();
         marcasCambios.limpiar();
 
-        txtNombre.setText(nombres[escenario]);
+        txtNombre.setText(TextosButi.texto(requireContext(), nombres[escenario]));
         actualizarContadores();
 
         layoutSeleccion.setVisibility(View.GONE);
@@ -369,7 +369,7 @@ public class DiferenciasFragment extends Fragment {
 
                 if (encontradas[i]) {
                     ButiAviso.mostrar(this,
-                            "Esa ya la encontraste",
+                            getString(R.string.t_esa_ya_la_encontraste),
                             ButiAviso.Tipo.INFO);
                     return;
                 }
@@ -383,7 +383,8 @@ public class DiferenciasFragment extends Fragment {
                 marcasCambios.agregarEncontrada(circulo);
 
                 ButiAviso.mostrar(this,
-                        "¡Bien! " + nombresDiferencias[escenario][i],
+                        getString(R.string.jue_bien_dif,
+                                TextosButi.texto(requireContext(), nombresDiferencias[escenario][i])),
                         ButiAviso.Tipo.EXITO);
 
                 actualizarContadores();
@@ -421,7 +422,7 @@ public class DiferenciasFragment extends Fragment {
                 marcasCambios.mostrarPista(zona);
 
                 ButiAviso.mostrar(this,
-                        "Observa la zona que parpadea",
+                        getString(R.string.t_observa_la_zona_que_parpadea),
                         ButiAviso.Tipo.INFO);
                 return;
             }
@@ -438,11 +439,10 @@ public class DiferenciasFragment extends Fragment {
 
         // Pantalla del colibrí: muestra el resultado y guarda puntos y racha.
         ResultadoButi.Datos datos = new ResultadoButi.Datos();
-        datos.etiqueta = "ENCUENTRA LAS DIFERENCIAS";
-        datos.titulo = "¡Tienes ojo de colibrí!";
-        datos.mensaje = "Lugar: " + nombres[escenario]
-                + "\nIntentos fallidos: " + errores
-                + " · Pistas usadas: " + pistas;
+        datos.etiqueta = getString(R.string.t_encuentra_las_diferencias);
+        datos.titulo = getString(R.string.t_tienes_ojo_de_colibri);
+        datos.mensaje = getString(R.string.jue_dif_msg,
+                TextosButi.texto(requireContext(), nombres[escenario]), errores, pistas);
         datos.correctas = 5;
         datos.total = 5;
         datos.puntos = ProgresoButi.PUNTOS_DIFERENCIAS;
@@ -451,9 +451,9 @@ public class DiferenciasFragment extends Fragment {
         ResultadoButi.mostrarYGuardar(
                 requireContext(),
                 datos,
-                "Volver a jugar",
+                getString(R.string.t_volver_a_jugar),
                 this::iniciarJuego,
-                "Elegir otro lugar",
+                getString(R.string.t_elegir_otro_lugar),
                 this::mostrarSeleccion
         );
     }
@@ -471,8 +471,8 @@ public class DiferenciasFragment extends Fragment {
     private void actualizarContadores() {
 
         txtEncontradas.setText(
-                "Encontradas: " + contarEncontradas() + " / " + TOTAL_DIFERENCIAS);
-        txtErrores.setText("Intentos fallidos: " + errores);
+                getString(R.string.jue_encontradas, contarEncontradas(), TOTAL_DIFERENCIAS));
+        txtErrores.setText(getString(R.string.jue_fallidos, errores));
     }
 
     private int contarEncontradas() {

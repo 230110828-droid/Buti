@@ -59,7 +59,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
-                android:text="Elige tu avatar"
+                android:text="@string/t_elige_tu_avatar"
                 android:textColor="@color/buti_crema"
                 android:textSize="21sp"
                 android:textStyle="bold" />
@@ -68,7 +68,7 @@
                 android:id="@+id/txtNombreAvatar"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Toca uno para verlo"
+                android:text="@string/t_toca_uno_para_verlo"
                 android:textColor="@color/buti_dorado"
                 android:textSize="14sp" />
 
@@ -95,7 +95,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="54dp"
                 android:enabled="false"
-                android:text="Usar este avatar"
+                android:text="@string/t_usar_este_avatar"
                 android:textAllCaps="false"
                 android:textColor="@color/buti_sobre_acento"
                 android:textSize="16sp"
@@ -109,7 +109,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="52dp"
                 android:layout_marginTop="8dp"
-                android:text="Mejor subo una foto de mi galería"
+                android:text="@string/t_mejor_subo_una_foto_de_mi_galeria"
                 android:textAllCaps="false"
                 android:textColor="@color/buti_titulo"
                 app:cornerRadius="16dp"
@@ -126,7 +126,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="Quitar foto"
+                    android:text="@string/t_quitar_foto"
                     android:textAllCaps="false"
                     android:textColor="@color/buti_rosa" />
 
@@ -136,7 +136,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="Cancelar"
+                    android:text="@string/t_cancelar"
                     android:textAllCaps="false"
                     android:textColor="@color/buti_texto_secundario" />
 

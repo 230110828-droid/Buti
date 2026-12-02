@@ -15,8 +15,16 @@ import java.util.Map;
  * imagen / audio / audio2 -> nombre del archivo que ya viene dentro de la app
  *                            (drawable y res/raw), por ejemplo "img_colores_blanco".
  * imagenBase64 / audioBase64 -> archivo subido desde el panel de Admin.
+ * ingles -> significado en inglés (para la app en inglés; opcional).
+ * ubicacion -> comunidad o lugar donde se dice así (opcional).
+ * nota -> uso, variante o comentario (opcional).
+ * estado -> "edicion" mientras el admin la prepara (los estudiantes no la ven);
+ *           si no tiene estado, está publicada (así las palabras de antes siguen visibles).
  */
 public class PalabraButi {
+
+    public static final String PUBLICADO = "publicado";
+    public static final String EDICION = "edicion";
 
     public String id = "";
     public String categoria = "";
@@ -30,6 +38,13 @@ public class PalabraButi {
 
     public String imagenBase64 = "";
     public String audioBase64 = "";
+
+    public String ingles = "";
+    public String ubicacion = "";
+    public String nota = "";
+
+    /** "" o "publicado" = la ven los estudiantes; "edicion" = solo el admin. */
+    public String estado = "";
 
     public PalabraButi() {
         // Requerido por Firebase
@@ -54,6 +69,10 @@ public class PalabraButi {
         p.audio2 = texto(dato, "audio2");
         p.imagenBase64 = texto(dato, "imagenBase64");
         p.audioBase64 = texto(dato, "audioBase64");
+        p.estado = texto(dato, "estado");
+        p.ingles = texto(dato, "ingles");
+        p.ubicacion = texto(dato, "ubicacion");
+        p.nota = texto(dato, "nota");
 
         Long orden = dato.child("orden").getValue(Long.class);
         p.orden = orden == null ? 0 : orden.intValue();
@@ -75,8 +94,18 @@ public class PalabraButi {
         mapa.put("audio2", vacioANull(audio2));
         mapa.put("imagenBase64", vacioANull(imagenBase64));
         mapa.put("audioBase64", vacioANull(audioBase64));
+        mapa.put("ingles", vacioANull(ingles == null ? "" : ingles.trim()));
+        mapa.put("ubicacion", vacioANull(ubicacion == null ? "" : ubicacion.trim()));
+        mapa.put("nota", vacioANull(nota == null ? "" : nota.trim()));
+        // Publicada no se guarda (es lo normal); solo se marca "edicion".
+        mapa.put("estado", estaPublicada() ? null : EDICION);
 
         return mapa;
+    }
+
+    @Exclude
+    public boolean estaPublicada() {
+        return !EDICION.equals(estado);
     }
 
     @Exclude
@@ -104,6 +133,10 @@ public class PalabraButi {
         p.audio2 = audio2;
         p.imagenBase64 = imagenBase64;
         p.audioBase64 = audioBase64;
+        p.estado = estado;
+        p.ingles = ingles;
+        p.ubicacion = ubicacion;
+        p.nota = nota;
 
         return p;
     }

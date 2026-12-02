@@ -76,6 +76,9 @@ public final class FotoPerfil {
             if (recursoAvatar(context, avatar[0]) != 0) lista.add(avatar);
         }
 
+        // Avatares de temporada que ya compró en la tienda.
+        lista.addAll(TiendaButi.avataresComprados(context));
+
         return lista;
     }
 

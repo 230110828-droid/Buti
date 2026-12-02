@@ -75,6 +75,7 @@ public class RegistroActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_registro);
+        PantallaButi.centrarActividad(this);   // tablets
 
         mAuth = FirebaseAuth.getInstance();
 
@@ -279,31 +280,31 @@ public class RegistroActivity extends AppCompatActivity {
         actualizarRequisito(
                 txtReqLongitud,
                 longitudValida,
-                "Mínimo 8 caracteres"
+                getString(R.string.reg_req_8)
         );
 
         actualizarRequisito(
                 txtReqMayuscula,
                 mayusculaValida,
-                "Una letra mayúscula (A-Z)"
+                getString(R.string.reg_req_mayus)
         );
 
         actualizarRequisito(
                 txtReqMinuscula,
                 minusculaValida,
-                "Una letra minúscula (a-z)"
+                getString(R.string.reg_req_minus)
         );
 
         actualizarRequisito(
                 txtReqNumero,
                 numeroValido,
-                "Un número (0-9)"
+                getString(R.string.reg_req_numero)
         );
 
         actualizarRequisito(
                 txtReqEspecial,
                 especialValido,
-                "Un carácter especial (!@#$...)"
+                getString(R.string.reg_req_especial)
         );
 
         int puntos = 0;
@@ -322,22 +323,22 @@ public class RegistroActivity extends AppCompatActivity {
         // Colores de la paleta B'ÜTI (cambian solos en modo oscuro)
         if (contrasena.isEmpty()) {
 
-            nivel = "Seguridad de la contraseña";
+            nivel = getString(R.string.reg_seguridad);
             color = ContextCompat.getColor(this, R.color.buti_texto);
 
         } else if (puntos <= 2) {
 
-            nivel = "Seguridad: débil";
+            nivel = getString(R.string.reg_seg_debil);
             color = ContextCompat.getColor(this, R.color.buti_rosa);
 
         } else if (puntos <= 4) {
 
-            nivel = "Seguridad: media";
+            nivel = getString(R.string.reg_seg_media);
             color = ContextCompat.getColor(this, R.color.buti_naranja);
 
         } else {
 
-            nivel = "Seguridad: fuerte";
+            nivel = getString(R.string.reg_seg_fuerte);
             color = ContextCompat.getColor(this, R.color.buti_exito);
         }
 
@@ -397,21 +398,21 @@ public class RegistroActivity extends AppCompatActivity {
 
         if (nombre.isEmpty()) {
 
-            edtNombre.setError("Escribe tu nombre completo");
+            edtNombre.setError(getString(R.string.reg_hint_nombre));
             edtNombre.requestFocus();
             return;
         }
 
         if (correo.isEmpty()) {
 
-            edtCorreo.setError("Escribe tu correo electrónico");
+            edtCorreo.setError(getString(R.string.reg_err_correo));
             edtCorreo.requestFocus();
             return;
         }
 
         if (!Patterns.EMAIL_ADDRESS.matcher(correo).matches()) {
 
-            edtCorreo.setError("Escribe un correo válido");
+            edtCorreo.setError(getString(R.string.reg_err_correo_invalido));
             edtCorreo.requestFocus();
             return;
         }
@@ -419,14 +420,14 @@ public class RegistroActivity extends AppCompatActivity {
         if (!contrasenaSegura()) {
 
             edtContrasena.setError(
-                    "Completa todos los requisitos de seguridad"
+                    getString(R.string.reg_err_requisitos)
             );
 
             edtContrasena.requestFocus();
 
             ButiAviso.mostrar(
                     this,
-                    "Tu contraseña debe cumplir los 5 requisitos.",
+                    getString(R.string.reg_err_5_requisitos),
                     ButiAviso.Tipo.ERROR
             );
 
@@ -436,7 +437,7 @@ public class RegistroActivity extends AppCompatActivity {
         if (!contrasena.equals(confirmar)) {
 
             edtConfirmarContrasena.setError(
-                    "Las contraseñas no coinciden"
+                    getString(R.string.reg_err_no_coinciden)
             );
 
             edtConfirmarContrasena.requestFocus();
@@ -447,7 +448,7 @@ public class RegistroActivity extends AppCompatActivity {
 
             ButiAviso.mostrar(
                     this,
-                    "Debes aceptar los términos y condiciones.",
+                    getString(R.string.reg_err_terminos),
                     ButiAviso.Tipo.INFO
             );
 
@@ -457,8 +458,8 @@ public class RegistroActivity extends AppCompatActivity {
         btnCrearCuenta.setEnabled(false);
 
         butiDialogo.mostrarCargando(
-                "Creando tu cuenta",
-                "Estamos preparando tu camino para aprender hñähñu..."
+                getString(R.string.reg_creando_titulo),
+                getString(R.string.reg_creando_msg)
         );
 
         mAuth.createUserWithEmailAndPassword(correo, contrasena)
@@ -479,7 +480,7 @@ public class RegistroActivity extends AppCompatActivity {
                         );
 
                         butiDialogo.mostrarError(
-                                "No pudimos crear tu cuenta",
+                                getString(R.string.reg_error_titulo),
                                 mensaje
                         );
 
@@ -499,9 +500,8 @@ public class RegistroActivity extends AppCompatActivity {
                         );
 
                         butiDialogo.mostrarError(
-                                "Algo salió mal",
-                                "Tu cuenta se creó, pero no pudimos abrirla. "
-                                        + "Intenta iniciar sesión."
+                                getString(R.string.reg_algo_mal_titulo),
+                                getString(R.string.reg_algo_mal_msg)
                         );
 
                         return;
@@ -519,24 +519,20 @@ public class RegistroActivity extends AppCompatActivity {
 
         if (error instanceof FirebaseAuthUserCollisionException) {
 
-            return "Este correo ya tiene una cuenta. "
-                    + "Intenta iniciar sesión.";
+            return getString(R.string.reg_err_ya_existe);
         }
 
         if (error instanceof FirebaseAuthInvalidCredentialsException) {
 
-            return "Firebase rechazó los datos de acceso. "
-                    + "Verifica el correo y vuelve a intentarlo.";
+            return getString(R.string.reg_err_rechazo);
         }
 
         if (error instanceof FirebaseNetworkException) {
 
-            return "No hay conexión estable. "
-                    + "Revisa tu internet e inténtalo otra vez.";
+            return getString(R.string.reg_err_red);
         }
 
-        return "Ocurrió un problema al crear tu cuenta.\n\n"
-                + "Inténtalo de nuevo en un momento.";
+        return getString(R.string.reg_err_general);
     }
 
     // ------------------------------------------------
@@ -586,13 +582,22 @@ public class RegistroActivity extends AppCompatActivity {
                                         )
                                 );
 
-                        butiDialogo.mostrarExito(
-                                "¡Cuenta creada!",
-                                "Bienvenido a B'ÜTI, " + nombre + ".\n\n"
-                                        + "Ya puedes iniciar sesión y comenzar "
-                                        + "a aprender hñähñu.",
-                                this::finish
-                        );
+                        // Correo de verificación: sin verificarlo no se puede entrar.
+                        usuario.sendEmailVerification().addOnCompleteListener(envio -> {
+
+                            FirebaseAuth.getInstance().signOut();
+
+                            if (isFinishing() || isDestroyed()) return;
+
+                            butiDialogo.mostrarExito(
+                                    getString(R.string.reg_creada_titulo),
+                                    getString(R.string.reg_creada_bienvenida, nombre) + "\n\n"
+                                            + (envio.isSuccessful()
+                                            ? getString(R.string.reg_creada_correo_ok, correo)
+                                            : getString(R.string.reg_creada_correo_error)),
+                                    this::finish
+                            );
+                        });
 
                     } else {
 
@@ -607,10 +612,8 @@ public class RegistroActivity extends AppCompatActivity {
                         );
 
                         butiDialogo.mostrarError(
-                                "No guardamos tus datos",
-                                "Tu cuenta se creó, pero no pudimos guardar "
-                                        + "tu información. Revisa tu internet "
-                                        + "e inténtalo de nuevo."
+                                getString(R.string.reg_no_guardamos_titulo),
+                                getString(R.string.reg_no_guardamos_msg)
                         );
                     }
                 });

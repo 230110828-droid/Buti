@@ -49,7 +49,7 @@
                     android:layout_marginStart="7dp"
                     android:layout_marginEnd="7dp"
                     android:letterSpacing="0.14"
-                    android:text="MI PROGRESO"
+                    android:text="@string/t_mi_progreso"
                     android:textColor="@color/buti_dorado"
                     android:textSize="11sp"
                     android:textStyle="bold" />
@@ -99,7 +99,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
                 android:gravity="center"
-                android:text="Usuario"
+                android:text="@string/t_usuario"
                 android:textColor="@color/buti_crema"
                 android:textSize="21sp"
                 android:textStyle="bold" />
@@ -108,7 +108,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
-                android:text="Aprendiz de hñähñu"
+                android:text="@string/t_aprendiz_de_hnahnu"
                 android:textColor="#F5DCCB"
                 android:textSize="13sp" />
 
@@ -148,7 +148,7 @@
                             android:id="@+id/imgRachaMaguey"
                             android:layout_width="30dp"
                             android:layout_height="30dp"
-                            android:contentDescription="Maguey de tu racha"
+                            android:contentDescription="@string/t_maguey_de_tu_racha"
                             android:scaleType="fitCenter"
                             android:src="@drawable/ic_maguey2" />
 
@@ -169,7 +169,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
                         android:letterSpacing="0.08"
-                        android:text="RACHA"
+                        android:text="@string/t_racha"
                         android:textColor="@color/buti_texto_secundario"
                         android:textSize="11sp"
                         android:textStyle="bold" />
@@ -207,7 +207,7 @@
                         <ImageView
                             android:layout_width="22dp"
                             android:layout_height="22dp"
-                            android:contentDescription="Puntos"
+                            android:contentDescription="@string/t_puntos_2"
                             android:scaleType="fitCenter"
                             android:src="@drawable/ic_estrella_puntos" />
 
@@ -228,7 +228,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
                         android:letterSpacing="0.08"
-                        android:text="PUNTOS"
+                        android:text="@string/t_puntos"
                         android:textColor="@color/buti_texto_secundario"
                         android:textSize="11sp"
                         android:textStyle="bold" />
@@ -266,7 +266,7 @@
                         <ImageView
                             android:layout_width="24dp"
                             android:layout_height="24dp"
-                            android:contentDescription="Nivel"
+                            android:contentDescription="@string/t_nivel_12"
                             android:scaleType="fitCenter"
                             android:src="@drawable/ic_rombo7" />
 
@@ -275,7 +275,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="5dp"
-                            android:text="Nv. 1"
+                            android:text="@string/t_nv_1"
                             android:textColor="@color/buti_titulo"
                             android:textSize="22sp"
                             android:textStyle="bold" />
@@ -287,7 +287,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
                         android:letterSpacing="0.08"
-                        android:text="NIVEL"
+                        android:text="@string/t_nivel"
                         android:textColor="@color/buti_texto_secundario"
                         android:textSize="11sp"
                         android:textStyle="bold" />
@@ -319,7 +319,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Insignias"
+                    android:text="@string/t_insignias"
                     android:textColor="@color/buti_titulo"
                     android:textSize="18sp"
                     android:textStyle="bold" />
@@ -328,7 +328,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="Logros que podrás conseguir mientras aprendes."
+                    android:text="@string/t_logros_que_podras_conseguir_mientras_apr"
                     android:textColor="@color/buti_texto_secundario"
                     android:textSize="12sp" />
 
@@ -369,7 +369,7 @@
                         android:layout_height="match_parent"
                         android:layout_margin="5dp"
                         android:background="@drawable/bg_insignia_circulo"
-                        android:contentDescription="Primera lección"
+                        android:contentDescription="@string/t_primera_leccion"
                         android:padding="11dp"
                         android:scaleType="fitCenter"
                         android:src="@drawable/ic_candado3" />
@@ -381,7 +381,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="6dp"
                     android:gravity="center"
-                    android:text="Primera lección"
+                    android:text="@string/t_primera_leccion"
                     android:textColor="@color/buti_texto"
                     android:textSize="11sp"
                     android:textStyle="bold" />
@@ -391,7 +391,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="Pendiente"
+                    android:text="@string/t_pendiente"
                     android:textColor="@color/buti_texto_secundario"
                     android:textSize="10sp" />
 
@@ -421,7 +421,7 @@
                         android:layout_height="match_parent"
                         android:layout_margin="5dp"
                         android:background="@drawable/bg_insignia_circulo"
-                        android:contentDescription="Aprendiz constante"
+                        android:contentDescription="@string/t_aprendiz_constante"
                         android:padding="11dp"
                         android:scaleType="fitCenter"
                         android:src="@drawable/ic_candado3" />
@@ -433,7 +433,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="6dp"
                     android:gravity="center"
-                    android:text="Aprendiz constante"
+                    android:text="@string/t_aprendiz_constante"
                     android:textColor="@color/buti_texto"
                     android:textSize="11sp"
                     android:textStyle="bold" />
@@ -443,7 +443,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="Pendiente"
+                    android:text="@string/t_pendiente"
                     android:textColor="@color/buti_texto_secundario"
                     android:textSize="10sp" />
 
@@ -473,7 +473,7 @@
                         android:layout_height="match_parent"
                         android:layout_margin="5dp"
                         android:background="@drawable/bg_insignia_circulo"
-                        android:contentDescription="Conocimiento"
+                        android:contentDescription="@string/t_conocimiento"
                         android:padding="11dp"
                         android:scaleType="fitCenter"
                         android:src="@drawable/ic_candado3" />
@@ -485,7 +485,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="6dp"
                     android:gravity="center"
-                    android:text="Conocimiento"
+                    android:text="@string/t_conocimiento"
                     android:textColor="@color/buti_texto"
                     android:textSize="11sp"
                     android:textStyle="bold" />
@@ -495,7 +495,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="Pendiente"
+                    android:text="@string/t_pendiente"
                     android:textColor="@color/buti_texto_secundario"
                     android:textSize="10sp" />
 
@@ -525,7 +525,7 @@
                         android:layout_height="match_parent"
                         android:layout_margin="5dp"
                         android:background="@drawable/bg_insignia_circulo"
-                        android:contentDescription="Maestro Buti"
+                        android:contentDescription="@string/t_maestro_buti"
                         android:padding="11dp"
                         android:scaleType="fitCenter"
                         android:src="@drawable/ic_candado3" />
@@ -537,7 +537,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="6dp"
                     android:gravity="center"
-                    android:text="Maestro Buti"
+                    android:text="@string/t_maestro_buti"
                     android:textColor="@color/buti_texto"
                     android:textSize="11sp"
                     android:textStyle="bold" />
@@ -547,7 +547,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="Pendiente"
+                    android:text="@string/t_pendiente"
                     android:textColor="@color/buti_texto_secundario"
                     android:textSize="10sp" />
 
@@ -577,7 +577,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Puntos de la semana"
+                    android:text="@string/t_puntos_de_la_semana"
                     android:textColor="@color/buti_titulo"
                     android:textSize="18sp"
                     android:textStyle="bold" />
@@ -586,7 +586,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="Lo que ganaste en los últimos 7 días."
+                    android:text="@string/t_lo_que_ganaste_en_los_ultimos_7_dias"
                     android:textColor="@color/buti_texto_secundario"
                     android:textSize="12sp" />
 
@@ -614,7 +614,7 @@
                     android:id="@+id/graficaSemanaProgreso"
                     android:layout_width="match_parent"
                     android:layout_height="170dp"
-                    android:contentDescription="Gráfica de puntos de los últimos 7 días" />
+                    android:contentDescription="@string/t_grafica_de_puntos_de_los_ultimos_7_dias" />
 
                 <TextView
                     android:id="@+id/txtResumenSemanaProgreso"
@@ -656,7 +656,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Avance por nivel"
+                    android:text="@string/t_avance_por_nivel"
                     android:textColor="@color/buti_titulo"
                     android:textSize="18sp"
                     android:textStyle="bold" />
@@ -665,7 +665,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="Etapas completadas en cada nivel."
+                    android:text="@string/t_etapas_completadas_en_cada_nivel"
                     android:textColor="@color/buti_texto_secundario"
                     android:textSize="12sp" />
 
@@ -693,7 +693,7 @@
                     android:id="@+id/graficaNivelesProgreso"
                     android:layout_width="match_parent"
                     android:layout_height="170dp"
-                    android:contentDescription="Gráfica de etapas completadas por nivel" />
+                    android:contentDescription="@string/t_grafica_de_etapas_completadas_por_nivel" />
 
                 <TextView
                     android:id="@+id/txtResumenNivelesProgreso"
@@ -735,7 +735,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Actividad reciente"
+                    android:text="@string/t_actividad_reciente"
                     android:textColor="@color/buti_titulo"
                     android:textSize="18sp"
                     android:textStyle="bold" />
@@ -776,7 +776,7 @@
                     android:layout_marginStart="12dp"
                     android:layout_weight="1"
                     android:lineSpacingExtra="2dp"
-                    android:text="Todavía no tienes actividades registradas."
+                    android:text="@string/t_todavia_no_tienes_actividades_registrada"
                     android:textColor="@color/buti_texto"
                     android:textSize="14sp" />
 
@@ -803,7 +803,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="8dp"
                 android:layout_marginEnd="8dp"
-                android:text="Cada etapa te acerca a nuestras raíces"
+                android:text="@string/t_cada_etapa_te_acerca_a_nuestras_raices"
                 android:textColor="@color/buti_resalte"
                 android:textSize="12sp"
                 android:textStyle="italic" />

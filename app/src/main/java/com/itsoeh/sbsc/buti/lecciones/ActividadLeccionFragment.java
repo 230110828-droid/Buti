@@ -39,6 +39,7 @@ import com.itsoeh.sbsc.buti.ButiAviso;
 import com.itsoeh.sbsc.buti.ProgresoButi;
 import com.itsoeh.sbsc.buti.ResultadoButi;
 import com.itsoeh.sbsc.buti.R;
+import com.itsoeh.sbsc.buti.vocabulario.PalabrasIngles;
 import com.itsoeh.sbsc.buti.vocabulario.VocabularioNube;
 
 import java.text.BreakIterator;
@@ -117,6 +118,12 @@ public class ActividadLeccionFragment extends Fragment {
     private int indicePalabra = 0;
     private int indicePregunta = 0;
     private String respuestaCorrectaEvaluacion = "";
+
+    // Verdadero / falso: la explicación que se muestra al responder.
+    private String explicacionVerdaderoFalso = null;
+
+    // Tiempo de la etapa (para guardarlo y mostrarlo al final).
+    private long inicioEtapaMs = 0;
     private int aciertos = 0;
     private int puntosObtenidos = 0;
     private int totalDescubre = 0;
@@ -372,6 +379,8 @@ public class ActividadLeccionFragment extends Fragment {
         detenerTemporizador();
         detenerAudio();
 
+        inicioEtapaMs = android.os.SystemClock.elapsedRealtime();
+
         indicePregunta = 0;
         indicePalabra = 0;
         aciertos = 0;
@@ -409,7 +418,7 @@ public class ActividadLeccionFragment extends Fragment {
             pantallaResultado = null;
         }
 
-        txtEtapa.setText("ETAPA " + numeroEtapa);
+        txtEtapa.setText(getString(R.string.act_etapa_n, numeroEtapa));
         txtPuntos.setText("0");
         personajeNina = (numeroNivel % 2 != 0);
         progresoVisual = 0;
@@ -422,7 +431,7 @@ public class ActividadLeccionFragment extends Fragment {
         txtTraduccion.setVisibility(View.GONE);
         txtTemporizador.setVisibility(View.GONE);
 
-        txtPalabra.setText("¡Aprende algo nuevo!");
+        txtPalabra.setText(getString(R.string.t_aprende_algo_nuevo));
 
         imgActividad.setVisibility(View.GONE);
         imgReto.setVisibility(View.GONE);
@@ -587,10 +596,10 @@ public class ActividadLeccionFragment extends Fragment {
         detenerTemporizador();
         detenerAudio();
 
-        txtInstruccion.setText("LECCIÓN NO DISPONIBLE");
+        txtInstruccion.setText(getString(R.string.t_leccion_no_disponible));
 
         txtDescripcion.setText(
-                "Todavía no tenemos suficiente vocabulario para esta categoría."
+                getString(R.string.t_todavia_no_tenemos_suficiente_vocabulari)
         );
 
         txtPalabra.setText(nombreNivel);
@@ -607,12 +616,12 @@ public class ActividadLeccionFragment extends Fragment {
         cardRetoEspecial.setVisibility(View.GONE);
 
         txtPregunta.setText(
-                "Esta actividad estará disponible próximamente."
+                getString(R.string.t_esta_actividad_estara_disponible_proxima)
         );
 
-        mostrarResultado("Puedes regresar a las etapas.", CAFE);
+        mostrarResultado(getString(R.string.t_puedes_regresar_a_las_etapas), CAFE);
 
-        btnContinuar.setText("Volver");
+        btnContinuar.setText(getString(R.string.t_volver));
         btnContinuar.setEnabled(true);
         btnContinuar.setOnClickListener(v -> volverAEtapas());
     }
@@ -769,7 +778,7 @@ public class ActividadLeccionFragment extends Fragment {
                 personajeNina ? R.drawable.ic_nina_pensando : R.drawable.ic_nino_pensando
         );
         if (txtMensajeReaccionActividad != null) {
-            txtMensajeReaccionActividad.setText("¡Vamos paso a paso! Escucha, observa y aprende.");
+            txtMensajeReaccionActividad.setText(getString(R.string.t_vamos_paso_a_paso_escucha_observa_y_apre));
         }
     }
 
@@ -781,8 +790,8 @@ public class ActividadLeccionFragment extends Fragment {
                 : (personajeNina ? R.drawable.ic_nina_animando : R.drawable.ic_nino_animando));
         if (txtMensajeReaccionActividad != null) {
             txtMensajeReaccionActividad.setText(acierto
-                    ? "¡Muy bien! Cada respuesta te acerca a la meta."
-                    : "¡No te rindas! Equivocarse también ayuda a aprender.");
+                    ? getString(R.string.t_muy_bien_cada_respuesta_te_acerca_a_la_m)
+                    : getString(R.string.t_no_te_rindas_equivocarse_tambien_ayuda_a));
         }
         // La personita "brinca" de gusto o se sacude para animarte.
         imgPersonajeActividad.animate().cancel();
@@ -936,10 +945,10 @@ public class ActividadLeccionFragment extends Fragment {
 
     private void iniciarDescubre() {
 
-        txtInstruccion.setText("ESCUCHA Y DESCUBRE");
+        txtInstruccion.setText(getString(R.string.t_escucha_y_descubre));
 
         txtDescripcion.setText(
-                "Escucha la palabra en Hñähñu y selecciona la imagen que representa lo que escuchaste."
+                getString(R.string.t_escucha_la_palabra_en_hnahnu_y_seleccion)
         );
 
         imgActividad.setVisibility(View.GONE);
@@ -979,20 +988,20 @@ public class ActividadLeccionFragment extends Fragment {
         if (preguntasDescubre.size() < 4) {
 
             mostrarResultado(
-                    "No hay suficientes imágenes y audios disponibles para esta actividad.",
+                    getString(R.string.t_no_hay_suficientes_imagenes_y_audios_dis),
                     ROSA
             );
 
-            txtPalabra.setText("Actividad no disponible");
+            txtPalabra.setText(getString(R.string.t_actividad_no_disponible));
 
             txtPregunta.setText(
-                    "Se necesitan al menos cuatro palabras con imagen y audio."
+                    getString(R.string.t_se_necesitan_al_menos_cuatro_palabras_co)
             );
 
             btnEscuchar.setVisibility(View.GONE);
             contenedorOpciones.setVisibility(View.GONE);
 
-            btnContinuar.setText("Volver a etapas");
+            btnContinuar.setText(getString(R.string.t_volver_a_etapas));
             btnContinuar.setEnabled(true);
             btnContinuar.setOnClickListener(v -> volverAEtapas());
 
@@ -1018,23 +1027,22 @@ public class ActividadLeccionFragment extends Fragment {
         indicePalabra = preguntasDescubre.get(indicePregunta);
 
         txtNumeroPregunta.setText(
-                "Pregunta " + (indicePregunta + 1)
-                        + " de " + totalDescubre
+                getString(R.string.act_pregunta_n, indicePregunta + 1, totalDescubre)
         );
 
         barraProgreso.setMax(totalDescubre);
         barraProgreso.setProgress(indicePregunta);
 
-        txtPalabra.setText("¿Qué imagen escuchas?");
+        txtPalabra.setText(getString(R.string.t_que_imagen_escuchas));
 
         txtTraduccion.setVisibility(View.GONE);
 
         txtPregunta.setText(
-                "Presiona el botón de audio y selecciona la imagen correcta."
+                getString(R.string.t_presiona_el_boton_de_audio_y_selecciona)
         );
 
         mostrarResultado(
-                "Escucha con atención antes de responder.",
+                getString(R.string.t_escucha_con_atencion_antes_de_responder),
                 CAFE
         );
 
@@ -1043,7 +1051,7 @@ public class ActividadLeccionFragment extends Fragment {
 
         crearOpcionesImagen(indicePalabra);
 
-        btnContinuar.setText("Escucha y selecciona");
+        btnContinuar.setText(getString(R.string.t_escucha_y_selecciona));
         btnContinuar.setEnabled(false);
     }
 
@@ -1143,7 +1151,7 @@ public class ActividadLeccionFragment extends Fragment {
             imagen.setScaleType(ImageView.ScaleType.FIT_CENTER);
             imagen.setPadding(dp(10), dp(10), dp(10), dp(10));
             imagen.setImageResource(recurso);
-            imagen.setContentDescription("Opción de imagen");
+            imagen.setContentDescription(getString(R.string.t_opcion_de_imagen));
 
             tarjeta.addView(imagen);
             tarjeta.setTag(opcion);
@@ -1178,8 +1186,7 @@ public class ActividadLeccionFragment extends Fragment {
             tarjeta.setStrokeWidth(dp(3));
 
             mostrarResultado(
-                    "¡Correcto! +" + PUNTOS_ACIERTO + " puntos. «" + hnahnu
-                            + "» significa «" + espanol + "».",
+                    getString(R.string.act_correcto_significa, PUNTOS_ACIERTO, hnahnu, espanol),
                     VERDE
             );
 
@@ -1192,9 +1199,7 @@ public class ActividadLeccionFragment extends Fragment {
             marcarTarjetaCorrecta(correcta);
 
             mostrarResultado(
-                    "Incorrecto. Lo que escuchaste fue «" + hnahnu
-                            + "», que significa «" + espanol
-                            + "». La verás otra vez en el repaso.",
+                    getString(R.string.act_incorrecto_escuchaste, hnahnu, espanol),
                     ROSA
             );
         }
@@ -1206,8 +1211,8 @@ public class ActividadLeccionFragment extends Fragment {
 
         btnContinuar.setText(
                 indicePregunta == totalDescubre - 1
-                        ? "Terminar etapa"
-                        : "Siguiente palabra"
+                        ? getString(R.string.t_terminar_etapa)
+                        : getString(R.string.t_siguiente_palabra)
         );
 
         btnContinuar.setEnabled(true);
@@ -1273,10 +1278,10 @@ public class ActividadLeccionFragment extends Fragment {
 
     private void iniciarCompletar() {
 
-        txtInstruccion.setText("COMPLETA PALABRAS");
+        txtInstruccion.setText(getString(R.string.t_completa_palabras_2));
 
         txtDescripcion.setText(
-                "Observa la palabra en español y construye su traducción en Hñähñu. Algunas letras ya estarán colocadas como ayuda."
+                getString(R.string.t_observa_la_palabra_en_espanol_y_construy)
         );
 
         btnEscuchar.setVisibility(View.VISIBLE);
@@ -1319,7 +1324,7 @@ public class ActividadLeccionFragment extends Fragment {
         prepararLetrasConAyuda();
 
         txtNumeroPregunta.setText(
-                "Palabra " + (indicePregunta + 1) + " de " + total
+                getString(R.string.act_palabra_n, indicePregunta + 1, total)
         );
 
         barraProgreso.setMax(total);
@@ -1330,17 +1335,17 @@ public class ActividadLeccionFragment extends Fragment {
 
         configurarImagen(vocabulario[indicePalabra][0]);
 
-        txtPregunta.setText("Forma la palabra en Hñähñu.");
+        txtPregunta.setText(getString(R.string.t_forma_la_palabra_en_hnahnu));
 
         actualizarEspacios();
         crearBancoLetras();
 
         mostrarResultado(
-                "Selecciona las letras que faltan para completar la palabra.",
+                getString(R.string.t_selecciona_las_letras_que_faltan_para_co),
                 CAFE
         );
 
-        btnContinuar.setText("Comprobar palabra");
+        btnContinuar.setText(getString(R.string.t_comprobar_palabra));
         btnContinuar.setEnabled(true);
         btnContinuar.setOnClickListener(v -> comprobarPalabra());
     }
@@ -1511,8 +1516,7 @@ public class ActividadLeccionFragment extends Fragment {
         ultimaPosicionColocada = -1;
 
         txtPregunta.setText(
-                "Letras colocadas: " + colocadas
-                        + " de " + cantidad
+                getString(R.string.act_letras_colocadas, colocadas, cantidad)
         );
     }
 
@@ -1565,7 +1569,7 @@ public class ActividadLeccionFragment extends Fragment {
 
         casilla.setTextColor(texto);
         casilla.setBackground(fondo);
-        casilla.setContentDescription(letra == null ? "Espacio vacío" : "Letra " + letra);
+        casilla.setContentDescription(letra == null ? getString(R.string.t_espacio_vacio) : getString(R.string.act_letra_n, letra));
 
         return casilla;
     }
@@ -1747,7 +1751,7 @@ public class ActividadLeccionFragment extends Fragment {
         if (letrasFaltantes.isEmpty()) {
 
             mostrarResultado(
-                    "Ya tienes todas las letras. Comprueba tu respuesta.",
+                    getString(R.string.t_ya_tienes_todas_las_letras_comprueba_tu),
                     VERDE
             );
         }
@@ -1773,7 +1777,7 @@ public class ActividadLeccionFragment extends Fragment {
             if (letra == null) {
 
                 mostrarResultado(
-                        "Todavía faltan caracteres para completar la palabra.",
+                        getString(R.string.t_todavia_faltan_caracteres_para_completar),
                         ROSA
                 );
 
@@ -1805,8 +1809,7 @@ public class ActividadLeccionFragment extends Fragment {
             sumarAcierto();
 
             mostrarResultado(
-                    "¡Excelente! +" + PUNTOS_ACIERTO + " puntos. Formaste «"
-                            + palabraObjetivo + "» (" + espanol + ").",
+                    getString(R.string.act_excelente_formaste, PUNTOS_ACIERTO, palabraObjetivo, espanol),
                     VERDE
             );
 
@@ -1817,13 +1820,11 @@ public class ActividadLeccionFragment extends Fragment {
             registrarPalabraParaRepasar(indicePalabra);
 
             mostrarResultado(
-                    "Incorrecto. Escribiste «" + palabraConstruida
-                            + "», pero la palabra correcta es «" + palabraObjetivo
-                            + "» (" + espanol + "). La verás otra vez en el repaso.",
+                    getString(R.string.act_incorrecto_escribiste, palabraConstruida, palabraObjetivo, espanol),
                     ROSA
             );
 
-            txtTraduccion.setText("Correcta: " + palabraObjetivo + " = " + espanol);
+            txtTraduccion.setText(getString(R.string.act_correcta, palabraObjetivo, espanol));
         }
 
         txtTraduccion.setVisibility(View.VISIBLE);
@@ -1840,8 +1841,8 @@ public class ActividadLeccionFragment extends Fragment {
 
         btnContinuar.setText(
                 indicePregunta >= total
-                        ? "Terminar etapa"
-                        : "Siguiente palabra"
+                        ? getString(R.string.t_terminar_etapa)
+                        : getString(R.string.t_siguiente_palabra)
         );
 
         btnContinuar.setEnabled(true);
@@ -1875,10 +1876,10 @@ public class ActividadLeccionFragment extends Fragment {
 
     private void iniciarRelaciona() {
 
-        txtInstruccion.setText("RELACIONA");
+        txtInstruccion.setText(getString(R.string.t_relaciona_2));
 
         txtDescripcion.setText(
-                "Relaciona cada palabra en español con su traducción en Hñähñu."
+                getString(R.string.t_relaciona_cada_palabra_en_espanol_con_su)
         );
 
         btnEscuchar.setVisibility(View.GONE);
@@ -1932,24 +1933,22 @@ public class ActividadLeccionFragment extends Fragment {
         Collections.shuffle(ladoHnahnu);
 
         txtNumeroPregunta.setText(
-                "Parejas " + (indicePregunta + 1)
-                        + " y " + (indicePregunta + 2)
-                        + " de " + total
+                getString(R.string.act_parejas_n, indicePregunta + 1, indicePregunta + 2, total)
         );
 
         barraProgreso.setMax(total);
         barraProgreso.setProgress(indicePregunta);
 
-        txtPalabra.setText("Encuentra las parejas");
+        txtPalabra.setText(getString(R.string.t_encuentra_las_parejas));
         txtTraduccion.setVisibility(View.GONE);
 
         txtPregunta.setText(
-                "Toca una palabra en español y después su traducción."
+                getString(R.string.t_toca_una_palabra_en_espanol_y_despues_su)
         );
 
-        mostrarResultado("Une las dos columnas.", CAFE);
+        mostrarResultado(getString(R.string.t_une_las_dos_columnas), CAFE);
 
-        btnContinuar.setText("Siguientes parejas");
+        btnContinuar.setText(getString(R.string.t_siguientes_parejas));
         btnContinuar.setEnabled(false);
 
         for (int indice : parejas) {
@@ -2090,8 +2089,7 @@ public class ActividadLeccionFragment extends Fragment {
             marcarParejaRelacion(espanol, FONDO_ACIERTO);
 
             mostrarResultado(
-                    "¡Muy bien! +" + PUNTOS_ACIERTO + " puntos. «" + palabraEspanol
-                            + "» se dice «" + palabraHnahnu + "».",
+                    getString(R.string.act_muy_bien_se_dice, PUNTOS_ACIERTO, palabraEspanol, palabraHnahnu),
                     VERDE
             );
 
@@ -2101,8 +2099,7 @@ public class ActividadLeccionFragment extends Fragment {
             marcarParejaRelacion(espanol, FONDO_ERROR);
 
             mostrarResultado(
-                    "Incorrecto. «" + palabraEspanol + "» se dice «" + palabraHnahnu
-                            + "». La verás otra vez en el repaso.",
+                    getString(R.string.act_incorrecto_se_dice, palabraEspanol, palabraHnahnu),
                     ROSA
             );
         }
@@ -2114,8 +2111,8 @@ public class ActividadLeccionFragment extends Fragment {
 
             btnContinuar.setText(
                     indicePregunta >= obtenerTotalRelacion()
-                            ? "Terminar etapa"
-                            : "Siguientes parejas"
+                            ? getString(R.string.t_terminar_etapa)
+                            : getString(R.string.t_siguientes_parejas)
             );
 
             btnContinuar.setEnabled(true);
@@ -2172,10 +2169,10 @@ public class ActividadLeccionFragment extends Fragment {
 
     private void iniciarRetoMemoria() {
 
-        txtInstruccion.setText("RETO DE MEMORIA");
+        txtInstruccion.setText(getString(R.string.t_reto_de_memoria));
 
         txtDescripcion.setText(
-                "Observa cada tarjeta, memoriza las palabras y después demuestra cuánto recuerdas."
+                getString(R.string.t_observa_cada_tarjeta_memoriza_las_palabr)
         );
 
         btnEscuchar.setVisibility(View.GONE);
@@ -2237,25 +2234,23 @@ public class ActividadLeccionFragment extends Fragment {
         String hnahnu = primeraVariante(vocabulario[indice][1]);
 
         txtNumeroPregunta.setText(
-                "Memorización " + (indiceTarjetaMemoria + 1)
-                        + " de " + palabrasMemoria.size()
+                getString(R.string.act_memoria_n, indiceTarjetaMemoria + 1, palabrasMemoria.size())
         );
 
         txtPalabra.setText(espanol);
 
         txtPistaReto.setText(
-                "Tarjeta " + (indiceTarjetaMemoria + 1)
-                        + " de " + palabrasMemoria.size()
+                getString(R.string.act_tarjeta_n, indiceTarjetaMemoria + 1, palabrasMemoria.size())
         );
 
         txtPregunta.setText(
-                "En Hñähñu se dice:\n\n" + hnahnu
+                getString(R.string.act_en_hnahnu_se_dice, hnahnu)
         );
 
         txtTraduccion.setVisibility(View.GONE);
 
         mostrarResultadoDirecto(
-                "Observa bien la palabra y su significado para recordarlos."
+                getString(R.string.t_observa_bien_la_palabra_y_su_significado)
         );
 
         ocultarOpciones();
@@ -2265,9 +2260,9 @@ public class ActividadLeccionFragment extends Fragment {
         btnContinuar.setEnabled(true);
 
         if (indiceTarjetaMemoria == palabrasMemoria.size() - 1) {
-            btnContinuar.setText("Comenzar preguntas");
+            btnContinuar.setText(getString(R.string.t_comenzar_preguntas));
         } else {
-            btnContinuar.setText("Siguiente tarjeta");
+            btnContinuar.setText(getString(R.string.t_siguiente_tarjeta));
         }
 
         btnContinuar.setOnClickListener(v -> {
@@ -2299,7 +2294,7 @@ public class ActividadLeccionFragment extends Fragment {
         actualizarColibriActividad();
 
         txtDescripcion.setText(
-                "Ahora demuestra lo que memorizaste. Selecciona el significado correcto de cada palabra en Hñähñu."
+                getString(R.string.t_ahora_demuestra_lo_que_memorizaste_selec)
         );
 
         mostrarPreguntaMemoria();
@@ -2328,24 +2323,23 @@ public class ActividadLeccionFragment extends Fragment {
         String correcta = vocabulario[indiceCorrecto][0];
 
         txtNumeroPregunta.setText(
-                "Pregunta " + (indicePregunta + 1)
-                        + " de " + palabrasMemoria.size()
+                getString(R.string.act_pregunta_n, indicePregunta + 1, palabrasMemoria.size())
         );
 
         txtPalabra.setText(hnahnu);
 
         txtPistaReto.setText(
-                "Recuerda las tarjetas que acabas de observar."
+                getString(R.string.t_recuerda_las_tarjetas_que_acabas_de_obse)
         );
 
         txtPregunta.setText(
-                "¿Qué significa esta palabra en español?"
+                getString(R.string.t_que_significa_esta_palabra_en_espanol)
         );
 
         txtTraduccion.setVisibility(View.GONE);
 
         mostrarResultadoDirecto(
-                "Selecciona la traducción correcta."
+                getString(R.string.t_selecciona_la_traduccion_correcta)
         );
 
         // La respuesta correcta será la palabra en español.
@@ -2399,7 +2393,7 @@ public class ActividadLeccionFragment extends Fragment {
             botonesOpciones[i].setVisibility(View.GONE);
         }
 
-        btnContinuar.setText("Selecciona una respuesta");
+        btnContinuar.setText(getString(R.string.t_selecciona_una_respuesta));
         btnContinuar.setEnabled(false);
     }
 
@@ -2422,8 +2416,7 @@ public class ActividadLeccionFragment extends Fragment {
             sumarAcierto();
 
             mostrarResultado(
-                    "¡Excelente! +" + PUNTOS_ACIERTO + " puntos. Recordaste que significa «"
-                            + correcta + "».",
+                    getString(R.string.act_excelente_recordaste, PUNTOS_ACIERTO, correcta),
                     VERDE
             );
 
@@ -2431,13 +2424,12 @@ public class ActividadLeccionFragment extends Fragment {
             registrarPalabraParaRepasar(indiceCorrecto);
 
             mostrarResultado(
-                    "Incorrecto. La respuesta correcta era «" + correcta
-                            + "». La verás otra vez en el repaso.",
+                    getString(R.string.act_incorrecto_era, correcta),
                     ROSA
             );
 
             txtTraduccion.setText(
-                    "Significado: " + correcta
+                    getString(R.string.act_significado, correcta)
             );
 
             txtTraduccion.setVisibility(View.VISIBLE);
@@ -2473,8 +2465,8 @@ public class ActividadLeccionFragment extends Fragment {
 
         btnContinuar.setText(
                 indicePregunta >= palabrasMemoria.size()
-                        ? "Terminar reto"
-                        : "Siguiente pregunta"
+                        ? getString(R.string.t_terminar_reto)
+                        : getString(R.string.t_siguiente_pregunta)
         );
 
         btnContinuar.setEnabled(true);
@@ -2501,10 +2493,10 @@ public class ActividadLeccionFragment extends Fragment {
 
     private void iniciarEvaluacion() {
 
-        txtInstruccion.setText("EVALUACIÓN FINAL");
+        txtInstruccion.setText(getString(R.string.t_evaluacion_final_2));
 
         txtDescripcion.setText(
-                "Responde las 10 preguntas antes de que termine el tiempo."
+                getString(R.string.t_responde_las_10_preguntas_antes_de_que_t)
         );
 
         btnEscuchar.setVisibility(View.VISIBLE);
@@ -2538,8 +2530,7 @@ public class ActividadLeccionFragment extends Fragment {
         respondida = false;
 
         txtNumeroPregunta.setText(
-                "Pregunta " + (indicePregunta + 1)
-                        + " de " + TOTAL_EVALUACION
+                getString(R.string.act_pregunta_n, indicePregunta + 1, TOTAL_EVALUACION)
         );
 
         barraProgreso.setMax(TOTAL_EVALUACION);
@@ -2549,14 +2540,20 @@ public class ActividadLeccionFragment extends Fragment {
 
         configurarImagen(espanol);
 
-        int tipo = indicePregunta % 3;
+        int tipo = indicePregunta % 4;
 
-        if (tipo == 0) {
+        explicacionVerdaderoFalso = null;
+
+        if (tipo == 3) {
+
+            mostrarVerdaderoFalso(espanol, hnahnu);
+
+        } else if (tipo == 0) {
 
             txtPalabra.setText(espanol);
 
             txtPregunta.setText(
-                    "¿Cómo se dice esta palabra en Hñähñu?"
+                    getString(R.string.t_como_se_dice_esta_palabra_en_hnahnu)
             );
 
             btnEscuchar.setVisibility(View.VISIBLE);
@@ -2569,7 +2566,7 @@ public class ActividadLeccionFragment extends Fragment {
             txtPalabra.setText(hnahnu);
 
             txtPregunta.setText(
-                    "¿Qué significa esta palabra?"
+                    getString(R.string.t_que_significa_esta_palabra)
             );
 
             btnEscuchar.setVisibility(View.GONE);
@@ -2578,10 +2575,10 @@ public class ActividadLeccionFragment extends Fragment {
 
         } else {
 
-            txtPalabra.setText("Escucha y responde");
+            txtPalabra.setText(getString(R.string.t_escucha_y_responde));
 
             txtPregunta.setText(
-                    "¿Qué palabra escuchaste?"
+                    getString(R.string.t_que_palabra_escuchaste)
             );
 
             btnEscuchar.setVisibility(View.VISIBLE);
@@ -2590,10 +2587,52 @@ public class ActividadLeccionFragment extends Fragment {
             configurarOpcionesEvaluacion(espanol, false);
         }
 
-        btnContinuar.setText("Selecciona una respuesta");
+        btnContinuar.setText(getString(R.string.t_selecciona_una_respuesta));
         btnContinuar.setEnabled(false);
 
         iniciarTemporizador();
+    }
+
+    /**
+     * Pregunta de verdadero o falso: «X» significa «Y».
+     * La mitad de las veces el significado es el correcto y la otra mitad uno equivocado.
+     */
+    private void mostrarVerdaderoFalso(String espanol, String hnahnu) {
+
+        // Un significado equivocado de otra palabra de la lección.
+        String otro = null;
+        for (int indice : preguntas) {
+            String candidata = vocabulario[indice][0];
+            if (!candidata.equalsIgnoreCase(espanol)) {
+                otro = candidata;
+                if (Math.random() < 0.5) break;
+            }
+        }
+
+        boolean esVerdad = otro == null || Math.random() < 0.5;
+        String significado = esVerdad ? espanol : otro;
+
+        txtPalabra.setText("«" + hnahnu + "»");
+        txtPregunta.setText(getString(R.string.act_verdadero_falso, significado));
+
+        btnEscuchar.setVisibility(View.VISIBLE);
+        btnEscuchar.setOnClickListener(v -> reproducirAudio());
+
+        explicacionVerdaderoFalso = getString(R.string.act_significa, hnahnu, espanol);
+
+        String correcta = esVerdad ? getString(R.string.t_verdadero) : getString(R.string.t_falso);
+        respuestaCorrectaEvaluacion = correcta;
+
+        mostrarOpcionesGenericas();
+
+        prepararBotonOpcion(botonesOpciones[0], getString(R.string.t_verdadero),
+                v -> responderEvaluacion(getString(R.string.t_verdadero), correcta));
+        prepararBotonOpcion(botonesOpciones[1], getString(R.string.t_falso),
+                v -> responderEvaluacion(getString(R.string.t_falso), correcta));
+
+        for (int i = 2; i < botonesOpciones.length; i++) {
+            botonesOpciones[i].setVisibility(View.GONE);
+        }
     }
 
     private void configurarOpcionesEvaluacion(
@@ -2657,21 +2696,27 @@ public class ActividadLeccionFragment extends Fragment {
             sumarAcierto();
 
             mostrarResultado(
-                    "¡Respuesta correcta! +" + PUNTOS_ACIERTO + " puntos.",
+                    getString(R.string.act_respuesta_correcta_puntos, PUNTOS_ACIERTO),
                     VERDE
             );
+
+            if (explicacionVerdaderoFalso != null) {
+                txtTraduccion.setText(explicacionVerdaderoFalso);
+                txtTraduccion.setVisibility(View.VISIBLE);
+            }
 
         } else {
             registrarPalabraParaRepasar(indicePalabra);
 
             mostrarResultado(
-                    "Incorrecto. La respuesta correcta era «" + correcta
-                            + "». La verás otra vez en el repaso.",
+                    getString(R.string.act_incorrecto_era, correcta),
                     ROSA
             );
 
             txtTraduccion.setText(
-                    "Respuesta correcta: " + correcta
+                    explicacionVerdaderoFalso != null
+                            ? explicacionVerdaderoFalso
+                            : getString(R.string.act_respuesta_correcta, correcta)
             );
 
             txtTraduccion.setVisibility(View.VISIBLE);
@@ -2707,8 +2752,8 @@ public class ActividadLeccionFragment extends Fragment {
 
         btnContinuar.setText(
                 indicePregunta >= TOTAL_EVALUACION
-                        ? "Ver resultado"
-                        : "Siguiente pregunta"
+                        ? getString(R.string.t_ver_resultado)
+                        : getString(R.string.t_siguiente_pregunta)
         );
 
         btnContinuar.setEnabled(true);
@@ -2762,12 +2807,12 @@ public class ActividadLeccionFragment extends Fragment {
                 registrarPalabraParaRepasar(indicePalabra);
 
                 mostrarResultado(
-                        "¡Se terminó el tiempo! La respuesta correcta era: " + correcta,
+                        getString(R.string.act_se_termino_tiempo, correcta),
                         ROSA
                 );
 
                 txtTraduccion.setText(
-                        "Respuesta correcta: " + correcta
+                        getString(R.string.act_respuesta_correcta, correcta)
                 );
                 txtTraduccion.setVisibility(View.VISIBLE);
 
@@ -2792,8 +2837,8 @@ public class ActividadLeccionFragment extends Fragment {
 
                 btnContinuar.setText(
                         indicePregunta >= TOTAL_EVALUACION
-                                ? "Ver resultado"
-                                : "Siguiente pregunta"
+                                ? getString(R.string.t_ver_resultado)
+                                : getString(R.string.t_siguiente_pregunta)
                 );
 
                 btnContinuar.setEnabled(true);
@@ -2802,7 +2847,7 @@ public class ActividadLeccionFragment extends Fragment {
                         mostrarPreguntaEvaluacion()
                 );
 
-                txtTemporizador.setText("Tiempo terminado");
+                txtTemporizador.setText(getString(R.string.t_tiempo_terminado));
             }
 
         }.start();
@@ -2881,11 +2926,10 @@ public class ActividadLeccionFragment extends Fragment {
         btnValidarManual.setVisibility(View.GONE);
         restaurarBotonesOpciones();
 
-        txtInstruccion.setText("RONDA DE REPASO");
+        txtInstruccion.setText(getString(R.string.t_ronda_de_repaso));
 
         txtDescripcion.setText(
-                "Vuelve a responder las palabras que fallaste. Solo tienes una oportunidad "
-                        + "y cada acierto vale " + PUNTOS_REPASO + " puntos."
+                getString(R.string.act_repaso_instruccion, PUNTOS_REPASO)
         );
 
         // El colibrí NO se reinicia: sigue desde donde iba y en el repaso avanza
@@ -2896,9 +2940,9 @@ public class ActividadLeccionFragment extends Fragment {
         mostrarPreguntaRepaso();
 
         // Se muestra después de preparar la pregunta para que no se borre.
-        String avisoRepaso = "¡Segunda oportunidad! Tienes " + palabrasFallidas.size()
-                + (palabrasFallidas.size() == 1 ? " palabra" : " palabras")
-                + " para repasar.";
+        String avisoRepaso = palabrasFallidas.size() == 1
+                ? getString(R.string.act_segunda_1)
+                : getString(R.string.act_segunda_n, palabrasFallidas.size());
         mostrarResultadoDirecto(avisoRepaso);
         if (txtMensajeReaccionActividad != null) {
             txtMensajeReaccionActividad.setText(avisoRepaso);
@@ -2947,14 +2991,14 @@ public class ActividadLeccionFragment extends Fragment {
         respondida = false;
 
         txtNumeroPregunta.setText(
-                "Repaso " + (indiceRepaso + 1) + " de " + palabrasFallidas.size()
+                getString(R.string.act_repaso_n, indiceRepaso + 1, palabrasFallidas.size())
         );
 
         txtTraduccion.setVisibility(View.GONE);
         configurarImagen(espanol);
 
         txtPalabra.setText(espanol);
-        txtPregunta.setText("¿Cómo se dice «" + espanol + "» en hñähñu?");
+        txtPregunta.setText(getString(R.string.act_como_se_dice, espanol));
 
         btnEscuchar.setVisibility(View.VISIBLE);
         btnEscuchar.setOnClickListener(v -> reproducirAudio());
@@ -2996,7 +3040,7 @@ public class ActividadLeccionFragment extends Fragment {
             botonesOpciones[i].setVisibility(View.GONE);
         }
 
-        btnContinuar.setText("Selecciona una respuesta");
+        btnContinuar.setText(getString(R.string.t_selecciona_una_respuesta));
         btnContinuar.setEnabled(false);
     }
 
@@ -3017,16 +3061,14 @@ public class ActividadLeccionFragment extends Fragment {
             animarMarcador();
 
             mostrarResultado(
-                    "¡Ahora sí! +" + PUNTOS_REPASO + " puntos. «" + espanol
-                            + "» se dice «" + correcta + "».",
+                    getString(R.string.act_ahora_si, PUNTOS_REPASO, espanol, correcta),
                     VERDE
             );
 
         } else {
 
             mostrarResultado(
-                    "Incorrecto. «" + espanol + "» se dice «" + correcta
-                            + "». Sigue practicándola.",
+                    getString(R.string.act_incorrecto_sigue, espanol, correcta),
                     ROSA
             );
         }
@@ -3054,8 +3096,8 @@ public class ActividadLeccionFragment extends Fragment {
 
         btnContinuar.setText(
                 indiceRepaso >= palabrasFallidas.size()
-                        ? "Ver resultado"
-                        : "Siguiente palabra"
+                        ? getString(R.string.t_ver_resultado)
+                        : getString(R.string.t_siguiente_palabra)
         );
 
         btnContinuar.setEnabled(true);
@@ -3074,6 +3116,12 @@ public class ActividadLeccionFragment extends Fragment {
         int total = obtenerTotalEtapa();
         int totalRepaso = enRepaso ? palabrasFallidas.size() : 0;
 
+        // Tiempo de la etapa y porcentaje de aciertos al primer intento.
+        int segundos = inicioEtapaMs > 0
+                ? (int) ((android.os.SystemClock.elapsedRealtime() - inicioEtapaMs) / 1000)
+                : 0;
+        int porcentaje = total > 0 ? Math.round(aciertos * 100f / total) : 0;
+
         // Aprobar: en la evaluación 7 de 10; en las demás, la mitad.
         // Los aciertos del repaso también cuentan para aprobar.
         int aciertosTotales = aciertos + aciertosRepaso;
@@ -3083,11 +3131,11 @@ public class ActividadLeccionFragment extends Fragment {
                 : aciertosTotales >= Math.max(1, (total + 1) / 2);
 
         // Pantalla de fondo (por si se cierra el diálogo).
-        txtNumeroPregunta.setText("RESULTADO FINAL");
+        txtNumeroPregunta.setText(getString(R.string.t_resultado_final));
         barraProgreso.setMax(Math.max(1, total));
         barraProgreso.setProgress(Math.max(1, total));
 
-        txtPalabra.setText(aprobado ? "¡Lo lograste!" : "¡Sigue practicando!");
+        txtPalabra.setText(aprobado ? getString(R.string.t_lo_lograste) : getString(R.string.t_sigue_practicando));
         txtTraduccion.setVisibility(View.GONE);
         imgActividad.setVisibility(View.GONE);
 
@@ -3101,16 +3149,18 @@ public class ActividadLeccionFragment extends Fragment {
         cardRetoEspecial.setVisibility(View.GONE);
 
         StringBuilder resumen = new StringBuilder();
-        resumen.append("Correctas: ").append(aciertos).append(" de ").append(total);
+        resumen.append(getString(R.string.act_correctas, aciertos, total));
 
         if (totalRepaso > 0) {
-            resumen.append("\nRepaso: ").append(aciertosRepaso).append(" de ").append(totalRepaso);
+            resumen.append(getString(R.string.act_res_repaso, aciertosRepaso, totalRepaso));
         }
 
-        resumen.append("\nPuntos: ").append(puntosObtenidos);
+        resumen.append(getString(R.string.act_res_puntos, puntosObtenidos));
+        resumen.append(getString(R.string.act_res_tiempo, ProgresoButi.formatoTiempo(segundos)));
+        resumen.append(getString(R.string.act_res_aciertos, porcentaje));
 
         if (!palabrasParaRepasar.isEmpty()) {
-            resumen.append("\n\nPALABRAS PARA REPASAR:\n");
+            resumen.append(getString(R.string.act_palabras_repasar));
             for (String palabra : palabrasParaRepasar) {
                 resumen.append("• ").append(palabra).append("\n");
             }
@@ -3121,14 +3171,14 @@ public class ActividadLeccionFragment extends Fragment {
 
         mostrarResultado(
                 aprobado
-                        ? "¡Excelente trabajo! Completaste esta etapa."
+                        ? getString(R.string.t_excelente_trabajo_completaste_esta_etapa)
                         : (numeroEtapa == 5
-                           ? "Necesitas al menos 7 respuestas correctas para aprobar."
-                           : "Necesitas más aciertos. Vuelve a intentarlo."),
+                           ? getString(R.string.t_necesitas_al_menos_7_respuestas_correcta)
+                           : getString(R.string.t_necesitas_mas_aciertos_vuelve_a_intentar)),
                 aprobado ? VERDE : ROSA
         );
 
-        btnContinuar.setText(aprobado ? "Volver a etapas" : "Reintentar");
+        btnContinuar.setText(aprobado ? getString(R.string.t_volver_a_etapas) : getString(R.string.t_reintentar));
         btnContinuar.setEnabled(true);
         btnContinuar.setOnClickListener(v -> {
             if (aprobado) volverAEtapas();
@@ -3137,15 +3187,16 @@ public class ActividadLeccionFragment extends Fragment {
 
         // Pantalla del colibrí.
         ResultadoButi.Datos datos = new ResultadoButi.Datos();
-        datos.etiqueta = "ETAPA " + numeroEtapa + " · NIVEL " + numeroNivel;
-        datos.titulo = aprobado ? "¡Lo lograste!" : "¡Sigue practicando!";
+        datos.etiqueta = getString(R.string.act_etapa_nivel, numeroEtapa, numeroNivel);
+        datos.titulo = aprobado ? getString(R.string.t_lo_lograste) : getString(R.string.t_sigue_practicando);
         datos.mensaje = aprobado
                 ? (palabrasParaRepasar.isEmpty()
-                   ? "¡Perfecto! No tienes palabras pendientes."
-                   : "Completaste la etapa. Repasa las palabras que fallaste.")
+                   ? getString(R.string.t_perfecto_no_tienes_palabras_pendientes)
+                   : getString(R.string.t_completaste_la_etapa_repasa_las_palabras))
                 : (numeroEtapa == 5
-                   ? "Necesitas al menos 7 respuestas correctas para aprobar."
-                   : "Necesitas acertar al menos la mitad. ¡Tú puedes!");
+                   ? getString(R.string.t_necesitas_al_menos_7_respuestas_correcta)
+                   : getString(R.string.t_necesitas_acertar_al_menos_la_mitad_tu_p));
+        datos.mensaje += getString(R.string.act_tiempo_aciertos, ProgresoButi.formatoTiempo(segundos), porcentaje);
         datos.correctas = aciertos;
         datos.total = total;
         datos.repasoCorrectas = aciertosRepaso;
@@ -3157,13 +3208,13 @@ public class ActividadLeccionFragment extends Fragment {
 
         pantallaResultado = aprobado
                 ? ResultadoButi.mostrar(requireContext(), datos,
-                "Volver a etapas", this::volverAEtapas,
-                "Repetir etapa", this::configurarActividad)
+                getString(R.string.t_volver_a_etapas), this::volverAEtapas,
+                getString(R.string.t_repetir_etapa), this::configurarActividad)
                 : ResultadoButi.mostrar(requireContext(), datos,
-                "Reintentar", this::configurarActividad,
-                "Volver a etapas", this::volverAEtapas);
+                getString(R.string.t_reintentar), this::configurarActividad,
+                getString(R.string.t_volver_a_etapas), this::volverAEtapas);
 
-        guardarProgreso(aprobado);
+        guardarProgreso(aprobado, segundos, porcentaje);
     }
 
     // =========================================================
@@ -3196,7 +3247,7 @@ public class ActividadLeccionFragment extends Fragment {
 
             ButiAviso.mostrar(
                     this,
-                    "No se encontró el audio de esta palabra.",
+                    getString(R.string.t_no_se_encontro_el_audio_de_esta_palabra),
                     ButiAviso.Tipo.INFO
             );
 
@@ -3223,7 +3274,7 @@ public class ActividadLeccionFragment extends Fragment {
 
                 ButiAviso.mostrar(
                         this,
-                        "No se pudo cargar el audio.",
+                        getString(R.string.t_no_se_pudo_cargar_el_audio),
                         ButiAviso.Tipo.ERROR
                 );
             }
@@ -3234,7 +3285,7 @@ public class ActividadLeccionFragment extends Fragment {
 
             ButiAviso.mostrar(
                     this,
-                    "No se pudo reproducir el audio.",
+                    getString(R.string.t_no_se_pudo_reproducir_el_audio),
                     ButiAviso.Tipo.ERROR
             );
         }
@@ -3286,7 +3337,7 @@ public class ActividadLeccionFragment extends Fragment {
         String nombre = "img_"
                 + categoria
                 + "_"
-                + normalizar(palabra);
+                + normalizar(PalabrasIngles.aEspanol(palabra));
 
         return getResources().getIdentifier(
                 nombre,
@@ -3411,14 +3462,14 @@ public class ActividadLeccionFragment extends Fragment {
     // =========================================================
 
     // Guarda la etapa y la racha automáticamente (sin botón).
-    private void guardarProgreso(boolean aprobado) {
+    private void guardarProgreso(boolean aprobado, int segundos, int porcentaje) {
 
         if (guardando) return;
 
         if (FirebaseAuth.getInstance().getCurrentUser() == null) {
             ButiAviso.mostrar(
                     this,
-                    "Inicia sesión para guardar tus puntos y tu racha.",
+                    getString(R.string.t_inicia_sesion_para_guardar_tus_puntos_y),
                     ButiAviso.Tipo.INFO
             );
             if (pantallaResultado != null) pantallaResultado.ponerRacha(0);
@@ -3432,11 +3483,24 @@ public class ActividadLeccionFragment extends Fragment {
                 numeroEtapa,
                 puntosObtenidos,
                 aprobado,
+                segundos,
+                porcentaje,
                 (puntosSumados, racha) -> {
 
                     guardando = false;
 
                     if (!isAdded() || getView() == null) return;
+
+                    // Diamantes ganados la primera vez que aprueba.
+                    int diamantes = ProgresoButi.tomarDiamantesGanados();
+                    if (diamantes > 0) {
+                        ButiAviso.mostrar(
+                                this,
+                                diamantes == 1 ? getString(R.string.act_ganaste_1)
+                                        : getString(R.string.act_ganaste_n, diamantes),
+                                ButiAviso.Tipo.EXITO
+                        );
+                    }
 
                     if (pantallaResultado != null) {
                         pantallaResultado.ponerRacha(racha);

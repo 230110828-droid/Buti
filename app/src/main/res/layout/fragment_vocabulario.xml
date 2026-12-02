@@ -57,7 +57,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="7dp"
                         android:letterSpacing="0.12"
-                        android:text="B'ÜTI · APRENDE Y DESCUBRE"
+                        android:text="@string/t_b_uti_aprende_y_descubre"
                         android:textColor="@color/buti_dorado"
                         android:textSize="10sp"
                         android:textStyle="bold" />
@@ -68,7 +68,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
-                    android:text="Mi vocabulario"
+                    android:text="@string/t_mi_vocabulario"
                     android:textColor="@color/buti_crema"
                     android:textSize="28sp"
                     android:textStyle="bold" />
@@ -84,7 +84,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
                     android:lineSpacingExtra="3dp"
-                    android:text="Explora, aprende y escucha nuevas palabras de la lengua hñähñu."
+                    android:text="@string/t_explora_aprende_y_escucha_nuevas_palabra"
                     android:textColor="#F5DCCB"
                     android:textSize="13sp" />
 
@@ -94,7 +94,7 @@
                 android:layout_width="96dp"
                 android:layout_height="96dp"
                 android:layout_marginStart="6dp"
-                android:contentDescription="Colibrí de B'ÜTI"
+                android:contentDescription="@string/t_colibri_de_b_uti"
                 android:scaleType="fitCenter"
                 android:src="@drawable/ic_colibri_volando" />
 
@@ -118,7 +118,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="10dp"
-                android:text="Lo básico"
+                android:text="@string/t_lo_basico"
                 android:textColor="@color/buti_titulo"
                 android:textSize="21sp"
                 android:textStyle="bold" />
@@ -130,7 +130,7 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="15dp"
             android:layout_marginTop="3dp"
-            android:text="Comienza con palabras de uso cotidiano."
+            android:text="@string/t_comienza_con_palabras_de_uso_cotidiano"
             android:textColor="@color/buti_texto_secundario"
             android:textSize="13sp" />
 
@@ -176,7 +176,7 @@
                         <ImageView
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
-                            android:contentDescription="Bordado de colores"
+                            android:contentDescription="@string/t_bordado_de_colores"
                             android:scaleType="centerCrop"
                             android:src="@drawable/img_cat_colores" />
 
@@ -199,7 +199,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="7dp"
-                            android:text="Colores"
+                            android:text="@string/cat_colores"
                             android:textColor="@color/buti_texto"
                             android:textSize="16sp"
                             android:textStyle="bold" />
@@ -243,7 +243,7 @@
                         <ImageView
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
-                            android:contentDescription="Bordado de números"
+                            android:contentDescription="@string/t_bordado_de_numeros"
                             android:scaleType="centerCrop"
                             android:src="@drawable/img_cat_numeros" />
 
@@ -266,7 +266,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="7dp"
-                            android:text="Números"
+                            android:text="@string/cat_numeros"
                             android:textColor="@color/buti_texto"
                             android:textSize="16sp"
                             android:textStyle="bold" />
@@ -310,7 +310,7 @@
                         <ImageView
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
-                            android:contentDescription="Bordado de saludos"
+                            android:contentDescription="@string/t_bordado_de_saludos"
                             android:scaleType="centerCrop"
                             android:src="@drawable/img_cat_saludos" />
 
@@ -333,7 +333,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="7dp"
-                            android:text="Saludos"
+                            android:text="@string/cat_saludos"
                             android:textColor="@color/buti_texto"
                             android:textSize="16sp"
                             android:textStyle="bold" />
@@ -377,7 +377,7 @@
                         <ImageView
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
-                            android:contentDescription="Bordado del tiempo"
+                            android:contentDescription="@string/t_bordado_del_tiempo"
                             android:scaleType="centerCrop"
                             android:src="@drawable/img_cat_tiempo" />
 
@@ -400,7 +400,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="7dp"
-                            android:text="Tiempo"
+                            android:text="@string/cat_tiempo"
                             android:textColor="@color/buti_texto"
                             android:textSize="16sp"
                             android:textStyle="bold" />
@@ -428,7 +428,7 @@
             android:gravity="center"
             android:paddingStart="22dp"
             android:paddingEnd="16dp"
-            android:text="Ver más categorías"
+            android:text="@string/t_ver_mas_categorias"
             android:textColor="@color/buti_titulo"
             android:textSize="15sp"
             android:textStyle="bold" />
@@ -441,7 +441,7 @@
             android:layout_marginTop="22dp"
             android:background="@drawable/bg_titulo_grupo2"
             android:paddingStart="15dp"
-            android:text="Naturaleza y vida cotidiana"
+            android:text="@string/t_naturaleza_y_vida_cotidiana"
             android:textColor="@color/buti_titulo"
             android:textSize="21sp"
             android:textStyle="bold"
@@ -490,7 +490,7 @@
                         <ImageView
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
-                            android:contentDescription="Bordado de plantas"
+                            android:contentDescription="@string/t_bordado_de_plantas"
                             android:scaleType="centerCrop"
                             android:src="@drawable/img_cat_plantas" />
 
@@ -513,7 +513,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="7dp"
-                            android:text="Plantas"
+                            android:text="@string/cat_plantas"
                             android:textColor="@color/buti_texto"
                             android:textSize="16sp"
                             android:textStyle="bold" />
@@ -557,7 +557,7 @@
                         <ImageView
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
-                            android:contentDescription="Bordado de animales"
+                            android:contentDescription="@string/t_bordado_de_animales"
                             android:scaleType="centerCrop"
                             android:src="@drawable/img_cat_animales" />
 
@@ -580,7 +580,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="7dp"
-                            android:text="Animales"
+                            android:text="@string/cat_animales"
                             android:textColor="@color/buti_texto"
                             android:textSize="16sp"
                             android:textStyle="bold" />
@@ -624,7 +624,7 @@
                         <ImageView
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
-                            android:contentDescription="Bordado de objetos"
+                            android:contentDescription="@string/t_bordado_de_objetos"
                             android:scaleType="centerCrop"
                             android:src="@drawable/img_cat_objetos" />
 
@@ -647,7 +647,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="7dp"
-                            android:text="Objetos"
+                            android:text="@string/cat_objetos"
                             android:textColor="@color/buti_texto"
                             android:textSize="16sp"
                             android:textStyle="bold" />
@@ -691,7 +691,7 @@
                         <ImageView
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
-                            android:contentDescription="Bordado del cuerpo"
+                            android:contentDescription="@string/t_bordado_del_cuerpo"
                             android:scaleType="centerCrop"
                             android:src="@drawable/img_cat_cuerpo" />
 
@@ -714,7 +714,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="7dp"
-                            android:text="Cuerpo"
+                            android:text="@string/cat_cuerpo"
                             android:textColor="@color/buti_texto"
                             android:textSize="16sp"
                             android:textStyle="bold" />
@@ -758,7 +758,7 @@
                         <ImageView
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
-                            android:contentDescription="Bordado de comida"
+                            android:contentDescription="@string/t_bordado_de_comida"
                             android:scaleType="centerCrop"
                             android:src="@drawable/img_cat_comida" />
 
@@ -781,7 +781,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="7dp"
-                            android:text="Comida"
+                            android:text="@string/cat_comida"
                             android:textColor="@color/buti_texto"
                             android:textSize="16sp"
                             android:textStyle="bold" />
@@ -825,7 +825,7 @@
                         <ImageView
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
-                            android:contentDescription="Bordado de naturaleza"
+                            android:contentDescription="@string/t_bordado_de_naturaleza"
                             android:scaleType="centerCrop"
                             android:src="@drawable/img_cat_naturaleza" />
 
@@ -848,7 +848,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="7dp"
-                            android:text="Naturaleza"
+                            android:text="@string/cat_naturaleza"
                             android:textColor="@color/buti_texto"
                             android:textSize="16sp"
                             android:textStyle="bold" />
@@ -893,7 +893,7 @@
                         <ImageView
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
-                            android:contentDescription="Bordado de lugares"
+                            android:contentDescription="@string/t_bordado_de_lugares"
                             android:scaleType="centerCrop"
                             android:src="@drawable/img_cat_lugares" />
 
@@ -916,7 +916,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="7dp"
-                            android:text="Lugares"
+                            android:text="@string/cat_lugares"
                             android:textColor="@color/buti_texto"
                             android:textSize="16sp"
                             android:textStyle="bold" />

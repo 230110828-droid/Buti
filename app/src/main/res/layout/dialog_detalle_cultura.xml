@@ -50,7 +50,7 @@
                 android:layout_margin="16dp"
                 android:background="@drawable/bg_boton_volver"
                 android:clickable="true"
-                android:contentDescription="Volver"
+                android:contentDescription="@string/t_volver"
                 android:elevation="6dp"
                 android:focusable="true"
                 android:padding="11dp"
@@ -67,7 +67,7 @@
                 android:background="@drawable/bg_tag_naranja"
                 android:paddingHorizontal="16dp"
                 android:paddingVertical="7dp"
-                android:text="Tradición textil"
+                android:text="@string/t_tradicion_textil"
                 android:textColor="@color/white"
                 android:textSize="13sp"
                 android:textStyle="bold" />
@@ -95,7 +95,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="5dp"
                     android:letterSpacing="0.12"
-                    android:text="VALLE DEL MEZQUITAL · HIDALGO"
+                    android:text="@string/t_valle_del_mezquital_hidalgo"
                     android:textColor="@color/white"
                     android:textSize="10sp"
                     android:textStyle="bold" />
@@ -169,7 +169,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
                     android:lineSpacingExtra="6dp"
-                    android:text="Comunidad de Ixmiquilpan, Hidalgo."
+                    android:text="@string/t_comunidad_de_ixmiquilpan_hidalgo"
                     android:textColor="@color/buti_texto"
                     android:textSize="15sp" />
 
@@ -179,7 +179,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="22dp"
                     android:letterSpacing="0.08"
-                    android:text="DESCUBRE SU ESENCIA"
+                    android:text="@string/t_descubre_su_esencia"
                     android:textColor="@color/buti_resalte"
                     android:textSize="11sp"
                     android:textStyle="bold" />
@@ -208,7 +208,7 @@
                         android:focusable="true"
                         android:gravity="center"
                         android:paddingTop="7dp"
-                        android:text="Cultura"
+                        android:text="@string/t_cultura"
                         android:textColor="@color/white"
                         android:textSize="12sp"
                         android:textStyle="bold" />
@@ -227,7 +227,7 @@
                         android:focusable="true"
                         android:gravity="center"
                         android:paddingTop="7dp"
-                        android:text="Tradiciones"
+                        android:text="@string/t_tradiciones"
                         android:textColor="@color/white"
                         android:textSize="12sp"
                         android:textStyle="bold" />
@@ -246,7 +246,7 @@
                         android:focusable="true"
                         android:gravity="center"
                         android:paddingTop="7dp"
-                        android:text="Ubicación"
+                        android:text="@string/t_ubicacion_2"
                         android:textColor="@color/white"
                         android:textSize="12sp"
                         android:textStyle="bold" />
@@ -267,7 +267,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
                     android:gravity="center"
-                    android:text="Las raíces de nuestra tierra viven en su gente."
+                    android:text="@string/t_las_raices_de_nuestra_tierra_viven_en_su"
                     android:textColor="@color/buti_resalte"
                     android:textSize="12sp"
                     android:textStyle="italic" />

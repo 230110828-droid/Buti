@@ -40,7 +40,7 @@
                 <ImageView
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:contentDescription="Logo de B'ÜTI"
+                    android:contentDescription="@string/comun_logo"
                     android:padding="12dp"
                     android:scaleType="fitCenter"
                     android:src="@drawable/principla_logo" />
@@ -52,7 +52,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
                 android:letterSpacing="0.06"
-                android:text="B'ÜTI"
+                android:text="@string/app_nombre_buti"
                 android:textColor="@color/buti_crema"
                 android:textSize="28sp"
                 android:textStyle="bold" />
@@ -61,7 +61,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
-                android:text="Lengua y cultura hñähñu de Ixmiquilpan"
+                android:text="@string/t_lengua_y_cultura_hnahnu_de_ixmiquilpan_v"
                 android:textColor="#F5DCCB"
                 android:textSize="13sp" />
 
@@ -75,7 +75,7 @@
                 android:paddingTop="5dp"
                 android:paddingEnd="14dp"
                 android:paddingBottom="5dp"
-                android:text="Versión 1.0.0"
+                android:text="@string/t_version_1_0_0"
                 android:textColor="@color/buti_vino"
                 android:textSize="12sp"
                 android:textStyle="bold" />
@@ -118,7 +118,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="12dp"
-                    android:text="¿Qué es B'ÜTI?"
+                    android:text="@string/t_que_es_b_uti"
                     android:textColor="@color/buti_titulo"
                     android:textSize="18sp"
                     android:textStyle="bold" />
@@ -130,7 +130,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
                 android:lineSpacingExtra="3dp"
-                android:text="B'ÜTI es una aplicación para aprender la lengua hñähñu (otomí) y conocer la cultura de Ixmiquilpan, Hidalgo. Incluye vocabulario con audio grabado por un hablante nativo, lecciones por niveles, juegos de reforzamiento e información de las comunidades de El Dexthi, El Nith y Panales."
+                android:text="@string/t_b_uti_es_una_aplicacion_para_aprender_la"
                 android:textColor="@color/buti_texto"
                 android:textSize="14sp" />
 
@@ -164,7 +164,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="12dp"
-                    android:text="Objetivo"
+                    android:text="@string/t_objetivo"
                     android:textColor="@color/buti_titulo"
                     android:textSize="18sp"
                     android:textStyle="bold" />
@@ -176,7 +176,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
                 android:lineSpacingExtra="3dp"
-                android:text="Apoyar el aprendizaje y la difusión de la lengua y la cultura hñähñu del Valle del Mezquital de una forma práctica y divertida."
+                android:text="@string/t_apoyar_el_aprendizaje_y_la_difusion_de_l"
                 android:textColor="@color/buti_texto"
                 android:textSize="14sp" />
 
@@ -210,7 +210,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="12dp"
-                    android:text="Créditos"
+                    android:text="@string/t_creditos"
                     android:textColor="@color/buti_titulo"
                     android:textSize="18sp"
                     android:textStyle="bold" />
@@ -238,7 +238,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
                         android:clipToOutline="true"
-                        android:contentDescription="Fotografía del Maestro Evaristo García Martín"
+                        android:contentDescription="@string/t_fotografia_del_maestro_evaristo_garcia_m"
                         android:scaleType="centerCrop"
                         android:src="@drawable/maestro_evaristo" />
                 </FrameLayout>
@@ -259,7 +259,7 @@
                         android:paddingTop="3dp"
                         android:paddingEnd="8dp"
                         android:paddingBottom="3dp"
-                        android:text="HABLANTE Y ASESOR"
+                        android:text="@string/t_hablante_y_asesor"
                         android:textColor="@color/buti_resalte"
                         android:textSize="10sp"
                         android:textStyle="bold" />
@@ -277,7 +277,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
-                        android:text="Encargado de audios y traducciones"
+                        android:text="@string/t_encargado_de_audios_y_traducciones"
                         android:textColor="@color/buti_texto_secundario"
                         android:textSize="12sp"
                         android:textStyle="bold" />
@@ -296,7 +296,7 @@
                 android:paddingTop="4dp"
                 android:paddingEnd="10dp"
                 android:paddingBottom="4dp"
-                android:text="ASESORES"
+                android:text="@string/t_asesores"
                 android:textColor="@color/buti_resalte"
                 android:textSize="11sp"
                 android:textStyle="bold" />
@@ -337,7 +337,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Aplicaciones Móviles 1"
+                        android:text="@string/t_aplicaciones_moviles_1"
                         android:textColor="@color/buti_texto_secundario"
                         android:textSize="12sp" />
 
@@ -381,7 +381,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Diseño UX/UI"
+                        android:text="@string/t_diseno_ux_ui"
                         android:textColor="@color/buti_texto_secundario"
                         android:textSize="12sp" />
 
@@ -399,7 +399,7 @@
                 android:paddingTop="4dp"
                 android:paddingEnd="10dp"
                 android:paddingBottom="4dp"
-                android:text="EQUIPO DE DESARROLLO"
+                android:text="@string/t_equipo_de_desarrollo"
                 android:textColor="@color/buti_resalte"
                 android:textSize="11sp"
                 android:textStyle="bold" />
@@ -642,7 +642,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:letterSpacing="0.08"
-                android:text="PROYECTO INTEGRADOR · 7.º SEMESTRE, GRUPO A"
+                android:text="@string/t_proyecto_integrador_7_o_semestre_grupo_a"
                 android:textColor="@color/buti_titulo"
                 android:textSize="11sp"
                 android:textStyle="bold" />
@@ -653,7 +653,7 @@
                 android:layout_marginTop="6dp"
                 android:gravity="center"
                 android:lineSpacingExtra="3dp"
-                android:text="Ingeniería en Sistemas Computacionales\nInstituto Tecnológico Superior del Occidente del Estado de Hidalgo (ITSOEH)\n2026"
+                android:text="@string/t_ingenieria_en_sistemas_computacionales_i"
                 android:textColor="@color/buti_texto"
                 android:textSize="12sp" />
 
@@ -686,7 +686,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="8dp"
                 android:layout_marginEnd="8dp"
-                android:text="B'ÜTI · Nuestra cultura, nuestro orgullo"
+                android:text="@string/t_b_uti_nuestra_cultura_nuestro_orgullo"
                 android:textColor="@color/buti_resalte"
                 android:textSize="12sp"
                 android:textStyle="bold" />

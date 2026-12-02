@@ -30,7 +30,7 @@
                 android:layout_height="44dp"
                 android:background="@drawable/bg_boton_volver"
                 android:clickable="true"
-                android:contentDescription="Regresar"
+                android:contentDescription="@string/t_regresar"
                 android:focusable="true"
                 android:padding="11dp"
                 android:scaleType="fitCenter"
@@ -42,7 +42,7 @@
                 android:layout_weight="1"
                 android:gravity="center"
                 android:letterSpacing="0.08"
-                android:text="ROMPECABEZAS"
+                android:text="@string/t_rompecabezas"
                 android:textColor="@color/buti_titulo"
                 android:textSize="20sp"
                 android:textStyle="bold" />
@@ -50,7 +50,7 @@
             <ImageView
                 android:layout_width="44dp"
                 android:layout_height="44dp"
-                android:contentDescription="Colibrí B'ÜTI"
+                android:contentDescription="@string/t_colibri_b_uti"
                 android:scaleType="fitCenter"
                 android:src="@drawable/ic_colibri_feliz" />
 
@@ -93,7 +93,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="7dp"
                         android:letterSpacing="0.1"
-                        android:text="TESOROS DE IXMIQUILPAN"
+                        android:text="@string/t_tesoros_de_ixmiquilpan"
                         android:textColor="@color/buti_dorado"
                         android:textSize="10sp"
                         android:textStyle="bold" />
@@ -104,7 +104,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="6dp"
-                    android:text="Arma las postales bordadas"
+                    android:text="@string/t_arma_las_postales_bordadas"
                     android:textColor="@color/buti_crema"
                     android:textSize="19sp"
                     android:textStyle="bold" />
@@ -113,7 +113,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-                    android:text="Lugares del Valle del Mezquital en punto de cruz."
+                    android:text="@string/t_lugares_del_valle_del_mezquital_en_punto"
                     android:textColor="#F5DCCB"
                     android:textSize="13sp" />
 
@@ -158,7 +158,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Elige tu lugar favorito"
+                        android:text="@string/t_elige_tu_lugar_favorito"
                         android:textColor="@color/buti_titulo"
                         android:textSize="19sp"
                         android:textStyle="bold" />
@@ -167,7 +167,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
-                        android:text="Toca una postal y elige la dificultad."
+                        android:text="@string/t_toca_una_postal_y_elige_la_dificultad"
                         android:textColor="@color/buti_texto_secundario"
                         android:textSize="12sp" />
 
@@ -198,7 +198,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="18dp"
                 android:gravity="center"
-                android:text="Lugar seleccionado"
+                android:text="@string/t_lugar_seleccionado"
                 android:textColor="@color/buti_titulo"
                 android:textSize="20sp"
                 android:textStyle="bold" />
@@ -220,7 +220,7 @@
                     android:paddingTop="7dp"
                     android:paddingEnd="12dp"
                     android:paddingBottom="7dp"
-                    android:text="Dificultad: Fácil"
+                    android:text="@string/t_dificultad_facil"
                     android:textColor="@color/buti_titulo"
                     android:textSize="12sp"
                     android:textStyle="bold" />
@@ -248,7 +248,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="5dp"
-                        android:text="Movimientos: 0"
+                        android:text="@string/t_movimientos_0"
                         android:textColor="@color/buti_titulo"
                         android:textSize="12sp"
                         android:textStyle="bold" />
@@ -275,7 +275,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="6dp"
-                    android:text="Mantén presionada una pieza y suéltala sobre otra"
+                    android:text="@string/t_manten_presionada_una_pieza_y_sueltala_s"
                     android:textColor="@color/buti_texto_secundario"
                     android:textSize="12sp" />
 
@@ -308,7 +308,7 @@
                 android:layout_marginTop="18dp"
                 android:insetTop="0dp"
                 android:insetBottom="0dp"
-                android:text="Mezclar piezas nuevamente"
+                android:text="@string/t_mezclar_piezas_nuevamente"
                 android:textAllCaps="false"
                 android:textColor="@color/buti_sobre_acento"
                 android:textSize="15sp"
@@ -328,7 +328,7 @@
                 android:layout_marginTop="10dp"
                 android:insetTop="0dp"
                 android:insetBottom="0dp"
-                android:text="Elegir otro lugar"
+                android:text="@string/t_elegir_otro_lugar"
                 android:textAllCaps="false"
                 android:textColor="@color/buti_titulo"
                 android:textSize="15sp"
@@ -364,7 +364,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="8dp"
                 android:layout_marginEnd="8dp"
-                android:text="B'ÜTI · Nuestra cultura, nuestro orgullo"
+                android:text="@string/t_b_uti_nuestra_cultura_nuestro_orgullo"
                 android:textColor="@color/buti_resalte"
                 android:textSize="12sp"
                 android:textStyle="bold" />

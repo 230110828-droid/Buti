@@ -68,6 +68,9 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
+        // Notificaciones (Android 13+ pide permiso). Se pregunta una sola vez.
+        pedirPermisoNotificaciones();
+
         // Activar Edge-to-Edge.
         EdgeToEdge.enable(this);
 
@@ -77,6 +80,9 @@ public class MainActivity extends AppCompatActivity {
         }
 
         setContentView(R.layout.activity_main);
+
+        // Tablets: el contenido queda en una columna centrada.
+        PantallaButi.centrar(findViewById(R.id.nav_host));
 
         // Escuchar Modo Mantenimiento en tiempo real
         escucharModoMantenimiento();
@@ -112,7 +118,7 @@ public class MainActivity extends AppCompatActivity {
 
             ButiAviso.mostrar(
                     this,
-                    "No se pudo cargar la pantalla principal.",
+                    getString(R.string.t_no_se_pudo_cargar_la_pantalla_principal),
                     ButiAviso.Tipo.ERROR
             );
 
@@ -165,7 +171,7 @@ public class MainActivity extends AppCompatActivity {
 
             ButiAviso.mostrar(
                     this,
-                    "No se pudo cargar la navegación.",
+                    getString(R.string.t_no_se_pudo_cargar_la_navegacion),
                     ButiAviso.Tipo.ERROR
             );
 
@@ -547,8 +553,9 @@ public class MainActivity extends AppCompatActivity {
 
         // Foto o iniciales y nombre (se actualizan solos si cambian).
         FotoPerfil.mostrar(this, imgFoto, txtIniciales, txtNombre);
+        TiendaButi.mostrarMarco(this, encabezado.findViewById(R.id.imgMarcoDrawer));
 
-        // Tocar la tarjeta abre "Mi perfil".
+        // Tocar la tarjeta abre getString(R.string.t_mi_perfil_2).
         View tarjeta = encabezado.findViewById(R.id.contenedorPerfilDrawer);
 
         if (tarjeta != null) {
@@ -596,8 +603,7 @@ public class MainActivity extends AppCompatActivity {
                         int racha = ProgresoButi.rachaVigente(snapshot);
 
                         txtResumen.setText(
-                                puntos + " puntos · racha " + racha
-                                        + (racha == 1 ? " día" : " días")
+                                getString(racha == 1 ? R.string.m_resumen_1 : R.string.m_resumen_n, puntos, racha)
                         );
                     }
 
@@ -605,6 +611,29 @@ public class MainActivity extends AppCompatActivity {
                     public void onCancelled(@NonNull DatabaseError error) {
                     }
                 });
+    }
+
+    // =================================================
+    // PERMISO DE NOTIFICACIONES
+    // =================================================
+
+    private final androidx.activity.result.ActivityResultLauncher<String> lanzadorNotificaciones =
+            registerForActivityResult(
+                    new androidx.activity.result.contract.ActivityResultContracts.RequestPermission(),
+                    concedido -> {
+                        if (concedido) NotificacionesButi.programar(this);
+                    });
+
+    private void pedirPermisoNotificaciones() {
+
+        if (android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.TIRAMISU) return;
+        if (NotificacionesButi.tienePermiso(this)) return;
+
+        android.content.SharedPreferences prefs = getSharedPreferences("buti_prefs", MODE_PRIVATE);
+        if (prefs.getBoolean("permiso_notificaciones_pedido", false)) return;
+
+        prefs.edit().putBoolean("permiso_notificaciones_pedido", true).apply();
+        lanzadorNotificaciones.launch(android.Manifest.permission.POST_NOTIFICATIONS);
     }
 
     // =================================================
@@ -651,7 +680,7 @@ public class MainActivity extends AppCompatActivity {
 
             ButiAviso.mostrar(
                     this,
-                    "No se pudo abrir esa sección. Inténtalo de nuevo.",
+                    getString(R.string.t_no_se_pudo_abrir_esa_seccion_intentalo_d),
                     ButiAviso.Tipo.ERROR
             );
         }
@@ -681,9 +710,18 @@ public class MainActivity extends AppCompatActivity {
                 || id == R.id.memoramaFragment
                 || id == R.id.rompecabezasFragment
                 || id == R.id.atrapaPalabraFragment
-                || id == R.id.diferenciasFragment) return R.id.juegosFragment;
+                || id == R.id.diferenciasFragment
+                || id == R.id.contraRelojFragment
+                || id == R.id.sopaLetrasFragment
+                || id == R.id.dueloFragment) return R.id.juegosFragment;
 
         if (id == R.id.progresoFragment) return R.id.progresoFragment;
+
+        if (id == R.id.podioFragment) return R.id.podioFragment;
+
+        if (id == R.id.tiendaFragment) return R.id.tiendaFragment;
+
+        if (id == R.id.comunidadFragment) return R.id.comunidadFragment;
 
         return 0;
     }
@@ -796,6 +834,24 @@ public class MainActivity extends AppCompatActivity {
         };
 
         refMantenimiento.addValueEventListener(listenerMantenimiento);
+    }
+
+    // =================================================
+    // ÚLTIMA CONEXIÓN (la ve el administrador: activo hoy, en la semana o inactivo)
+    // =================================================
+
+    @Override
+    protected void onStart() {
+        super.onStart();
+
+        FirebaseUser usuario = FirebaseAuth.getInstance().getCurrentUser();
+        if (usuario == null) return;
+
+        FirebaseDatabase.getInstance()
+                .getReference("usuarios")
+                .child(usuario.getUid())
+                .child("ultimaConexion")
+                .setValue(com.google.firebase.database.ServerValue.TIMESTAMP);
     }
 
     @Override

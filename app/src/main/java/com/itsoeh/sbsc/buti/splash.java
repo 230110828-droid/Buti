@@ -107,7 +107,21 @@ public class splash extends Fragment {
                 return;
             }
 
-            Intent intent = new Intent(requireContext(), BienvenidaActivity.class);
+            // Si ya hay una sesión abierta (y el correo está verificado),
+            // se entra directo a la app. La sesión solo se cierra con «Cerrar sesión».
+            com.google.firebase.auth.FirebaseUser usuario =
+                    com.google.firebase.auth.FirebaseAuth.getInstance().getCurrentUser();
+
+            Class<?> destino;
+
+            if (CuentaButi.puedeEntrar(usuario)) {
+                destino = MainActivity.class;
+            } else {
+                if (usuario != null) com.google.firebase.auth.FirebaseAuth.getInstance().signOut();
+                destino = BienvenidaActivity.class;
+            }
+
+            Intent intent = new Intent(requireContext(), destino);
             startActivity(intent);
             requireActivity().overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
             requireActivity().finish();

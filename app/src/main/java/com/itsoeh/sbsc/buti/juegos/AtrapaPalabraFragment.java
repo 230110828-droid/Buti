@@ -32,6 +32,8 @@ import androidx.fragment.app.Fragment;
 import androidx.navigation.fragment.NavHostFragment;
 
 import com.itsoeh.sbsc.buti.R;
+import com.itsoeh.sbsc.buti.vocabulario.PalabrasIngles;
+import com.itsoeh.sbsc.buti.TextosButi;
 import com.itsoeh.sbsc.buti.SonidosJuego;
 import com.itsoeh.sbsc.buti.vocabulario.VocabularioDatos;
 
@@ -205,7 +207,7 @@ public class AtrapaPalabraFragment extends Fragment {
 
             TextView nombre = new TextView(requireContext());
 
-            nombre.setText(categoria.nombre);
+            nombre.setText(TextosButi.categoria(requireContext(), categoria.nombre));
             nombre.setTextColor(color(R.color.buti_titulo));
             nombre.setTextSize(15);
             nombre.setTypeface(null, Typeface.BOLD);
@@ -288,7 +290,7 @@ public class AtrapaPalabraFragment extends Fragment {
         layoutResultado.setVisibility(View.GONE);
         layoutPartida.setVisibility(View.VISIBLE);
 
-        txtCategoria.setText(categoria.nombre.toUpperCase());
+        txtCategoria.setText(TextosButi.categoria(requireContext(), categoria.nombre).toUpperCase());
 
         actualizarPuntos();
         actualizarVidas();
@@ -441,16 +443,14 @@ public class AtrapaPalabraFragment extends Fragment {
         // Reinicia el control de vidas de esta ronda.
         vidaDescontadaEnRonda = false;
 
-        txtRonda.setText("RONDA " + ronda + "/10");
+        txtRonda.setText(getString(R.string.jue_ronda, ronda));
 
         preguntaActual = obtenerPalabra();
 
         txtPregunta.setText(
-                "¿Cómo se dice " +
-                        preguntaActual[0].toUpperCase() +
-                        " en Hñähñu?");
+                getString(R.string.jue_como_se_dice, PalabrasIngles.traducir(preguntaActual[0]).toUpperCase()));
 
-        txtMensaje.setText("¡Atrapa la traducción correcta!");
+        txtMensaje.setText(getString(R.string.t_atrapa_la_traduccion_correcta));
 
         areaPalabras.removeAllViews();
 
@@ -597,7 +597,7 @@ public class AtrapaPalabraFragment extends Fragment {
                         descontarVida();
 
                         txtMensaje.setText(
-                                "¡Casi! Busca otra palabra.");
+                                getString(R.string.t_casi_busca_otra_palabra));
 
                         burbujasRestantes--;
 
@@ -701,8 +701,8 @@ public class AtrapaPalabraFragment extends Fragment {
 
             actualizarPuntos();
 
-            txtMensaje.setText("¡Muy bien! " + preguntaActual[0] + " = " + preguntaActual[1]
-                    + "  +" + ProgresoButi.PUNTOS_ATRAPA_POR_ACIERTO + " puntos");
+            txtMensaje.setText(getString(R.string.jue_muy_bien_igual, PalabrasIngles.traducir(preguntaActual[0]), preguntaActual[1],
+                    ProgresoButi.PUNTOS_ATRAPA_POR_ACIERTO));
 
             // Premio: campanita y la palabra en hñähñu.
             SonidosJuego.tocar(requireContext(), SonidosJuego.Efecto.ACIERTO);
@@ -715,7 +715,7 @@ public class AtrapaPalabraFragment extends Fragment {
             descontarVida();
 
             SonidosJuego.tocar(requireContext(), SonidosJuego.Efecto.ERROR);
-            txtMensaje.setText("¡Se escapó la palabra!");
+            txtMensaje.setText(getString(R.string.t_se_escapo_la_palabra));
 
             if (vidas <= 0) {
 
@@ -773,33 +773,32 @@ public class AtrapaPalabraFragment extends Fragment {
 
         if (acertadas >= 8) {
 
-            txtResultado.setText("¡Excelente trabajo!");
+            txtResultado.setText(getString(R.string.t_excelente_trabajo));
 
         } else if (acertadas >= 5) {
 
-            txtResultado.setText("¡Muy bien!");
+            txtResultado.setText(getString(R.string.t_muy_bien));
 
         } else {
 
-            txtResultado.setText("¡Sigue practicando!");
+            txtResultado.setText(getString(R.string.t_sigue_practicando));
         }
 
 
         txtDetalleResultado.setText(
-                "Categoría: " + categoriaActual.nombre +
-                        "\n\nPuntos: " + puntos +
-                        "\nPalabras acertadas: " + acertadas + "/10" +
-                        "\nVidas restantes: " + vidas +
-                        "\nTiempo restante: " + tiempoRestante +
-                        " segundos");
+                getString(R.string.jue_atrapa_detalle,
+                        TextosButi.categoria(requireContext(), categoriaActual.nombre),
+                        puntos, acertadas, vidas, tiempoRestante));
 
         // Pantalla del colibrí: guarda puntos (5 por palabra) y la racha.
         ResultadoButi.Datos datos = new ResultadoButi.Datos();
-        datos.etiqueta = "ATRAPA LA PALABRA · " + categoriaActual.nombre.toUpperCase();
+        datos.etiqueta = getString(R.string.jue_atrapa_etiqueta,
+                TextosButi.categoria(requireContext(), categoriaActual.nombre).toUpperCase());
         datos.titulo = txtResultado.getText().toString();
         datos.mensaje = acertadas == 0
-                ? "¡Inténtalo otra vez, tú puedes!"
-                : "Atrapaste " + acertadas + (acertadas == 1 ? " palabra." : " palabras.");
+                ? getString(R.string.t_intentalo_otra_vez_tu_puedes)
+                : acertadas == 1 ? getString(R.string.jue_atrapaste_1)
+                  : getString(R.string.jue_atrapaste_n, acertadas);
         datos.correctas = acertadas;
         datos.total = 10;
         datos.puntos = puntos;
@@ -810,7 +809,7 @@ public class AtrapaPalabraFragment extends Fragment {
         ResultadoButi.mostrarYGuardar(
                 requireContext(),
                 datos,
-                "Ver resumen",
+                getString(R.string.t_ver_resumen),
                 null,
                 null,
                 null

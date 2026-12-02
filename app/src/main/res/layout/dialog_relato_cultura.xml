@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Relato de tradición oral · Cultura · B'ÜTI
+    El coyote y el zopilote, en 3 pasos + pregunta final. Modo claro y oscuro.
+-->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_dialogo_cultura"
+    android:clipToOutline="true"
+    android:fillViewport="true"
+    android:outlineProvider="background"
+    android:scrollbars="none">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- ILUSTRACIÓN DEL PASO -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="220dp">
+
+            <ImageView
+                android:id="@+id/imgRelato"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@color/buti_superficie_alt"
+                android:importantForAccessibility="no"
+                android:scaleType="centerCrop" />
+
+            <ImageView
+                android:id="@+id/btnCerrarRelato"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:layout_gravity="top|start"
+                android:layout_margin="14dp"
+                android:background="@drawable/bg_boton_volver"
+                android:clickable="true"
+                android:contentDescription="@string/t_cerrar"
+                android:elevation="6dp"
+                android:focusable="true"
+                android:padding="11dp"
+                android:src="@drawable/ic_flecha_atras" />
+
+            <TextView
+                android:id="@+id/txtPasoRelato"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="top|end"
+                android:layout_margin="18dp"
+                android:background="@drawable/bg_tag_naranja"
+                android:elevation="6dp"
+                android:paddingHorizontal="12dp"
+                android:paddingVertical="5dp"
+                android:text="@string/t_1_3"
+                android:textColor="@color/white"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+        </FrameLayout>
+
+        <!-- TEXTO -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/buti_superficie"
+            android:orientation="vertical"
+            android:paddingStart="22dp"
+            android:paddingTop="18dp"
+            android:paddingEnd="22dp"
+            android:paddingBottom="20dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_practicar_etiqueta"
+                android:letterSpacing="0.08"
+                android:paddingStart="9dp"
+                android:paddingTop="3dp"
+                android:paddingEnd="9dp"
+                android:paddingBottom="3dp"
+                android:text="@string/t_relato_tradicion_oral"
+                android:textColor="@color/buti_resalte"
+                android:textSize="10sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/txtTituloRelato"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/t_el_coyote_y_el_zopilote"
+                android:textColor="@color/buti_titulo"
+                android:textSize="21sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/txtTextoRelato"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:lineSpacingExtra="5dp"
+                android:minLines="5"
+                android:textColor="@color/buti_texto"
+                android:textSize="15sp" />
+
+            <TextView
+                android:id="@+id/txtCreditoRelato"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="@string/t_relato_de_la_tradicion_oral_hnahnu_compa"
+                android:textColor="@color/buti_texto_secundario"
+                android:textSize="12sp"
+                android:textStyle="italic" />
+
+            <!-- Puntos de avance -->
+            <LinearLayout
+                android:id="@+id/contenedorPuntosRelato"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="16dp"
+                android:orientation="horizontal" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:orientation="horizontal">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnAnteriorRelato"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1"
+                    android:minHeight="54dp"
+                    android:text="@string/t_anterior"
+                    android:textAllCaps="false"
+                    android:textColor="@color/buti_titulo"
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    app:cornerRadius="17dp"
+                    app:strokeColor="@color/buti_borde" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnSiguienteRelato"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:layout_weight="1"
+                    android:minHeight="54dp"
+                    android:text="@string/t_siguiente"
+                    android:textAllCaps="false"
+                    android:textColor="@color/buti_sobre_acento"
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    app:backgroundTint="@color/buti_acento"
+                    app:cornerRadius="17dp" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

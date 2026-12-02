@@ -65,7 +65,7 @@
             android:layout_width="40dp"
             android:layout_height="40dp"
             android:background="@drawable/bg_boton_volver"
-            android:contentDescription="Cerrar"
+            android:contentDescription="@string/t_cerrar"
             android:padding="11dp"
             android:scaleType="fitCenter"
             android:src="@drawable/ic_equis"
@@ -89,7 +89,7 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:letterSpacing="0.08"
-            android:text="ESPAÑOL"
+            android:text="@string/t_espanol"
             android:textColor="@color/buti_texto"
             android:textSize="12sp"
             android:textStyle="bold" />
@@ -100,7 +100,7 @@
             android:layout_weight="1"
             android:gravity="end"
             android:letterSpacing="0.08"
-            android:text="HÑÄHÑU"
+            android:text="@string/t_hnahnu"
             android:textColor="@color/nivel_rosa"
             android:textSize="12sp"
             android:textStyle="bold" />

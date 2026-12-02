@@ -55,7 +55,7 @@ public class ButiDialogo {
             ventana.setBackgroundDrawableResource(android.R.color.transparent);
 
             ventana.setLayout(
-                    WindowManager.LayoutParams.MATCH_PARENT,
+                    PantallaButi.anchoDialogo(dialog.getContext()),
                     WindowManager.LayoutParams.WRAP_CONTENT
             );
 
@@ -169,8 +169,9 @@ public class ButiDialogo {
 
     private void prepararTextos(String titulo, String mensaje, @DrawableRes int personaje) {
 
-        tvTitulo.setText(titulo);
-        tvMensaje.setText(mensaje);
+        // Las marcas como [trofeo] o [diamante] se cambian por los íconos en punto de cruz.
+        tvTitulo.setText(TextoConIconos.aplicar(context, titulo, tvTitulo.getTextSize()));
+        tvMensaje.setText(TextoConIconos.aplicar(context, mensaje, tvMensaje.getTextSize()));
 
         if (imgPersonaje != null) {
             imgPersonaje.setImageResource(personaje);
@@ -205,10 +206,13 @@ public class ButiDialogo {
         if (ventana != null) {
             ventana.setBackgroundDrawableResource(android.R.color.transparent);
             ventana.setLayout(
-                    WindowManager.LayoutParams.MATCH_PARENT,
+                    PantallaButi.anchoDialogo(dialog.getContext()),
                     WindowManager.LayoutParams.WRAP_CONTENT
             );
         }
+
+        // Tablet: la cenefa del mensaje también se repite sin estirarse.
+        PantallaButi.cenefas(dialog);
 
         View contenido = tvTitulo.getRootView();
 

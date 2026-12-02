@@ -33,7 +33,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
         android:gravity="center"
-        android:text="Nuestra cultura"
+        android:text="@string/t_nuestra_cultura"
         android:textColor="@color/buti_titulo"
         android:textSize="22sp"
         android:textStyle="bold" />
@@ -75,7 +75,7 @@
         android:layout_marginTop="16dp"
         android:gravity="center"
         android:lineSpacingExtra="5dp"
-        android:text="Información sobre la cultura de Ixmiquilpan."
+        android:text="@string/t_informacion_sobre_la_cultura_de_ixmiquil"
         android:textColor="@color/buti_texto"
         android:textSize="15sp" />
 
@@ -87,7 +87,7 @@
         android:layout_marginTop="22dp"
         android:insetTop="0dp"
         android:insetBottom="0dp"
-        android:text="Entendido"
+        android:text="@string/comun_entendido"
         android:textAllCaps="false"
         android:textColor="@color/buti_sobre_acento"
         android:textSize="15sp"

@@ -21,7 +21,11 @@ import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.ValueEventListener;
 import com.itsoeh.sbsc.buti.ButiAviso;
+import com.itsoeh.sbsc.buti.CertificadoButi;
+import com.itsoeh.sbsc.buti.ProgresoButi;
+import com.itsoeh.sbsc.buti.TextoConIconos;
 import com.itsoeh.sbsc.buti.R;
+import com.itsoeh.sbsc.buti.TextosButi;
 
 public class EtapasLeccionFragment extends Fragment {
 
@@ -31,6 +35,9 @@ public class EtapasLeccionFragment extends Fragment {
     private TextView txtTituloNivel;
     private TextView txtPuntosEtapas;
     private TextView txtProgresoEtapas;
+    private View btnCertificadoNivel;
+    private View btnCertificadoFinal;
+    private int estrellasDelNivel = 0;
     private ProgressBar barraProgreso;
 
     private int numeroNivel = 1;
@@ -65,6 +72,8 @@ public class EtapasLeccionFragment extends Fragment {
         txtTituloNivel = view.findViewById(R.id.txtTituloNivel);
         txtPuntosEtapas = view.findViewById(R.id.txtPuntosEtapas);
         txtProgresoEtapas = view.findViewById(R.id.txtProgresoEtapas);
+        btnCertificadoNivel = view.findViewById(R.id.btnCertificadoNivel);
+        btnCertificadoFinal = view.findViewById(R.id.btnCertificadoFinal);
         barraProgreso = view.findViewById(R.id.barraProgresoEtapas);
 
         tarjetas[0] = view.findViewById(R.id.cardEtapa1);
@@ -103,7 +112,8 @@ public class EtapasLeccionFragment extends Fragment {
         }
 
         txtTituloNivel.setText(
-                "Nivel " + numeroNivel + ": " + nombreNivel
+                getString(R.string.lec_etapas_titulo, numeroNivel,
+                        TextosButi.categoria(requireContext(), nombreNivel))
         );
     }
 
@@ -134,7 +144,7 @@ public class EtapasLeccionFragment extends Fragment {
                 if (!tarjetas[numeroEtapa - 1].isEnabled()) {
                     ButiAviso.mostrar(
                             this,
-                            "Primero completa la etapa anterior.",
+                            getString(R.string.t_primero_completa_la_etapa_anterior),
                             ButiAviso.Tipo.INFO
                     );
                     return;
@@ -153,7 +163,7 @@ public class EtapasLeccionFragment extends Fragment {
         if (usuario == null) {
             ButiAviso.mostrar(
                     this,
-                    "Inicia sesión para guardar tu progreso.",
+                    getString(R.string.t_inicia_sesion_para_guardar_tu_progreso),
                     ButiAviso.Tipo.INFO
             );
 
@@ -203,6 +213,8 @@ public class EtapasLeccionFragment extends Fragment {
                                     }
                                 }
 
+                                estrellasDelNivel = ProgresoButi.estrellasDeNivel(nivelSnapshot);
+
                                 actualizarEtapas(completadas, puntos);
                             }
 
@@ -214,13 +226,110 @@ public class EtapasLeccionFragment extends Fragment {
                                 if (isAdded()) {
                                     ButiAviso.mostrar(
                                             EtapasLeccionFragment.this,
-                                            "No se pudo cargar tu progreso.",
+                                            getString(R.string.t_no_se_pudo_cargar_tu_progreso),
                                             ButiAviso.Tipo.ERROR
                                     );
                                 }
                             }
                         }
                 );
+    }
+
+    // =========================================================
+    // CERTIFICADOS
+    // =========================================================
+
+    private String textoEstrellas(int cuantas) {
+        return TextoConIconos.estrellas(cuantas);
+    }
+
+    private void configurarCertificados(boolean nivelCompleto) {
+
+        if (btnCertificadoNivel == null || btnCertificadoFinal == null) return;
+
+        btnCertificadoNivel.setVisibility(nivelCompleto ? View.VISIBLE : View.GONE);
+        btnCertificadoFinal.setVisibility(View.GONE);
+
+        if (!nivelCompleto) return;
+
+        btnCertificadoNivel.setOnClickListener(v ->
+                generarCertificado(numeroNivel, nombreNivel, estrellasDelNivel));
+
+        // El certificado final aparece cuando los 11 niveles están completos.
+        if (referenciaProgreso == null) return;
+
+        referenciaProgreso.addListenerForSingleValueEvent(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot todo) {
+
+                if (!isAdded()) return;
+
+                boolean todos = true;
+                for (int n = 1; n <= ProgresoButi.TOTAL_NIVELES && todos; n++) {
+                    for (int e = 1; e <= ProgresoButi.ETAPAS_POR_NIVEL; e++) {
+                        if (!Boolean.TRUE.equals(todo.child("nivel" + n).child("etapa" + e)
+                                .child("completada").getValue(Boolean.class))) {
+                            todos = false;
+                            break;
+                        }
+                    }
+                }
+
+                if (todos) {
+                    btnCertificadoFinal.setVisibility(View.VISIBLE);
+                    btnCertificadoFinal.setOnClickListener(v -> generarCertificado(0, null, 0));
+                }
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError error) {
+            }
+        });
+    }
+
+    private void generarCertificado(int nivel, String titulo, int estrellas) {
+
+        FirebaseUser usuario = FirebaseAuth.getInstance().getCurrentUser();
+
+        if (usuario == null) {
+            ButiAviso.mostrar(this, getString(R.string.t_inicia_sesion_para_obtener_tu_certificad), ButiAviso.Tipo.INFO);
+            return;
+        }
+
+        ButiAviso.mostrar(this, getString(R.string.t_preparando_tu_certificado), ButiAviso.Tipo.INFO);
+
+        FirebaseDatabase.getInstance().getReference("usuarios")
+                .child(usuario.getUid()).child("nombre")
+                .addListenerForSingleValueEvent(new ValueEventListener() {
+                    @Override
+                    public void onDataChange(@NonNull DataSnapshot snapshot) {
+
+                        if (!isAdded()) return;
+
+                        String nombre = snapshot.getValue(String.class);
+                        if (nombre == null || nombre.trim().isEmpty()) {
+                            nombre = usuario.getDisplayName();
+                        }
+
+                        boolean listo = CertificadoButi.compartir(
+                                requireContext(), nombre, nivel, titulo, estrellas);
+
+                        if (!listo) {
+                            ButiAviso.mostrar(EtapasLeccionFragment.this,
+                                    getString(R.string.t_no_se_pudo_crear_el_certificado_intental),
+                                    ButiAviso.Tipo.ERROR);
+                        }
+                    }
+
+                    @Override
+                    public void onCancelled(@NonNull DatabaseError error) {
+                        if (isAdded()) {
+                            ButiAviso.mostrar(EtapasLeccionFragment.this,
+                                    getString(R.string.t_revisa_tu_conexion_e_intentalo_de_nuevo),
+                                    ButiAviso.Tipo.ERROR);
+                        }
+                    }
+                });
     }
 
     private void actualizarEtapas(
@@ -273,9 +382,12 @@ public class EtapasLeccionFragment extends Fragment {
             );
         }
 
-        txtProgresoEtapas.setText(
-                totalCompletadas + " de 5 etapas completadas"
-        );
+        txtProgresoEtapas.setText(TextoConIconos.aplicar(requireContext(),
+                getString(R.string.lec_etapas_completadas, totalCompletadas)
+                        + (estrellasDelNivel > 0 ? "  ·  " + textoEstrellas(estrellasDelNivel) : ""),
+                txtProgresoEtapas.getTextSize()));
+
+        configurarCertificados(totalCompletadas == 5);
 
         barraProgreso.setMax(5);
         barraProgreso.setProgress(totalCompletadas);

@@ -49,7 +49,7 @@
         android:layout_marginTop="16dp"
         android:background="?attr/selectableItemBackground"
         android:clickable="true"
-        android:contentDescription="Ver mi perfil"
+        android:contentDescription="@string/ini_ver_perfil"
         android:focusable="true"
         android:gravity="center_horizontal"
         android:orientation="vertical"
@@ -90,6 +90,16 @@
 
             </FrameLayout>
 
+            <!-- Marco comprado en la tienda (encima del avatar) -->
+            <ImageView
+                android:id="@+id/imgMarcoDrawer"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:elevation="4dp"
+                android:importantForAccessibility="no"
+                android:scaleType="fitCenter"
+                android:visibility="gone" />
+
             <ImageView
                 android:layout_width="34dp"
                 android:layout_height="34dp"
@@ -108,7 +118,7 @@
             android:ellipsize="end"
             android:gravity="center"
             android:maxLines="1"
-            android:text="Usuario"
+            android:text="@string/t_usuario"
             android:textColor="@color/buti_crema"
             android:textSize="20sp"
             android:textStyle="bold" />
@@ -122,7 +132,7 @@
             android:drawableStart="@drawable/ic_estrella_puntos"
             android:drawablePadding="6dp"
             android:gravity="center_vertical"
-            android:text="0 puntos · racha 0 días"
+            android:text="@string/t_0_puntos_racha_0_dias"
             android:textColor="@color/buti_dorado"
             android:textSize="13sp"
             android:textStyle="bold" />
@@ -132,7 +142,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
             android:importantForAccessibility="no"
-            android:text="Ver mi perfil ›"
+            android:text="@string/t_ver_mi_perfil"
             android:textColor="@color/buti_crema"
             android:textSize="12sp" />
 

@@ -51,7 +51,7 @@
             android:paddingTop="5dp"
             android:paddingEnd="14dp"
             android:paddingBottom="5dp"
-            android:text="◆  RACHA DEL DÍA  ◆"
+            android:text="@string/t_racha_del_dia"
             android:textColor="@color/buti_titulo"
             android:textSize="13sp"
             android:textStyle="bold" />
@@ -82,7 +82,7 @@
                 android:layout_width="200dp"
                 android:layout_height="200dp"
                 android:layout_gravity="center"
-                android:contentDescription="Maguey de tu racha"
+                android:contentDescription="@string/t_maguey_de_tu_racha"
                 android:scaleType="fitCenter"
                 android:src="@drawable/ic_maguey_brote" />
 
@@ -125,7 +125,7 @@
             android:id="@+id/txtDiasRacha"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="días de racha"
+            android:text="@string/t_dias_de_racha_2"
             android:textColor="@color/buti_titulo"
             android:textSize="22sp"
             android:textStyle="bold" />
@@ -158,7 +158,7 @@
             android:layout_marginTop="16dp"
             android:gravity="center"
             android:lineSpacingExtra="3dp"
-            android:text="¡Empezaste tu racha!"
+            android:text="@string/t_empezaste_tu_racha"
             android:textColor="@color/buti_texto"
             android:textSize="16sp" />
 
@@ -168,7 +168,7 @@
             android:layout_height="58dp"
             android:layout_marginTop="22dp"
             android:alpha="0"
-            android:text="¡Seguir!"
+            android:text="@string/t_seguir"
             android:textAllCaps="false"
             android:textColor="@color/buti_sobre_acento"
             android:textSize="17sp"

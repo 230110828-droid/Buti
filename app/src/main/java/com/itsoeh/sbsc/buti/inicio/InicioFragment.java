@@ -26,7 +26,10 @@ import com.itsoeh.sbsc.buti.FotoPerfil;
 import com.itsoeh.sbsc.buti.ProgresoButi;
 import com.itsoeh.sbsc.buti.MainActivity;
 import com.itsoeh.sbsc.buti.R;
+import com.itsoeh.sbsc.buti.TextosButi;
 import com.itsoeh.sbsc.buti.RachaButi;
+import com.itsoeh.sbsc.buti.SabiasQue;
+import com.itsoeh.sbsc.buti.TextoConIconos;
 import com.itsoeh.sbsc.buti.RachaMaguey;
 import com.itsoeh.sbsc.buti.vocabulario.VocabularioNube;
 
@@ -34,6 +37,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class InicioFragment extends Fragment {
+
+    // Dato de "¿Sabías que…?" en español (se muestra traducido si la app está en inglés).
+    private String hechoActual = "";
+
 
     // Total de niveles y etapas
     private static final int TOTAL_NIVELES = 11;
@@ -107,6 +114,25 @@ public class InicioFragment extends Fragment {
                 view.findViewById(R.id.pbProgresoInicio);
 
         txtPuntos = view.findViewById(R.id.txtPuntosInicio);
+
+        // ¿Sabías que? Un dato por día; al tocar la tarjeta, otro.
+        TextView txtSabiasQue = view.findViewById(R.id.txtSabiasQue);
+        View cardSabiasQue = view.findViewById(R.id.cardSabiasQue);
+
+        if (txtSabiasQue != null && cardSabiasQue != null) {
+
+            hechoActual = SabiasQue.deHoy();
+            txtSabiasQue.setText(TextosButi.texto(requireContext(), hechoActual));
+
+            cardSabiasQue.setOnClickListener(v -> {
+                String nuevo = SabiasQue.siguiente(hechoActual);
+                hechoActual = nuevo;
+                txtSabiasQue.animate().alpha(0f).setDuration(150).withEndAction(() -> {
+                    if (isAdded()) txtSabiasQue.setText(TextosButi.texto(requireContext(), nuevo));
+                    txtSabiasQue.animate().alpha(1f).setDuration(200).start();
+                }).start();
+            });
+        }
         txtMensajeRacha = view.findViewById(R.id.txtMensajeRachaInicio);
         imgRacha = view.findViewById(R.id.imgRachaInicio);
 
@@ -126,8 +152,8 @@ public class InicioFragment extends Fragment {
         pbProgreso.setProgress(0);
 
         txtPorcentaje.setText("0%");
-        txtLeccionActual.setText("Lección 1 de 11 · Etapa 1 de 5");
-        txtRacha.setText("Racha de 0 días");
+        txtLeccionActual.setText(getString(R.string.ini_leccion_etapa_inicial));
+        txtRacha.setText(getString(R.string.ini_racha_0));
 
         // -----------------------------------------
         // CARGAR DATOS DE FIREBASE
@@ -268,7 +294,7 @@ public class InicioFragment extends Fragment {
                 FirebaseAuth.getInstance().getCurrentUser();
 
         if (currentUser == null) {
-            txtNombreUsuario.setText("Hola, aprendiz");
+            txtNombreUsuario.setText(getString(R.string.ini_hola_aprendiz));
             return;
         }
 
@@ -276,9 +302,9 @@ public class InicioFragment extends Fragment {
         String nombreInicial = currentUser.getDisplayName();
 
         if (nombreInicial != null && !nombreInicial.trim().isEmpty()) {
-            txtNombreUsuario.setText("Hola, " + nombreInicial);
+            txtNombreUsuario.setText(getString(R.string.ini_hola_nombre, nombreInicial));
         } else {
-            txtNombreUsuario.setText("Hola, aprendiz");
+            txtNombreUsuario.setText(getString(R.string.ini_hola_aprendiz));
         }
 
         String uid = currentUser.getUid();
@@ -305,7 +331,7 @@ public class InicioFragment extends Fragment {
                         .getValue(String.class);
 
                 if (nombre != null && !nombre.trim().isEmpty()) {
-                    txtNombreUsuario.setText("Hola, " + nombre);
+                    txtNombreUsuario.setText(getString(R.string.ini_hola_nombre, nombre));
                 }
 
                 // ---------------------------------
@@ -326,7 +352,11 @@ public class InicioFragment extends Fragment {
                 int puntos = ProgresoButi.puntosTotales(snapshot);
 
                 if (txtPuntos != null) {
-                    txtPuntos.setText(puntos == 1 ? "1 punto" : puntos + " puntos");
+                    int diamantes = ProgresoButi.diamantes(snapshot);
+                    txtPuntos.setText(TextoConIconos.aplicar(requireContext(),
+                            (puntos == 1 ? getString(R.string.ini_1_punto) : getString(R.string.ini_n_puntos, puntos))
+                                    + "  ·  [diamante] " + diamantes,
+                            txtPuntos.getTextSize()));
                 }
 
                 // Mensaje según cómo está el maguey.
@@ -336,25 +366,26 @@ public class InicioFragment extends Fragment {
 
                     switch (estadoRacha.estado) {
                         case ACTIVA:
-                            mensajeRacha = "¡Ya practicaste hoy! Vuelve mañana para que crezca.";
+                            mensajeRacha = getString(R.string.ini_racha_activa);
                             break;
                         case PENDIENTE:
-                            mensajeRacha = "Practica hoy para no perder tu racha.";
+                            mensajeRacha = getString(R.string.ini_racha_pendiente);
                             break;
                         case CONGELADA:
-                            mensajeRacha = "❄ Tu maguey se congeló. Practica hoy para salvar tu racha.";
+                            mensajeRacha = getString(R.string.ini_racha_congelada);
                             break;
                         case PERDIDA:
                             mensajeRacha = estadoRacha.diasPerdidos > 0
-                                    ? "Tu maguey se secó. ¡Haz una actividad para empezar una racha nueva!"
-                                    : "Completa una lección, práctica o juego para empezar.";
+                                    ? getString(R.string.ini_racha_perdida)
+                                    : getString(R.string.ini_racha_empezar);
                             break;
                         default:
-                            mensajeRacha = "Completa una lección, práctica o juego para empezar.";
+                            mensajeRacha = getString(R.string.ini_racha_empezar);
                             break;
                     }
 
-                    txtMensajeRacha.setText(mensajeRacha);
+                    txtMensajeRacha.setText(TextoConIconos.aplicar(requireContext(),
+                            mensajeRacha, txtMensajeRacha.getTextSize()));
                 }
 
                 // ---------------------------------
@@ -449,16 +480,14 @@ public class InicioFragment extends Fragment {
         if (etapasCompletadas >= TOTAL_ETAPAS) {
 
             txtLeccionActual.setText(
-                    "¡Completaste todas las lecciones!"
+                    getString(R.string.ini_todas_lecciones)
             );
 
         } else {
 
             txtLeccionActual.setText(
-                    "Lección " + siguienteNivel +
-                            " de " + TOTAL_NIVELES +
-                            " · Etapa " + siguienteEtapa +
-                            " de " + ETAPAS_POR_NIVEL
+                    getString(R.string.ini_leccion_etapa,
+                            siguienteNivel, TOTAL_NIVELES, siguienteEtapa, ETAPAS_POR_NIVEL)
             );
         }
     }
@@ -522,15 +551,15 @@ public class InicioFragment extends Fragment {
         ImageView imagen = raiz.findViewById(R.id.imgAprendeHoy);
         View tarjeta = raiz.findViewById(R.id.cardAprendeHoy);
 
-        if (titulo != null) titulo.setText(tema[1] + " en hñähñu");
-        if (descripcion != null) descripcion.setText(tema[2]);
+        if (titulo != null) titulo.setText(getString(R.string.ini_tema_en_hnahnu, nombreTema(tema)));
+        if (descripcion != null) descripcion.setText(descripcionTema(tema));
 
         int palabras = VocabularioNube.arreglo(tema[1]).length;
 
         if (duracion != null) {
             duracion.setText(palabras > 0
-                    ? palabras + " palabras · " + Math.max(3, palabras / 4) + " min"
-                    : "5 min");
+                    ? getString(R.string.ini_palabras_min, palabras, Math.max(3, palabras / 4))
+                    : getString(R.string.ini_5_min));
         }
 
         if (imagen != null) {
@@ -539,8 +568,8 @@ public class InicioFragment extends Fragment {
         }
 
         if (tarjeta != null) {
-            tarjeta.setContentDescription("Aprende hoy: " + tema[1]
-                    + " en hñähñu. " + tema[2] + " Toca para ver las palabras.");
+            tarjeta.setContentDescription(getString(R.string.ini_aprende_hoy_desc,
+                    nombreTema(tema), descripcionTema(tema)));
         }
     }
 
@@ -554,15 +583,15 @@ public class InicioFragment extends Fragment {
 
         if (dias == 1) {
 
-            txtRacha.setText("Racha de 1 día");
+            txtRacha.setText(getString(R.string.ini_racha_1));
 
         } else {
 
-            txtRacha.setText("Racha de " + dias + " días");
+            txtRacha.setText(getString(R.string.ini_racha_n, dias));
         }
 
         if (estado.estado == ProgresoButi.Estado.CONGELADA) {
-            txtRacha.setText(txtRacha.getText() + " · en pausa");
+            txtRacha.setText(txtRacha.getText() + getString(R.string.ini_racha_pausa));
         }
 
         // El maguey crece con la racha; congelado o seco si toca.
@@ -756,5 +785,27 @@ public class InicioFragment extends Fragment {
         pbProgreso = null;
 
         super.onDestroyView();
+    }
+
+    // ---------------------------------------------
+    // NOMBRE Y DESCRIPCIÓN DEL TEMA EN EL IDIOMA DE LA APP
+    // (el arreglo TEMAS conserva las claves en español para buscar el vocabulario)
+    // ---------------------------------------------
+
+    private String nombreTema(String[] tema) {
+        int r = recursoTema(tema[3], "");
+        return r != 0 ? getString(r) : tema[1];
+    }
+
+    private String descripcionTema(String[] tema) {
+        int r = recursoTema(tema[3], "_desc");
+        return r != 0 ? getString(r) : tema[2];
+    }
+
+    /** img_cat_saludos → R.string.cat_saludos (o cat_saludos_desc). */
+    private int recursoTema(String imagen, String sufijo) {
+        if (imagen == null || !imagen.startsWith("img_cat_")) return 0;
+        String clave = "cat_" + imagen.substring("img_cat_".length()) + sufijo;
+        return getResources().getIdentifier(clave, "string", requireContext().getPackageName());
     }
 }

@@ -44,22 +44,49 @@ import java.util.concurrent.CopyOnWriteArrayList;
  * - Si no hay internet, usa la última copia guardada en el celular.
  * - Si Firebase todavía está vacío, usa VocabularioDatos (lo que viene en la app).
  * - El Admin agrega, edita, elimina e importa desde aquí.
+ * - Las palabras con estado "edicion" NO se muestran en esta app.
  *
  * Se inicia una sola vez en ButiApp: VocabularioNube.iniciar(this);
  */
 public final class VocabularioNube {
 
-    /** Claves de las 11 categorías (así se guardan en Firebase). */
-    public static final String[] CATEGORIAS = {
+    /** Las 11 categorías de fábrica (también son los 11 niveles de lecciones). */
+    public static final String[] BASE = {
             "saludos", "numeros", "colores", "animales", "plantas", "objetos",
             "cuerpo", "comida", "tiempo", "naturaleza", "lugares"
     };
 
-    /** Nombres para mostrar, en el mismo orden que CATEGORIAS. */
-    public static final String[] NOMBRES = {
+    public static final String[] BASE_NOMBRES = {
             "Saludos", "Números", "Colores", "Animales", "Plantas", "Objetos",
             "Cuerpo", "Alimentos", "Tiempo", "Naturaleza", "Lugares"
     };
+
+    /**
+     * Todas las categorías: las 11 de fábrica y, al final, las nuevas que
+     * se crean desde el Admin (vocabulario/categorias). Se actualizan solas.
+     */
+    public static String[] CATEGORIAS = BASE.clone();
+
+    /** Nombres para mostrar, en el mismo orden que CATEGORIAS. */
+    public static String[] NOMBRES = BASE_NOMBRES.clone();
+
+    /** Categoría creada desde el Admin. */
+    public static class CategoriaExtra {
+        public String clave = "";
+        public String nombre = "";
+        public String ingles = "";
+        public String imagenBase64 = "";
+        public String estado = "";
+        public int orden = 0;
+
+        public boolean estaPublicada() {
+            return !PalabraButi.EDICION.equals(estado);
+        }
+    }
+
+    private static final List<CategoriaExtra> extras = new ArrayList<>();
+    private static final String RUTA_CATEGORIAS = "vocabulario/categorias";
+    private static ValueEventListener escuchaCategorias;
 
     public interface AlCambiar {
         void cambio();
@@ -146,6 +173,115 @@ public final class VocabularioNube {
         };
 
         FirebaseDatabase.getInstance().getReference(RUTA).addValueEventListener(escuchaFirebase);
+
+        // Categorías nuevas (creadas desde el Admin).
+        if (escuchaCategorias != null) {
+            FirebaseDatabase.getInstance().getReference(RUTA_CATEGORIAS).removeEventListener(escuchaCategorias);
+        }
+        escuchaCategorias = new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot snapshot) {
+                cargarCategorias(snapshot);
+                avisar();
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError error) {
+            }
+        };
+
+        FirebaseDatabase.getInstance().getReference(RUTA_CATEGORIAS).addValueEventListener(escuchaCategorias);
+    }
+
+    private static synchronized void cargarCategorias(DataSnapshot snapshot) {
+
+        extras.clear();
+
+        for (DataSnapshot c : snapshot.getChildren()) {
+            CategoriaExtra e = new CategoriaExtra();
+            e.clave = c.getKey() == null ? "" : c.getKey();
+            e.nombre = texto(c, "nombre");
+            e.ingles = texto(c, "ingles");
+            e.imagenBase64 = texto(c, "imagenBase64");
+            e.estado = texto(c, "estado");
+            Long orden = c.child("orden").getValue(Long.class);
+            e.orden = orden == null ? 0 : orden.intValue();
+
+            if (e.clave.isEmpty() || e.nombre.isEmpty()) continue;
+            // Las que están "en edición" solo las ve el Admin.
+            if (!e.estaPublicada()) continue;
+            extras.add(e);
+            if (!e.ingles.isEmpty()) PalabrasIngles.registrar(e.nombre, e.ingles);
+        }
+
+        Collections.sort(extras, (a, b) -> Integer.compare(a.orden, b.orden));
+
+        String[] claves = new String[BASE.length + extras.size()];
+        String[] nombres = new String[BASE.length + extras.size()];
+
+        System.arraycopy(BASE, 0, claves, 0, BASE.length);
+        System.arraycopy(BASE_NOMBRES, 0, nombres, 0, BASE.length);
+
+        for (int i = 0; i < extras.size(); i++) {
+            claves[BASE.length + i] = extras.get(i).clave;
+            nombres[BASE.length + i] = extras.get(i).nombre;
+        }
+
+        CATEGORIAS = claves;
+        NOMBRES = nombres;
+    }
+
+    private static String texto(DataSnapshot d, String campo) {
+        Object v = d.child(campo).getValue();
+        return v == null ? "" : String.valueOf(v);
+    }
+
+    /** Copia de las categorías nuevas (en orden). */
+    public static synchronized List<CategoriaExtra> extras() {
+        return new ArrayList<>(extras);
+    }
+
+    /** true si es una de las 11 de fábrica. */
+    public static boolean esBase(@Nullable String categoria) {
+        String c = clave(categoria);
+        for (String b : BASE) if (b.equals(c)) return true;
+        return false;
+    }
+
+    @Nullable
+    public static synchronized CategoriaExtra extra(@Nullable String categoria) {
+        if (categoria == null) return null;
+        String buscada = comparable(categoria);
+        for (CategoriaExtra e : extras) {
+            if (e.clave.equals(categoria) || comparable(e.nombre).equals(buscada)
+                    || comparable(e.ingles).equals(buscada)) return e;
+        }
+        return null;
+    }
+
+    /** Nombre en inglés de una categoría nueva (null si no tiene). */
+    @Nullable
+    public static String nombreIngles(@Nullable String categoria) {
+        CategoriaExtra e = extra(categoria);
+        return e == null || e.ingles.isEmpty() ? null : e.ingles;
+    }
+
+    /** Imagen de una categoría nueva (null si no tiene). */
+    @Nullable
+    public static synchronized Bitmap imagenCategoria(@Nullable String categoria) {
+        CategoriaExtra e = extra(categoria);
+        if (e == null || e.imagenBase64.isEmpty()) return null;
+        String llave = "cat_" + e.clave + "_" + e.imagenBase64.hashCode();
+        Bitmap guardada = imagenes.get(llave);
+        if (guardada != null) return guardada;
+        try {
+            byte[] bytes = Base64.decode(e.imagenBase64, Base64.DEFAULT);
+            Bitmap b = BitmapFactory.decodeByteArray(bytes, 0, bytes.length);
+            if (b != null) imagenes.put(llave, b);
+            return b;
+        } catch (IllegalArgumentException ex) {
+            return null;
+        }
     }
 
     @Nullable
@@ -181,6 +317,10 @@ public final class VocabularioNube {
 
         if (c.equals("alimentos")) return "comida";
 
+        // Categoría nueva: por su clave, su nombre o su nombre en inglés.
+        CategoriaExtra e = extra(categoria);
+        if (e != null) return e.clave;
+
         return c;
     }
 
@@ -204,13 +344,23 @@ public final class VocabularioNube {
         List<PalabraButi> lista = palabras(categoria);
 
         if (lista.isEmpty()) {
-            return respaldo(categoria);
+            String[][] respaldo = respaldo(categoria);
+            // Significado en inglés si la app está en inglés (hñähñu no cambia).
+            if (respaldo != null) {
+                String[][] copia = new String[respaldo.length][];
+                for (int i = 0; i < respaldo.length; i++) {
+                    copia[i] = respaldo[i].clone();
+                    if (copia[i].length > 0) copia[i][0] = PalabrasIngles.traducir(copia[i][0]);
+                }
+                return copia;
+            }
+            return null;
         }
 
         String[][] resultado = new String[lista.size()][2];
 
         for (int i = 0; i < lista.size(); i++) {
-            resultado[i][0] = lista.get(i).espanol;
+            resultado[i][0] = PalabrasIngles.traducir(lista.get(i).espanol);
             resultado[i][1] = lista.get(i).hnahnu;
         }
 
@@ -237,7 +387,7 @@ public final class VocabularioNube {
     /** ¿Hay alguna categoría que todavía no está en Firebase? */
     public static synchronized boolean faltanCategorias() {
 
-        for (String c : CATEGORIAS) {
+        for (String c : BASE) {
             List<PalabraButi> lista = datos.get(c);
             if (lista == null || lista.isEmpty()) return true;
         }
@@ -249,6 +399,9 @@ public final class VocabularioNube {
     public static synchronized PalabraButi buscar(@Nullable String categoria, @Nullable String espanol) {
 
         if (espanol == null) return null;
+
+        // Si la pantalla está en inglés, se busca con la palabra original en español.
+        espanol = PalabrasIngles.aEspanol(espanol);
 
         List<PalabraButi> lista = datos.get(clave(categoria));
 
@@ -366,7 +519,7 @@ public final class VocabularioNube {
             }
         }
 
-        int audio = AudiosVocabulario.obtenerAudio(context, categoria, espanol);
+        int audio = AudiosVocabulario.obtenerAudio(context, categoria, PalabrasIngles.aEspanol(espanol));
 
         return audio == 0 ? null : MediaPlayer.create(context, audio);
     }
@@ -378,7 +531,7 @@ public final class VocabularioNube {
 
         if (p != null && !p.audioBase64.isEmpty()) return true;
 
-        return AudiosVocabulario.obtenerAudio(context, categoria, espanol) != 0;
+        return AudiosVocabulario.obtenerAudio(context, categoria, PalabrasIngles.aEspanol(espanol)) != 0;
     }
 
     /** Escribe el audio Base64 en un archivo temporal (una sola vez). */
@@ -477,7 +630,7 @@ public final class VocabularioNube {
         Map<String, Object> cambios = new HashMap<>();
         DatabaseReference raiz = FirebaseDatabase.getInstance().getReference(RUTA);
 
-        for (String categoria : CATEGORIAS) {
+        for (String categoria : BASE) {
 
             if (!palabras(categoria).isEmpty()) continue;
 
@@ -576,7 +729,12 @@ public final class VocabularioNube {
 
             for (DataSnapshot palabra : categoria.getChildren()) {
                 PalabraButi p = PalabraButi.desde(palabra, clave);
-                if (!p.espanol.isEmpty()) lista.add(p);
+                // Las palabras "en edición" solo las ve el administrador.
+                if (!p.espanol.isEmpty() && p.estaPublicada()) {
+                    lista.add(p);
+                    // Su inglés (escrito en el Admin) se usa en toda la app.
+                    PalabrasIngles.registrar(p.espanol, p.ingles);
+                }
             }
 
             ordenar(lista);
@@ -621,6 +779,10 @@ public final class VocabularioNube {
                     o.put("audio2", p.audio2);
                     o.put("imagenBase64", p.imagenBase64);
                     o.put("audioBase64", p.audioBase64);
+                    o.put("estado", p.estado);
+                    o.put("ingles", p.ingles);
+                    o.put("ubicacion", p.ubicacion);
+                    o.put("nota", p.nota);
                     arreglo.put(o);
                 }
 
@@ -667,6 +829,11 @@ public final class VocabularioNube {
                     p.audio2 = o.optString("audio2");
                     p.imagenBase64 = o.optString("imagenBase64");
                     p.audioBase64 = o.optString("audioBase64");
+                    p.estado = o.optString("estado");
+                    p.ingles = o.optString("ingles");
+                    p.ubicacion = o.optString("ubicacion");
+                    p.nota = o.optString("nota");
+                    PalabrasIngles.registrar(p.espanol, p.ingles);
                     lista.add(p);
                 }
 

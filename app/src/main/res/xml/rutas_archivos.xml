@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Carpetas que la app puede compartir con otras apps (certificados en PDF). -->
+<paths>
+    <cache-path
+        name="certificados"
+        path="certificados/" />
+</paths>

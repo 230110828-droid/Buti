@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Vocabulario: categorías nuevas creadas desde el Admin (español) -->
+<resources>
+    <string name="voc_nuevas_categorias">Más categorías</string>
+    <string name="voc_extra_palabras">%d palabras</string>
+</resources>

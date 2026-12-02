@@ -9,11 +9,17 @@ import android.widget.RadioGroup;
 import androidx.annotation.DrawableRes;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.appcompat.app.AppCompatDelegate;
+import androidx.core.os.LocaleListCompat;
 import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 
+import com.google.android.material.button.MaterialButtonToggleGroup;
 import com.google.android.material.switchmaterial.SwitchMaterial;
 import com.itsoeh.sbsc.buti.LectorVoz;
+import android.widget.TextView;
+import com.itsoeh.sbsc.buti.ButiAviso;
+import com.itsoeh.sbsc.buti.NotificacionesButi;
 import com.itsoeh.sbsc.buti.SonidosJuego;
 import com.itsoeh.sbsc.buti.PreferenciasButi;
 import com.itsoeh.sbsc.buti.R;
@@ -119,7 +125,7 @@ public class ConfiguracionFragment extends Fragment {
 
             if (activo) {
                 LectorVoz.hablarSiempre(requireContext(),
-                        "Lector de voz activado. Toca cualquier botón o texto para escucharlo.");
+                        getString(R.string.t_lector_de_voz_activado_toca_cualquier_bo));
             } else {
                 LectorVoz.detener();
             }
@@ -143,6 +149,10 @@ public class ConfiguracionFragment extends Fragment {
             });
         }
 
+        // RECORDATORIO DIARIO: encender/apagar y elegir la hora.
+        configurarRecordatorio(view);
+        configurarIdioma(view);
+
         // TEXTO EN NEGRITA: se guarda y se vuelve a abrir la pantalla.
         swNegrita.setOnCheckedChangeListener((boton, activo) -> {
 
@@ -151,6 +161,57 @@ public class ConfiguracionFragment extends Fragment {
                 requireActivity().recreate();
             }
         });
+    }
+
+    private void configurarRecordatorio(View view) {
+
+        SwitchMaterial sw = view.findViewById(R.id.swRecordatorio);
+        TextView txtHora = view.findViewById(R.id.txtHoraRecordatorio);
+
+        if (sw == null || txtHora == null) return;
+
+        sw.setChecked(NotificacionesButi.recordatorioActivo(requireContext()));
+        ponerTextoHora(txtHora, sw.isChecked());
+
+        sw.setOnCheckedChangeListener((boton, activo) -> {
+            NotificacionesButi.guardar(requireContext(), activo,
+                    NotificacionesButi.hora(requireContext()),
+                    NotificacionesButi.minuto(requireContext()));
+            ponerTextoHora(txtHora, activo);
+
+            if (activo && !NotificacionesButi.tienePermiso(requireContext())) {
+                ButiAviso.mostrar(this,
+                        getString(R.string.t_activa_las_notificaciones_de_b_uti_en_lo),
+                        ButiAviso.Tipo.INFO);
+            }
+        });
+
+        // Elegir la hora con el reloj de Material.
+        txtHora.setOnClickListener(v -> {
+
+            com.google.android.material.timepicker.MaterialTimePicker reloj =
+                    new com.google.android.material.timepicker.MaterialTimePicker.Builder()
+                            .setTimeFormat(com.google.android.material.timepicker.TimeFormat.CLOCK_12H)
+                            .setHour(NotificacionesButi.hora(requireContext()))
+                            .setMinute(NotificacionesButi.minuto(requireContext()))
+                            .setTitleText(getString(R.string.t_a_que_hora_te_recordamos))
+                            .build();
+
+            reloj.addOnPositiveButtonClickListener(b -> {
+                if (!isAdded()) return;
+                NotificacionesButi.guardar(requireContext(), true, reloj.getHour(), reloj.getMinute());
+                sw.setChecked(true);
+                ponerTextoHora(txtHora, true);
+            });
+
+            reloj.show(getParentFragmentManager(), "horaRecordatorio");
+        });
+    }
+
+    private void ponerTextoHora(TextView txtHora, boolean activo) {
+        txtHora.setText(activo
+                ? getString(R.string.cfg_aviso_hora, NotificacionesButi.textoHora(requireContext()))
+                : getString(R.string.t_apagado_toca_para_elegir_una_hora));
     }
 
     private void ponerIcono(RadioButton boton, @DrawableRes int icono) {
@@ -165,5 +226,34 @@ public class ConfiguracionFragment extends Fragment {
         dibujo.setBounds(0, 0, lado, lado);
 
         boton.setCompoundDrawablesRelative(dibujo, null, null, null);
+    }
+
+    // ------------------------------------------------
+    // IDIOMA DE LA APP (Español / English)
+    // Las palabras en hñähñu no cambian: solo la interfaz.
+    // ------------------------------------------------
+
+    private void configurarIdioma(View view) {
+
+        MaterialButtonToggleGroup grupo = view.findViewById(R.id.grupoIdioma);
+        if (grupo == null) return;
+
+        grupo.check("en".equals(idiomaActual()) ? R.id.btnIdiomaEn : R.id.btnIdiomaEs);
+
+        grupo.addOnButtonCheckedListener((g, id, marcado) -> {
+            if (!marcado) return;
+
+            String nuevo = id == R.id.btnIdiomaEn ? "en" : "es";
+            if (nuevo.equals(idiomaActual())) return;
+
+            // La app se vuelve a dibujar sola en el idioma elegido.
+            AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(nuevo));
+        });
+    }
+
+    private static String idiomaActual() {
+        LocaleListCompat lista = AppCompatDelegate.getApplicationLocales();
+        if (lista.isEmpty() || lista.get(0) == null) return "es";
+        return lista.get(0).getLanguage();
     }
 }

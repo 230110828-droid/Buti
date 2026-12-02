@@ -27,7 +27,7 @@
             android:layout_height="44dp"
             android:background="@drawable/bg_boton_volver"
             android:clickable="true"
-            android:contentDescription="Regresar"
+            android:contentDescription="@string/t_regresar"
             android:focusable="true"
             android:padding="11dp"
             android:scaleType="fitCenter"
@@ -44,7 +44,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:letterSpacing="0.12"
-                android:text="JUEGO DE REFLEJOS"
+                android:text="@string/t_juego_de_reflejos"
                 android:textColor="@color/buti_resalte"
                 android:textSize="10sp"
                 android:textStyle="bold" />
@@ -52,7 +52,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Atrapa la palabra"
+                android:text="@string/t_atrapa_la_palabra"
                 android:textColor="@color/buti_titulo"
                 android:textSize="22sp"
                 android:textStyle="bold" />
@@ -61,7 +61,7 @@
         <ImageView
             android:layout_width="50dp"
             android:layout_height="50dp"
-            android:contentDescription="Colibrí B'ÜTI"
+            android:contentDescription="@string/t_colibri_b_uti"
             android:scaleType="fitCenter"
             android:src="@drawable/ic_colibri_feliz" />
     </LinearLayout>
@@ -117,7 +117,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginStart="7dp"
                             android:letterSpacing="0.1"
-                            android:text="10 RONDAS · 3 VIDAS · 60 S"
+                            android:text="@string/t_10_rondas_3_vidas_60_s"
                             android:textColor="@color/buti_dorado"
                             android:textSize="10sp"
                             android:textStyle="bold" />
@@ -128,7 +128,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="6dp"
-                        android:text="¡Prepárate para atrapar!"
+                        android:text="@string/t_preparate_para_atrapar"
                         android:textColor="@color/buti_crema"
                         android:textSize="20sp"
                         android:textStyle="bold" />
@@ -137,7 +137,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
-                        android:text="Elige una categoría y demuestra qué tanto sabes de hñähñu."
+                        android:text="@string/t_elige_una_categoria_y_demuestra_que_tant"
                         android:textColor="#F5DCCB"
                         android:textSize="13sp" />
 
@@ -171,7 +171,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="10dp"
-                    android:text="Elige una categoría"
+                    android:text="@string/t_elige_una_categoria_2"
                     android:textColor="@color/buti_titulo"
                     android:textSize="19sp"
                     android:textStyle="bold" />
@@ -205,7 +205,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="8dp"
                     android:layout_marginEnd="8dp"
-                    android:text="Aprende jugando · B'ÜTI"
+                    android:text="@string/t_aprende_jugando_b_uti"
                     android:textColor="@color/buti_resalte"
                     android:textSize="12sp"
                     android:textStyle="bold" />
@@ -245,7 +245,7 @@
                 android:layout_weight="1"
                 android:background="@drawable/bg_stat_juego"
                 android:gravity="center"
-                android:text="RONDA 1/10"
+                android:text="@string/t_ronda_1_10"
                 android:textColor="@color/buti_titulo"
                 android:textSize="12sp"
                 android:textStyle="bold" />
@@ -326,7 +326,7 @@
                     android:paddingTop="3dp"
                     android:paddingEnd="10dp"
                     android:paddingBottom="3dp"
-                    android:text="ANIMALES"
+                    android:text="@string/t_animales"
                     android:textColor="@color/nivel_verde"
                     android:textSize="10sp"
                     android:textStyle="bold" />
@@ -336,7 +336,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="8dp"
                     android:letterSpacing="0.06"
-                    android:text="ATRAPA LA TRADUCCIÓN"
+                    android:text="@string/t_atrapa_la_traduccion"
                     android:textColor="@color/buti_resalte"
                     android:textSize="10sp"
                     android:textStyle="bold" />
@@ -349,7 +349,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:gravity="center"
-                android:text="¿Cómo se dice PERRO en Hñähñu?"
+                android:text="@string/t_como_se_dice_perro_en_hnahnu"
                 android:textColor="@color/buti_titulo"
                 android:textSize="20sp"
                 android:textStyle="bold" />
@@ -388,7 +388,7 @@
             android:paddingTop="7dp"
             android:paddingEnd="16dp"
             android:paddingBottom="7dp"
-            android:text="¡Atrapa la palabra correcta!"
+            android:text="@string/t_atrapa_la_palabra_correcta"
             android:textColor="@color/buti_titulo"
             android:textSize="13sp"
             android:textStyle="bold" />
@@ -429,7 +429,7 @@
                 android:layout_width="130dp"
                 android:layout_height="130dp"
                 android:layout_marginTop="10dp"
-                android:contentDescription="Personaje celebrando"
+                android:contentDescription="@string/t_personaje_celebrando"
                 android:scaleType="fitCenter"
                 android:src="@drawable/ic_nino_victoria" />
 
@@ -439,7 +439,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
                 android:gravity="center"
-                android:text="¡Excelente!"
+                android:text="@string/t_excelente"
                 android:textColor="@color/buti_titulo"
                 android:textSize="26sp"
                 android:textStyle="bold" />
@@ -453,7 +453,7 @@
                 android:gravity="center"
                 android:lineSpacingExtra="3dp"
                 android:padding="16dp"
-                android:text="Obtuviste 80 puntos"
+                android:text="@string/t_obtuviste_80_puntos"
                 android:textColor="@color/buti_texto"
                 android:textSize="15sp" />
 
@@ -464,7 +464,7 @@
                 android:layout_marginTop="18dp"
                 android:insetTop="0dp"
                 android:insetBottom="0dp"
-                android:text="Volver a jugar"
+                android:text="@string/t_volver_a_jugar"
                 android:textAllCaps="false"
                 android:textColor="@color/buti_sobre_acento"
                 android:textSize="15sp"
@@ -484,7 +484,7 @@
                 android:layout_marginTop="10dp"
                 android:insetTop="0dp"
                 android:insetBottom="0dp"
-                android:text="Elegir otra categoría"
+                android:text="@string/t_elegir_otra_categoria"
                 android:textAllCaps="false"
                 android:textColor="@color/buti_titulo"
                 android:textSize="15sp"

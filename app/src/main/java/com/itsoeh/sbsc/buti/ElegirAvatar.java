@@ -73,7 +73,7 @@ public final class ElegirAvatar {
             vista.setVisibility(View.VISIBLE);
             iniciales.setVisibility(View.GONE);
             vista.setImageResource(FotoPerfil.recursoAvatar(context, avatar[0]));
-            txtNombre.setText(avatar[1]);
+            txtNombre.setText(TextosButi.texto(context, avatar[1]));
 
             // La vista previa "salta" al cambiar.
             contenedorVista.setScaleX(0.8f);
@@ -83,7 +83,7 @@ public final class ElegirAvatar {
 
             btnGuardar.setEnabled(!avatar[0].equals(avatarActual));
 
-            LectorVoz.hablar(context, avatar[1]);
+            LectorVoz.hablar(context, TextosButi.texto(context, avatar[1]));
         });
 
         RecyclerView lista = dialogo.findViewById(R.id.rvAvatares);
@@ -100,14 +100,14 @@ public final class ElegirAvatar {
                 dialogo.dismiss();
                 if (exito) {
                     new ButiDialogo(context).mostrarExito(
-                            "¡Nuevo avatar!",
-                            "Ya se ve en tu perfil, en el menú y en Inicio.",
+                            context.getString(R.string.t_nuevo_avatar),
+                            context.getString(R.string.t_ya_se_ve_en_tu_perfil_en_el_menu_y_en_in),
                             null
                     );
                 } else {
                     new ButiDialogo(context).mostrarError(
-                            "No se pudo guardar",
-                            "Revisa tu conexión a internet e inténtalo de nuevo."
+                            context.getString(R.string.t_no_se_pudo_guardar),
+                            context.getString(R.string.t_revisa_tu_conexion_a_internet_e_intental_2)
                     );
                 }
             });
@@ -180,7 +180,9 @@ public final class ElegirAvatar {
             celda.marco.setScaleX(marcado ? 1.08f : 1f);
             celda.marco.setScaleY(marcado ? 1.08f : 1f);
 
-            celda.marco.setContentDescription("Avatar " + avatar[1] + (marcado ? ", elegido" : ""));
+            celda.marco.setContentDescription(celda.marco.getContext().getString(
+                    marcado ? R.string.ava_desc_elegido : R.string.ava_desc,
+                    TextosButi.texto(celda.marco.getContext(), avatar[1])));
 
             celda.marco.setOnClickListener(v -> {
 

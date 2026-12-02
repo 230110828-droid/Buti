@@ -18,6 +18,7 @@ public class BienvenidaActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
 
         setContentView(R.layout.activity_bienvenida);
+        PantallaButi.centrarActividad(this);   // tablets
 
         // Obtener la raíz de la pantalla
         View raiz = findViewById(R.id.rootBienvenida);

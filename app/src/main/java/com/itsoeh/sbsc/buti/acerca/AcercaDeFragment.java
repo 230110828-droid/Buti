@@ -13,7 +13,7 @@ import androidx.fragment.app.Fragment;
 import com.itsoeh.sbsc.buti.R;
 
 /**
- * Pantalla "Acerca de": qué es B'ÜTI, objetivo, créditos y versión.
+ * Pantalla getString(R.string.t_acerca_de): qué es B'ÜTI, objetivo, créditos y versión.
  */
 public class AcercaDeFragment extends Fragment {
 
@@ -35,10 +35,10 @@ public class AcercaDeFragment extends Fragment {
             PackageInfo info = requireContext().getPackageManager()
                     .getPackageInfo(requireContext().getPackageName(), 0);
 
-            txtVersion.setText("Versión " + info.versionName);
+            txtVersion.setText(getString(R.string.ver_version, info.versionName));
 
         } catch (PackageManager.NameNotFoundException e) {
-            txtVersion.setText("Versión 1.0.0");
+            txtVersion.setText(getString(R.string.t_version_1_0_0));
         }
     }
 }

@@ -36,7 +36,7 @@
                 android:layout_height="44dp"
                 android:background="@drawable/bg_boton_volver"
                 android:clickable="true"
-                android:contentDescription="Regresar"
+                android:contentDescription="@string/t_regresar"
                 android:focusable="true"
                 android:padding="11dp"
                 android:scaleType="fitCenter"
@@ -66,7 +66,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="6dp"
                         android:letterSpacing="0.12"
-                        android:text="B'ÜTI · A TU MANERA"
+                        android:text="@string/t_b_uti_a_tu_manera"
                         android:textColor="@color/buti_dorado"
                         android:textSize="10sp"
                         android:textStyle="bold" />
@@ -77,7 +77,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-                    android:text="Configuración"
+                    android:text="@string/t_configuracion"
                     android:textColor="@color/buti_crema"
                     android:textSize="24sp"
                     android:textStyle="bold" />
@@ -86,7 +86,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="Elige cómo quieres ver la app."
+                    android:text="@string/t_elige_como_quieres_ver_la_app"
                     android:textColor="#F5DCCB"
                     android:textSize="13sp" />
 
@@ -123,7 +123,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Tema"
+                    android:text="@string/t_tema"
                     android:textColor="@color/buti_titulo"
                     android:textSize="18sp"
                     android:textStyle="bold" />
@@ -132,7 +132,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="Los cambios se aplican al instante."
+                    android:text="@string/t_los_cambios_se_aplican_al_instante"
                     android:textColor="@color/buti_texto_secundario"
                     android:textSize="12sp" />
 
@@ -166,7 +166,7 @@
                     android:gravity="center_vertical"
                     android:paddingStart="16dp"
                     android:paddingEnd="16dp"
-                    android:text="Según el celular"
+                    android:text="@string/t_segun_el_celular"
                     android:textColor="@color/sel_texto_motivo"
                     android:textSize="15sp"
                     android:textStyle="bold" />
@@ -182,7 +182,7 @@
                     android:gravity="center_vertical"
                     android:paddingStart="16dp"
                     android:paddingEnd="16dp"
-                    android:text="Claro"
+                    android:text="@string/t_claro"
                     android:textColor="@color/sel_texto_motivo"
                     android:textSize="15sp"
                     android:textStyle="bold" />
@@ -198,7 +198,7 @@
                     android:gravity="center_vertical"
                     android:paddingStart="16dp"
                     android:paddingEnd="16dp"
-                    android:text="Oscuro"
+                    android:text="@string/t_oscuro"
                     android:textColor="@color/sel_texto_motivo"
                     android:textSize="15sp"
                     android:textStyle="bold" />
@@ -229,7 +229,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Tamaño de letra"
+                    android:text="@string/t_tamano_de_letra"
                     android:textColor="@color/buti_titulo"
                     android:textSize="18sp"
                     android:textStyle="bold" />
@@ -238,7 +238,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="Hazla más grande si te cuesta leer."
+                    android:text="@string/t_hazla_mas_grande_si_te_cuesta_leer"
                     android:textColor="@color/buti_texto_secundario"
                     android:textSize="12sp" />
 
@@ -269,7 +269,7 @@
                     android:background="@drawable/bg_opcion_motivo"
                     android:button="@null"
                     android:gravity="center"
-                    android:text="Aa\nNormal"
+                    android:text="@string/t_aa_normal"
                     android:textColor="@color/sel_texto_motivo"
                     android:textSize="14sp"
                     android:textStyle="bold" />
@@ -283,7 +283,7 @@
                     android:background="@drawable/bg_opcion_motivo"
                     android:button="@null"
                     android:gravity="center"
-                    android:text="Aa\nGrande"
+                    android:text="@string/t_aa_grande"
                     android:textColor="@color/sel_texto_motivo"
                     android:textSize="16sp"
                     android:textStyle="bold" />
@@ -297,7 +297,7 @@
                     android:background="@drawable/bg_opcion_motivo"
                     android:button="@null"
                     android:gravity="center"
-                    android:text="Aa\nMuy grande"
+                    android:text="@string/t_aa_muy_grande"
                     android:textColor="@color/sel_texto_motivo"
                     android:textSize="18sp"
                     android:textStyle="bold" />
@@ -317,7 +317,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:letterSpacing="0.08"
-                    android:text="ASÍ SE VE EL TEXTO"
+                    android:text="@string/t_asi_se_ve_el_texto"
                     android:textColor="@color/buti_resalte"
                     android:textSize="11sp"
                     android:textStyle="bold" />
@@ -326,7 +326,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="6dp"
-                    android:text="Nuestra lengua, nuestras raíces"
+                    android:text="@string/t_nuestra_lengua_nuestras_raices"
                     android:textColor="@color/buti_titulo"
                     android:textSize="18sp"
                     android:textStyle="bold" />
@@ -336,7 +336,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
                     android:lineSpacingExtra="2dp"
-                    android:text="Aprende hñähñu y conoce la cultura de Ixmiquilpan con B'ÜTI."
+                    android:text="@string/t_aprende_hnahnu_y_conoce_la_cultura_de_ix"
                     android:textColor="@color/buti_texto"
                     android:textSize="14sp" />
 
@@ -366,7 +366,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Accesibilidad"
+                    android:text="@string/t_accesibilidad"
                     android:textColor="@color/buti_titulo"
                     android:textSize="18sp"
                     android:textStyle="bold" />
@@ -375,7 +375,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="Para que todos puedan aprender con B'ÜTI."
+                    android:text="@string/t_para_que_todos_puedan_aprender_con_b_uti"
                     android:textColor="@color/buti_texto_secundario"
                     android:textSize="12sp" />
 
@@ -419,7 +419,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Leer en voz alta"
+                        android:text="@string/t_leer_en_voz_alta"
                         android:textColor="@color/buti_titulo"
                         android:textSize="15sp"
                         android:textStyle="bold" />
@@ -428,7 +428,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
-                        android:text="Al tocar algo, B'ÜTI te dice qué es."
+                        android:text="@string/t_al_tocar_algo_b_uti_te_dice_que_es"
                         android:textColor="@color/buti_texto_secundario"
                         android:textSize="12sp" />
 
@@ -438,7 +438,7 @@
                     android:id="@+id/swLectorVoz"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:contentDescription="Leer en voz alta"
+                    android:contentDescription="@string/t_leer_en_voz_alta"
                     app:thumbTint="@color/sel_switch_thumb"
                     app:trackTint="@color/sel_switch_track" />
 
@@ -477,7 +477,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Texto en negrita"
+                        android:text="@string/t_texto_en_negrita"
                         android:textColor="@color/buti_titulo"
                         android:textSize="15sp"
                         android:textStyle="bold" />
@@ -486,7 +486,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
-                        android:text="Las letras se ven más marcadas."
+                        android:text="@string/t_las_letras_se_ven_mas_marcadas"
                         android:textColor="@color/buti_texto_secundario"
                         android:textSize="12sp" />
 
@@ -496,7 +496,7 @@
                     android:id="@+id/swTextoNegrita"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:contentDescription="Texto en negrita"
+                    android:contentDescription="@string/t_texto_en_negrita"
                     app:thumbTint="@color/sel_switch_thumb"
                     app:trackTint="@color/sel_switch_track" />
 
@@ -536,7 +536,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Sonidos de los juegos"
+                        android:text="@string/t_sonidos_de_los_juegos"
                         android:textColor="@color/buti_titulo"
                         android:textSize="15sp"
                         android:textStyle="bold" />
@@ -545,7 +545,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
-                        android:text="Efectos y la palabra en hñähñu al acertar."
+                        android:text="@string/t_efectos_y_la_palabra_en_hnahnu_al_acerta"
                         android:textColor="@color/buti_texto_secundario"
                         android:textSize="12sp" />
 
@@ -555,11 +555,156 @@
                     android:id="@+id/swSonidosJuegos"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:contentDescription="Sonidos de los juegos"
+                    android:contentDescription="@string/t_sonidos_de_los_juegos"
                     app:thumbTint="@color/sel_switch_thumb"
                     app:trackTint="@color/sel_switch_track" />
 
             </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginTop="12dp"
+                android:background="@color/buti_borde" />
+
+            <!-- Recordatorio diario -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="46dp"
+                    android:layout_height="46dp"
+                    android:background="@drawable/bg_icono_reto"
+                    android:importantForAccessibility="no"
+                    android:padding="10dp"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/ic_reloj" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:layout_marginEnd="8dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/t_recordatorio_diario"
+                        android:textColor="@color/buti_titulo"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/txtHoraRecordatorio"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:background="?attr/selectableItemBackground"
+                        android:paddingVertical="2dp"
+                        android:text="@string/t_si_no_has_practicado_te_avisamos_a_las_7"
+                        android:textColor="@color/buti_texto_secundario"
+                        android:textSize="12sp" />
+
+                </LinearLayout>
+
+                <com.google.android.material.switchmaterial.SwitchMaterial
+                    android:id="@+id/swRecordatorio"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:contentDescription="@string/t_recordatorio_diario"
+                    app:thumbTint="@color/sel_switch_thumb"
+                    app:trackTint="@color/sel_switch_track" />
+
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginTop="12dp"
+                android:background="@color/buti_borde" />
+
+            <!-- Idioma de la app / App language -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="46dp"
+                    android:layout_height="46dp"
+                    android:background="@drawable/bg_icono_reto"
+                    android:importantForAccessibility="no"
+                    android:padding="10dp"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/ic_libro1" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Idioma · Language"
+                        android:textColor="@color/buti_titulo"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="@string/config_idioma_detalle"
+                        android:textColor="@color/buti_texto_secundario"
+                        android:textSize="12sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <com.google.android.material.button.MaterialButtonToggleGroup
+                android:id="@+id/grupoIdioma"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                app:selectionRequired="true"
+                app:singleSelection="true">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnIdiomaEs"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:minHeight="50dp"
+                    android:text="Español"
+                    android:textAllCaps="false"
+                    android:textColor="@color/buti_titulo"
+                    android:textStyle="bold"
+                    app:strokeColor="@color/buti_borde" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnIdiomaEn"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:minHeight="50dp"
+                    android:text="English"
+                    android:textAllCaps="false"
+                    android:textColor="@color/buti_titulo"
+                    android:textStyle="bold"
+                    app:strokeColor="@color/buti_borde" />
+            </com.google.android.material.button.MaterialButtonToggleGroup>
 
         </LinearLayout>
 
@@ -582,7 +727,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="8dp"
                 android:layout_marginEnd="8dp"
-                android:text="Tus preferencias se guardan en este celular"
+                android:text="@string/t_tus_preferencias_se_guardan_en_este_celu"
                 android:textColor="@color/buti_resalte"
                 android:textSize="12sp"
                 android:textStyle="italic" />

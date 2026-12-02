@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Vocabulary: new categories created in the Admin app (English) -->
+<resources>
+    <string name="voc_nuevas_categorias">More categories</string>
+    <string name="voc_extra_palabras">%d words</string>
+</resources>

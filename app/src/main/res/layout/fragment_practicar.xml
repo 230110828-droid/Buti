@@ -39,7 +39,7 @@
                 android:layout_height="42dp"
                 android:background="@drawable/bg_boton_encabezado"
                 android:clickable="true"
-                android:contentDescription="Salir del cuestionario"
+                android:contentDescription="@string/t_salir_del_cuestionario"
                 android:focusable="true"
                 android:padding="12dp"
                 android:scaleType="fitCenter"
@@ -51,7 +51,7 @@
                 android:layout_weight="1"
                 android:gravity="center"
                 android:letterSpacing="0.1"
-                android:text="MI ESPACIO DE PRÁCTICA"
+                android:text="@string/t_mi_espacio_de_practica"
                 android:textColor="@color/buti_crema"
                 android:textSize="11sp"
                 android:textStyle="bold" />
@@ -68,7 +68,7 @@
                 android:paddingTop="8dp"
                 android:paddingEnd="12dp"
                 android:paddingBottom="8dp"
-                android:text="0 puntos"
+                android:text="@string/ini_0_puntos"
                 android:textColor="@color/buti_titulo"
                 android:textSize="13sp"
                 android:textStyle="bold" />
@@ -87,7 +87,7 @@
                 android:id="@+id/imgPersonaje"
                 android:layout_width="76dp"
                 android:layout_height="76dp"
-                android:contentDescription="Personaje acompañante"
+                android:contentDescription="@string/t_personaje_acompanante"
                 android:scaleType="fitCenter"
                 android:src="@drawable/ic_nina_pensando" />
 
@@ -99,7 +99,7 @@
                 android:layout_weight="1"
                 android:ellipsize="end"
                 android:maxLines="3"
-                android:text="¡Demuestra lo que has aprendido!"
+                android:text="@string/t_demuestra_lo_que_has_aprendido_2"
                 android:textColor="@color/buti_crema"
                 android:textSize="15sp"
                 android:textStyle="bold" />
@@ -112,7 +112,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
             android:gravity="end"
-            android:text="Pregunta 1/10"
+            android:text="@string/t_pregunta_1_10"
             android:textColor="@color/buti_dorado"
             android:textSize="12sp"
             android:textStyle="bold" />
@@ -140,7 +140,7 @@
                 android:layout_width="46dp"
                 android:layout_height="46dp"
                 android:layout_gravity="bottom|start"
-                android:contentDescription="Colibrí de progreso"
+                android:contentDescription="@string/t_colibri_de_progreso"
                 android:scaleType="fitCenter"
                 android:src="@drawable/ic_colibri_normal" />
         </FrameLayout>
@@ -206,7 +206,7 @@
                             android:layout_marginStart="8dp"
                             android:layout_marginEnd="8dp"
                             android:letterSpacing="0.16"
-                            android:text="B'ÜTI · PRÁCTICA"
+                            android:text="@string/t_b_uti_practica"
                             android:textColor="@color/buti_dorado"
                             android:textSize="11sp"
                             android:textStyle="bold" />
@@ -224,7 +224,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="14dp"
                         android:gravity="center"
-                        android:text="¡Es hora de practicar!"
+                        android:text="@string/t_es_hora_de_practicar"
                         android:textColor="@color/buti_crema"
                         android:textSize="27sp"
                         android:textStyle="bold" />
@@ -235,7 +235,7 @@
                         android:layout_marginTop="8dp"
                         android:gravity="center"
                         android:lineSpacingExtra="4dp"
-                        android:text="Pon a prueba lo que sabes y descubre cuánto has aprendido de nuestra lengua."
+                        android:text="@string/t_pon_a_prueba_lo_que_sabes_y_descubre_cua"
                         android:textColor="#F5DCCB"
                         android:textSize="14sp" />
 
@@ -243,7 +243,7 @@
                         android:layout_width="115dp"
                         android:layout_height="100dp"
                         android:layout_marginTop="10dp"
-                        android:contentDescription="Colibrí de B'ÜTI"
+                        android:contentDescription="@string/t_colibri_de_b_uti"
                         android:scaleType="fitCenter"
                         android:src="@drawable/ic_colibri_volando" />
 
@@ -267,7 +267,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="10dp"
                         android:letterSpacing="0.04"
-                        android:text="ELIGE TU RETO"
+                        android:text="@string/t_elige_tu_reto"
                         android:textColor="@color/buti_titulo"
                         android:textSize="19sp"
                         android:textStyle="bold" />
@@ -280,7 +280,7 @@
                     android:layout_marginStart="15dp"
                     android:layout_marginTop="4dp"
                     android:layout_marginBottom="14dp"
-                    android:text="Cada desafío es una oportunidad para aprender."
+                    android:text="@string/t_cada_desafio_es_una_oportunidad_para_apr"
                     android:textColor="@color/buti_texto_secundario"
                     android:textSize="13sp" />
 
@@ -301,7 +301,7 @@
                         android:layout_width="60dp"
                         android:layout_height="60dp"
                         android:background="@drawable/bg_icono_reto"
-                        android:contentDescription="Reto general"
+                        android:contentDescription="@string/t_reto_general"
                         android:padding="8dp"
                         android:scaleType="fitCenter"
                         android:src="@drawable/ic_libro2" />
@@ -317,7 +317,7 @@
                         <TextView
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="Reto general"
+                            android:text="@string/t_reto_general"
                             android:textColor="@color/buti_titulo"
                             android:textSize="17sp"
                             android:textStyle="bold" />
@@ -327,7 +327,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="4dp"
                             android:lineSpacingExtra="2dp"
-                            android:text="Preguntas mezcladas de todas las categorías."
+                            android:text="@string/t_preguntas_mezcladas_de_todas_las_categor"
                             android:textColor="@color/buti_texto_secundario"
                             android:textSize="13sp" />
 
@@ -337,7 +337,7 @@
                         android:layout_width="34dp"
                         android:layout_height="34dp"
                         android:background="@drawable/bg_flecha_reto"
-                        android:contentDescription="Entrar al reto"
+                        android:contentDescription="@string/t_entrar_al_reto"
                         android:padding="8dp"
                         android:scaleType="fitCenter"
                         android:src="@drawable/ic_flederecha"
@@ -363,7 +363,7 @@
                         android:layout_width="60dp"
                         android:layout_height="60dp"
                         android:background="@drawable/bg_icono_reto"
-                        android:contentDescription="Practicar por categoría"
+                        android:contentDescription="@string/t_practicar_por_categoria"
                         android:padding="6dp"
                         android:scaleType="fitCenter"
                         android:src="@drawable/ic_practicar_categoria" />
@@ -379,7 +379,7 @@
                         <TextView
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="Practicar por categoría"
+                            android:text="@string/t_practicar_por_categoria"
                             android:textColor="@color/buti_titulo"
                             android:textSize="17sp"
                             android:textStyle="bold" />
@@ -389,7 +389,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="4dp"
                             android:lineSpacingExtra="2dp"
-                            android:text="Elige un tema y refuerza tus conocimientos."
+                            android:text="@string/t_elige_un_tema_y_refuerza_tus_conocimient"
                             android:textColor="@color/buti_texto_secundario"
                             android:textSize="13sp" />
 
@@ -399,7 +399,7 @@
                         android:layout_width="34dp"
                         android:layout_height="34dp"
                         android:background="@drawable/bg_flecha_reto"
-                        android:contentDescription="Ver categorías"
+                        android:contentDescription="@string/t_ver_categorias"
                         android:padding="8dp"
                         android:scaleType="fitCenter"
                         android:src="@drawable/ic_flederecha"
@@ -425,7 +425,7 @@
                         android:layout_width="60dp"
                         android:layout_height="60dp"
                         android:background="@drawable/bg_icono_reto"
-                        android:contentDescription="Aprender con imágenes"
+                        android:contentDescription="@string/t_aprender_con_imagenes"
                         android:padding="6dp"
                         android:scaleType="fitCenter"
                         android:src="@drawable/img_cat_objetos" />
@@ -441,7 +441,7 @@
                         <TextView
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="Aprender con imágenes"
+                            android:text="@string/t_aprender_con_imagenes"
                             android:textColor="@color/buti_titulo"
                             android:textSize="17sp"
                             android:textStyle="bold" />
@@ -451,7 +451,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="4dp"
                             android:lineSpacingExtra="2dp"
-                            android:text="Observa una ilustración y elige su palabra en hñähñu."
+                            android:text="@string/t_observa_una_ilustracion_y_elige_su_palab"
                             android:textColor="@color/buti_texto_secundario"
                             android:textSize="13sp" />
 
@@ -461,7 +461,7 @@
                         android:layout_width="34dp"
                         android:layout_height="34dp"
                         android:background="@drawable/bg_flecha_reto"
-                        android:contentDescription="Iniciar aprendizaje con imágenes"
+                        android:contentDescription="@string/t_iniciar_aprendizaje_con_imagenes"
                         android:padding="8dp"
                         android:scaleType="fitCenter"
                         android:src="@drawable/ic_flederecha"
@@ -487,7 +487,7 @@
                         android:layout_width="60dp"
                         android:layout_height="60dp"
                         android:background="@drawable/bg_icono_reto"
-                        android:contentDescription="Escuchar y responder"
+                        android:contentDescription="@string/t_escuchar_y_responder"
                         android:padding="12dp"
                         android:scaleType="fitCenter"
                         android:src="@drawable/ic_sonando" />
@@ -503,7 +503,7 @@
                         <TextView
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="Escuchar y responder"
+                            android:text="@string/t_escuchar_y_responder"
                             android:textColor="@color/buti_titulo"
                             android:textSize="17sp"
                             android:textStyle="bold" />
@@ -513,7 +513,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="4dp"
                             android:lineSpacingExtra="2dp"
-                            android:text="Escucha una palabra en hñähñu y elige su significado."
+                            android:text="@string/t_escucha_una_palabra_en_hnahnu_y_elige_su"
                             android:textColor="@color/buti_texto_secundario"
                             android:textSize="13sp" />
 
@@ -523,7 +523,7 @@
                         android:layout_width="34dp"
                         android:layout_height="34dp"
                         android:background="@drawable/bg_flecha_reto"
-                        android:contentDescription="Iniciar escucha"
+                        android:contentDescription="@string/t_iniciar_escucha"
                         android:padding="8dp"
                         android:scaleType="fitCenter"
                         android:src="@drawable/ic_flederecha"
@@ -556,7 +556,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginStart="10dp"
                             android:letterSpacing="0.04"
-                            android:text="ELIGE UNA CATEGORÍA"
+                            android:text="@string/t_elige_una_categoria"
                             android:textColor="@color/buti_titulo"
                             android:textSize="18sp"
                             android:textStyle="bold" />
@@ -569,7 +569,7 @@
                         android:layout_marginStart="15dp"
                         android:layout_marginTop="4dp"
                         android:layout_marginBottom="12dp"
-                        android:text="¿Qué tema quieres reforzar hoy?"
+                        android:text="@string/t_que_tema_quieres_reforzar_hoy"
                         android:textColor="@color/buti_texto_secundario"
                         android:textSize="13sp" />
 
@@ -602,7 +602,7 @@
                         android:layout_marginStart="8dp"
                         android:layout_marginEnd="8dp"
                         android:gravity="center"
-                        android:text="Aprende, practica y conserva nuestras raíces"
+                        android:text="@string/t_aprende_practica_y_conserva_nuestras_rai"
                         android:textColor="@color/buti_resalte"
                         android:textSize="12sp"
                         android:textStyle="italic" />
@@ -637,7 +637,7 @@
                     android:layout_marginTop="12dp"
                     android:adjustViewBounds="true"
                     android:background="@drawable/bg_icono_reto"
-                    android:contentDescription="Ilustración de la palabra en español"
+                    android:contentDescription="@string/t_ilustracion_de_la_palabra_en_espanol"
                     android:padding="10dp"
                     android:scaleType="fitCenter"
                     android:visibility="gone" />
@@ -677,7 +677,7 @@
                             android:layout_marginStart="7dp"
                             android:layout_marginEnd="7dp"
                             android:letterSpacing="0.1"
-                            android:text="RETO HÑÄHÑU"
+                            android:text="@string/t_reto_hnahnu"
                             android:textColor="@color/buti_titulo"
                             android:textSize="11sp"
                             android:textStyle="bold" />
@@ -697,7 +697,7 @@
                         android:layout_marginTop="16dp"
                         android:gravity="center"
                         android:lineSpacingExtra="5dp"
-                        android:text="¿Cómo se dice hola?"
+                        android:text="@string/t_como_se_dice_hola"
                         android:textColor="@color/buti_titulo"
                         android:textSize="23sp"
                         android:textStyle="bold" />
@@ -708,7 +708,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
                         android:gravity="center"
-                        android:text="Escucha la pronunciación y elige."
+                        android:text="@string/t_escucha_la_pronunciacion_y_elige"
                         android:textColor="@color/buti_texto_secundario"
                         android:textSize="13sp" />
 
@@ -720,7 +720,7 @@
                         android:layout_marginTop="14dp"
                         android:background="@drawable/bg_practicar_audio"
                         android:clickable="true"
-                        android:contentDescription="Escuchar pronunciación"
+                        android:contentDescription="@string/t_escuchar_pronunciacion"
                         android:focusable="true"
                         android:padding="13dp"
                         android:scaleType="fitCenter"
@@ -745,7 +745,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="10dp"
-                        android:text="Elige la respuesta correcta"
+                        android:text="@string/t_elige_la_respuesta_correcta"
                         android:textColor="@color/buti_titulo"
                         android:textSize="17sp"
                         android:textStyle="bold" />
@@ -758,7 +758,7 @@
                     android:layout_marginStart="15dp"
                     android:layout_marginTop="4dp"
                     android:layout_marginBottom="12dp"
-                    android:text="Selecciona una de las tres opciones."
+                    android:text="@string/t_selecciona_una_de_las_tres_opciones"
                     android:textColor="@color/buti_texto_secundario"
                     android:textSize="12sp" />
 
@@ -773,7 +773,7 @@
                     android:gravity="center"
                     android:minHeight="0dp"
                     android:padding="12dp"
-                    android:text="Opción A"
+                    android:text="@string/t_opcion_a"
                     android:textAllCaps="false"
                     android:textColor="@color/buti_texto"
                     android:textSize="16sp"
@@ -790,7 +790,7 @@
                     android:gravity="center"
                     android:minHeight="0dp"
                     android:padding="12dp"
-                    android:text="Opción B"
+                    android:text="@string/t_opcion_b"
                     android:textAllCaps="false"
                     android:textColor="@color/buti_texto"
                     android:textSize="16sp"
@@ -807,7 +807,7 @@
                     android:gravity="center"
                     android:minHeight="0dp"
                     android:padding="12dp"
-                    android:text="Opción C"
+                    android:text="@string/t_opcion_c"
                     android:textAllCaps="false"
                     android:textColor="@color/buti_texto"
                     android:textSize="16sp"
@@ -822,7 +822,7 @@
                     android:background="@drawable/bg_practicar_tarjeta"
                     android:gravity="center"
                     android:padding="16dp"
-                    android:text="¡Muy bien!"
+                    android:text="@string/t_muy_bien"
                     android:textColor="@color/buti_exito"
                     android:textSize="15sp"
                     android:textStyle="bold"
@@ -848,7 +848,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="8dp"
                         android:layout_marginEnd="8dp"
-                        android:text="Cada palabra nueva es un logro"
+                        android:text="@string/t_cada_palabra_nueva_es_un_logro"
                         android:textColor="@color/buti_resalte"
                         android:textSize="13sp"
                         android:textStyle="italic" />
@@ -909,7 +909,7 @@
                         android:layout_marginStart="8dp"
                         android:layout_marginEnd="8dp"
                         android:letterSpacing="0.14"
-                        android:text="RETO COMPLETADO"
+                        android:text="@string/t_reto_completado"
                         android:textColor="@color/buti_resalte"
                         android:textSize="12sp"
                         android:textStyle="bold" />
@@ -927,7 +927,7 @@
                     android:layout_width="180dp"
                     android:layout_height="180dp"
                     android:layout_marginTop="12dp"
-                    android:contentDescription="Personaje celebrando"
+                    android:contentDescription="@string/t_personaje_celebrando"
                     android:scaleType="fitCenter"
                     android:src="@drawable/ic_nina_victoria" />
 
@@ -937,7 +937,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
                     android:gravity="center"
-                    android:text="¡Increíble!"
+                    android:text="@string/t_increible"
                     android:textColor="@color/buti_titulo"
                     android:textSize="30sp"
                     android:textStyle="bold" />
@@ -951,7 +951,7 @@
                     android:lineSpacingExtra="4dp"
                     android:paddingStart="8dp"
                     android:paddingEnd="8dp"
-                    android:text="Terminaste tu práctica."
+                    android:text="@string/t_terminaste_tu_practica"
                     android:textColor="@color/buti_texto"
                     android:textSize="15sp" />
 
@@ -996,7 +996,7 @@
                             android:layout_height="wrap_content"
                             android:gravity="center"
                             android:letterSpacing="0.06"
-                            android:text="CORRECTAS"
+                            android:text="@string/t_correctas"
                             android:textColor="@color/buti_texto_secundario"
                             android:textSize="11sp"
                             android:textStyle="bold" />
@@ -1036,7 +1036,7 @@
                             android:layout_height="wrap_content"
                             android:gravity="center"
                             android:letterSpacing="0.06"
-                            android:text="PUNTOS"
+                            android:text="@string/t_puntos"
                             android:textColor="@color/buti_texto_secundario"
                             android:textSize="11sp"
                             android:textStyle="bold" />
@@ -1049,7 +1049,7 @@
                     android:layout_width="90dp"
                     android:layout_height="76dp"
                     android:layout_marginTop="14dp"
-                    android:contentDescription="Colibrí de meta"
+                    android:contentDescription="@string/t_colibri_de_meta"
                     android:scaleType="fitCenter"
                     android:src="@drawable/ic_colibri_meta" />
 
@@ -1062,7 +1062,7 @@
                     android:insetTop="0dp"
                     android:insetBottom="0dp"
                     android:minHeight="0dp"
-                    android:text="Volver al inicio"
+                    android:text="@string/t_volver_al_inicio"
                     android:textAllCaps="false"
                     android:textColor="@color/buti_sobre_acento"
                     android:textSize="16sp"
@@ -1083,7 +1083,7 @@
                     android:insetTop="0dp"
                     android:insetBottom="0dp"
                     android:minHeight="0dp"
-                    android:text="Seguir aprendiendo"
+                    android:text="@string/t_seguir_aprendiendo"
                     android:textAllCaps="false"
                     android:textColor="@color/buti_sobre_acento"
                     android:textSize="16sp"

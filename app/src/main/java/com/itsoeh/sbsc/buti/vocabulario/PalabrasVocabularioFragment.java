@@ -23,6 +23,7 @@ import androidx.navigation.Navigation;
 import com.itsoeh.sbsc.buti.AudioButi;
 import com.itsoeh.sbsc.buti.ButiAviso;
 import com.itsoeh.sbsc.buti.R;
+import com.itsoeh.sbsc.buti.TextosButi;
 
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -105,8 +106,8 @@ public class PalabrasVocabularioFragment extends Fragment {
 
             txtTextoFavoritos.setText(
                     mostrandoFavoritos
-                            ? "Ver todas las palabras"
-                            : "Mis palabras favoritas"
+                            ? getString(R.string.t_ver_todas_las_palabras)
+                            : getString(R.string.t_mis_palabras_favoritas)
             );
 
             actualizarLista();
@@ -155,10 +156,10 @@ public class PalabrasVocabularioFragment extends Fragment {
 
         palabrasCategoria = obtenerPalabras(categoriaSeleccionada);
 
-        txtTituloCategoria.setText(categoriaSeleccionada);
+        txtTituloCategoria.setText(TextosButi.categoria(requireContext(), categoriaSeleccionada));
 
         txtDescripcionCategoria.setText(
-                obtenerDescripcion(categoriaSeleccionada)
+                TextosButi.texto(requireContext(), obtenerDescripcion(categoriaSeleccionada))
         );
 
         imgIconoCategoria.setImageResource(
@@ -207,7 +208,7 @@ public class PalabrasVocabularioFragment extends Fragment {
                 return "Aprende a nombrar los espacios que nos rodean.";
 
             default:
-                return "Cada palabra guarda una parte de nuestra historia.";
+                return getString(R.string.t_cada_palabra_guarda_una_parte_de_nuestra);
         }
     }
 
@@ -277,7 +278,7 @@ public class PalabrasVocabularioFragment extends Fragment {
             String espanol = palabra[0];
             String hnahnu = palabra[1];
 
-            String clave = crearClave(espanol);
+            String clave = crearClave(PalabrasIngles.aEspanol(espanol));
 
             boolean coincideBusqueda =
                     espanol.toLowerCase(Locale.ROOT).contains(busqueda) ||
@@ -372,7 +373,7 @@ public class PalabrasVocabularioFragment extends Fragment {
         // Etiqueta de español
         TextView etiquetaEspanol = new TextView(contexto);
 
-        etiquetaEspanol.setText("ESPAÑOL");
+        etiquetaEspanol.setText(getString(R.string.voc_etiqueta_significado));
         etiquetaEspanol.setTextColor(color(R.color.buti_resalte));
         etiquetaEspanol.setTextSize(9);
         etiquetaEspanol.setTypeface(null, Typeface.BOLD);
@@ -428,6 +429,29 @@ public class PalabrasVocabularioFragment extends Fragment {
 
         contenido.addView(textoHnahnu, margenHnahnu);
 
+        // Dónde se dice así y nota (si el Admin las escribió).
+        com.itsoeh.sbsc.buti.vocabulario.PalabraButi datos =
+                VocabularioNube.buscar(categoriaSeleccionada, espanol);
+
+        if (datos != null && (!datos.ubicacion.isEmpty() || !datos.nota.isEmpty())) {
+
+            StringBuilder extra = new StringBuilder();
+            if (!datos.ubicacion.isEmpty()) {
+                extra.append(getString(R.string.voc_de_lugar, datos.ubicacion));
+            }
+            if (!datos.nota.isEmpty()) {
+                if (extra.length() > 0) extra.append(" · ");
+                extra.append(datos.nota);
+            }
+
+            TextView textoExtra = new TextView(contexto);
+            textoExtra.setText(extra);
+            textoExtra.setTextColor(color(R.color.buti_texto_secundario));
+            textoExtra.setTextSize(12);
+            textoExtra.setPadding(0, dp(4), 0, 0);
+            contenido.addView(textoExtra);
+        }
+
         // Controles bordados
         LinearLayout controles = new LinearLayout(contexto);
 
@@ -445,7 +469,7 @@ public class PalabrasVocabularioFragment extends Fragment {
 
         botonFavorito.setImageResource(R.drawable.ic_favorito_bordado);
         botonFavorito.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        botonFavorito.setContentDescription("Agregar a favoritos");
+        botonFavorito.setContentDescription(getString(R.string.t_agregar_a_favoritos));
         botonFavorito.setBackgroundResource(R.drawable.bg_control_palabra);
         botonFavorito.setPadding(dp(6), dp(6), dp(6), dp(6));
 
@@ -456,7 +480,7 @@ public class PalabrasVocabularioFragment extends Fragment {
 
         botonFavorito.setOnClickListener(v -> {
 
-            String clave = crearClave(espanol);
+            String clave = crearClave(PalabrasIngles.aEspanol(espanol));
 
             Set<String> nuevosFavoritos = new HashSet<>(
                     preferencias.getStringSet(
@@ -485,7 +509,7 @@ public class PalabrasVocabularioFragment extends Fragment {
 
         botonAudio.setImageResource(R.drawable.ic_audio_bordado);
         botonAudio.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        botonAudio.setContentDescription("Escuchar pronunciación");
+        botonAudio.setContentDescription(getString(R.string.t_escuchar_pronunciacion));
         botonAudio.setBackgroundResource(R.drawable.bg_control_palabra);
         botonAudio.setPadding(dp(6), dp(6), dp(6), dp(6));
 
@@ -530,8 +554,8 @@ public class PalabrasVocabularioFragment extends Fragment {
 
         titulo.setText(
                 mostrandoFavoritos
-                        ? "¡Tus favoritas te esperan!"
-                        : "¡Sigamos buscando!"
+                        ? getString(R.string.t_tus_favoritas_te_esperan)
+                        : getString(R.string.t_sigamos_buscando)
         );
 
         titulo.setTextColor(color(R.color.buti_titulo));
@@ -545,8 +569,8 @@ public class PalabrasVocabularioFragment extends Fragment {
 
         mensaje.setText(
                 mostrandoFavoritos
-                        ? "Guarda las palabras que más te gusten para encontrarlas aquí."
-                        : "Prueba con otra palabra o escríbela en Hñähñu."
+                        ? getString(R.string.t_guarda_las_palabras_que_mas_te_gusten_pa)
+                        : getString(R.string.t_prueba_con_otra_palabra_o_escribela_en_h)
         );
 
         mensaje.setTextColor(color(R.color.buti_texto_secundario));
@@ -621,7 +645,7 @@ public class PalabrasVocabularioFragment extends Fragment {
 
             ButiAviso.mostrar(
                     this,
-                    "Audio no disponible para esta palabra",
+                    getString(R.string.t_audio_no_disponible_para_esta_palabra),
                     ButiAviso.Tipo.ERROR
             );
         }

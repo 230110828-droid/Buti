@@ -15,7 +15,7 @@
         <item
             android:id="@+id/perfilFragment"
             android:icon="@drawable/ic_usuario"
-            android:title="Mi perfil" />
+            android:title="@string/t_mi_perfil_2" />
 
         <!-- Ixmiquilpan -->
         <item
@@ -39,13 +39,31 @@
         <item
             android:id="@+id/juegosFragment"
             android:icon="@drawable/ic_juegos"
-            android:title="Juegos" />
+            android:title="@string/t_juegos" />
 
         <!-- Progreso -->
         <item
             android:id="@+id/progresoFragment"
             android:icon="@drawable/ic_progreso"
             android:title="@string/menu_progreso" />
+
+        <!-- Podio -->
+        <item
+            android:id="@+id/podioFragment"
+            android:icon="@drawable/ic_trofeo"
+            android:title="@string/t_podio" />
+
+        <!-- Tienda de diamantes -->
+        <item
+            android:id="@+id/tiendaFragment"
+            android:icon="@drawable/ic_diamante"
+            android:title="@string/t_tienda" />
+
+        <!-- Comunidad: fotos compartidas y revisadas -->
+        <item
+            android:id="@+id/comunidadFragment"
+            android:icon="@drawable/ic_manitas"
+            android:title="@string/com_titulo" />
 
     </group>
 
@@ -57,7 +75,7 @@
         <item
             android:id="@+id/acercaDeFragment"
             android:icon="@drawable/ic_acerca_de"
-            android:title="Acerca de" />
+            android:title="@string/t_acerca_de" />
 
         <!-- Configuración -->
         <item

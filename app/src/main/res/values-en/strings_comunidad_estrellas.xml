@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Comunidad: ver la foto completa y calificar con estrellas (español) -->
+<resources>
+    <string name="com_ver_completa">Toca para verla completa</string>
+    <string name="com_cerrar_foto">Cerrar</string>
+    <string name="com_ayuda_zoom">Pellizca para acercar · doble toque para zoom · toca para ocultar los datos</string>
+    <string name="com_estrella_desc">Calificar con %d estrellas</string>
+    <string name="com_califica_primero">Sé la primera persona en calificarla</string>
+    <string name="com_tu_foto">Es tu foto</string>
+    <string name="com_tu_foto_sin">Es tu foto · todavía sin calificaciones</string>
+    <string name="com_promedio">%1$s de 5 · %2$d calificaciones</string>
+    <string name="com_promedio_una">%1$s de 5 · 1 calificación</string>
+    <string name="com_tu_calificacion">tú: %d</string>
+    <string name="com_gracias_calificar">¡Gracias! Le diste %d estrellas</string>
+    <string name="com_error_calificar">No se pudo guardar tu calificación. Revisa tu conexión.</string>
+</resources>

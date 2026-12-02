@@ -41,7 +41,7 @@ import java.util.Locale;
  * Pantalla completa de racha (estilo Duolingo).
  * Sale la primera vez del día que terminas una lección, práctica o juego:
  * el maguey crece, el número sube con animación, se marca el día en la
- * semana y cae confeti. Se cierra con "¡Seguir!", tocando la pantalla
+ * semana y cae confeti. Se cierra con context.getString(R.string.t_seguir), tocando la pantalla
  * o solita después de unos segundos.
  *
  *   RachaButi.mostrar(contexto, 5, () -> { ...lo que sigue... });
@@ -176,38 +176,38 @@ public final class RachaButi {
 
         anterior.setText(String.valueOf(Math.max(0, dias - 1)));
         numero.setText(String.valueOf(modo == Modo.PERDIDA ? 0 : dias));
-        txtDias.setText(dias == 1 ? "día de racha" : "días de racha");
+        txtDias.setText(dias == 1 ? context.getString(R.string.t_dia_de_racha) : context.getString(R.string.t_dias_de_racha_2));
         ((TextView) dialog.findViewById(R.id.txtMensajeRacha)).setText(mensaje());
 
         switch (modo) {
 
             case SALVADA:
-                etiqueta.setText("◆  ¡RACHA SALVADA!  ◆");
+                etiqueta.setText(context.getString(R.string.t_racha_salvada));
                 // Empieza congelado; en la animación se derrite el hielo.
                 maguey.setImageResource(R.drawable.ic_maguey_congelado);
                 crearSemana(dias - 1, 2, 1);
                 break;
 
             case CONGELADA:
-                etiqueta.setText("◆  RACHA CONGELADA  ◆");
+                etiqueta.setText(context.getString(R.string.t_racha_congelada));
                 etiqueta.setTextColor(AZUL_HIELO);
                 maguey.setImageResource(R.drawable.ic_maguey_congelado);
                 anterior.setVisibility(View.GONE);
                 numero.setVisibility(View.VISIBLE);
                 numero.setTextColor(AZUL_HIELO);
-                txtDias.setText(dias == 1 ? "día en pausa" : "días en pausa");
-                boton.setText("¡A salvarla!");
+                txtDias.setText(dias == 1 ? context.getString(R.string.t_dia_en_pausa) : context.getString(R.string.t_dias_en_pausa));
+                boton.setText(context.getString(R.string.t_a_salvarla));
                 crearSemana(dias, 2, 1);
                 break;
 
             case PERDIDA:
-                etiqueta.setText("◆  RACHA PERDIDA  ◆");
+                etiqueta.setText(context.getString(R.string.t_racha_perdida));
                 maguey.setImageResource(R.drawable.ic_maguey_seco);
                 anterior.setVisibility(View.GONE);
                 numero.setVisibility(View.VISIBLE);
                 numero.setTextColor(ContextCompat.getColor(context, R.color.buti_texto_secundario));
-                txtDias.setText("días de racha");
-                boton.setText("Empezar de nuevo");
+                txtDias.setText(context.getString(R.string.t_dias_de_racha_2));
+                boton.setText(context.getString(R.string.t_empezar_de_nuevo));
                 crearSemana(0, 1, -1);
                 break;
 
@@ -221,38 +221,40 @@ public final class RachaButi {
 
     private String titulo() {
         switch (modo) {
-            case CONGELADA: return "Tu racha está congelada";
-            case PERDIDA: return "Tu racha se terminó";
-            case SALVADA: return "¡Racha salvada! " + dias + (dias == 1 ? " día" : " días");
-            default: return "¡Racha de " + dias + (dias == 1 ? " día" : " días") + "!";
+            case CONGELADA: return context.getString(R.string.t_tu_racha_esta_congelada);
+            case PERDIDA: return context.getString(R.string.t_tu_racha_se_termino);
+            case SALVADA: return dias == 1 ? context.getString(R.string.rac_salvada_titulo_1)
+                    : context.getString(R.string.rac_salvada_titulo_n, dias);
+            default: return dias == 1 ? context.getString(R.string.rac_titulo_1)
+                    : context.getString(R.string.rac_titulo_n, dias);
         }
     }
 
     private String mensaje() {
 
         if (modo == Modo.CONGELADA) {
-            return "Ayer no practicaste y tu maguey se congeló.\n"
-                    + "Haz una lección, práctica o juego hoy para salvar tu racha de "
-                    + dias + (dias == 1 ? " día." : " días.");
+            return context.getString(R.string.rac_congelada_msg, textoDias(dias));
         }
 
         if (modo == Modo.PERDIDA) {
-            return "Tu racha de " + dias + (dias == 1 ? " día" : " días") + " se terminó y tu maguey se secó.\n"
-                    + "Tu mejor racha: " + Math.max(mejor, dias) + (Math.max(mejor, dias) == 1 ? " día" : " días")
-                    + ". ¡Hoy puedes empezar una nueva!";
+            return context.getString(R.string.rac_perdida_msg, textoDias(dias), textoDias(Math.max(mejor, dias)));
         }
 
         if (modo == Modo.SALVADA) {
-            return "¡Salvaste tu racha! Tu maguey se descongeló.\n"
-                    + "Llevas " + dias + " días aprendiendo hñähñu.";
+            return context.getString(R.string.rac_salvaste_msg, dias);
         }
 
-        if (dias == 1) return "¡Empezaste tu racha! Tu maguey acaba de brotar.\nVuelve mañana para que crezca.";
-        if (creceHoy()) return "¡Tu maguey creció!\nLlevas " + dias + " días seguidos aprendiendo hñähñu.";
-        if (dias == 2) return "¡Dos días seguidos!\nTu maguey se pone más fuerte.";
-        if (dias >= 30) return "¡Increíble! Tu maguey ya floreció.\nEres un ejemplo de constancia.";
+        if (dias == 1) return context.getString(R.string.t_empezaste_tu_racha_tu_maguey_acaba_de_br);
+        if (creceHoy()) return context.getString(R.string.rac_crecio_msg, dias);
+        if (dias == 2) return context.getString(R.string.t_dos_dias_seguidos_tu_maguey_se_pone_mas);
+        if (dias >= 30) return context.getString(R.string.t_increible_tu_maguey_ya_florecio_eres_un);
 
-        return "¡Sigue así!\nPractica mañana para no perder tu racha.";
+        return context.getString(R.string.t_sigue_asi_practica_manana_para_no_perder);
+    }
+
+    /** "1 día" / "5 días" en el idioma de la app. */
+    private String textoDias(int n) {
+        return n == 1 ? context.getString(R.string.rac_dias_1) : context.getString(R.string.rac_dias_n, n);
     }
 
     /** ¿Hoy el maguey cambia de dibujo (3, 7, 14 o 30 días)? */
@@ -272,7 +274,8 @@ public final class RachaButi {
         LinearLayout semana = dialog.findViewById(R.id.contenedorSemanaRacha);
         semana.removeAllViews();
 
-        SimpleDateFormat formato = new SimpleDateFormat("EEEEE", new Locale("es", "MX"));
+        SimpleDateFormat formato = new SimpleDateFormat("EEEEE",
+                context.getResources().getConfiguration().getLocales().get(0));
 
         Calendar dia = Calendar.getInstance();
         dia.add(Calendar.DAY_OF_YEAR, -6);
@@ -319,11 +322,10 @@ public final class RachaButi {
 
             if (congelado) {
                 // Copo de nieve en el día que faltó.
-                TextView copo = new TextView(context);
-                copo.setText("❄");
-                copo.setTextSize(15);
-                copo.setTextColor(AZUL_HIELO);
-                copo.setGravity(Gravity.CENTER);
+                ImageView copo = new ImageView(context);
+                copo.setImageResource(R.drawable.ic_copo_nieve);
+                copo.setScaleType(ImageView.ScaleType.FIT_CENTER);
+                copo.setPadding(dp(5), dp(5), dp(5), dp(5));
                 copo.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
                 circulo.addView(copo, new FrameLayout.LayoutParams(-1, -1));
             }
@@ -333,7 +335,8 @@ public final class RachaButi {
             columna.addView(circulo, lpCirculo);
 
             columna.setContentDescription(formato.format(dia.getTime())
-                    + (enRacha ? ", practicaste" : congelado ? ", día congelado" : ", sin práctica"));
+                    + context.getString(enRacha ? R.string.rac_practicaste
+                    : congelado ? R.string.rac_dia_congelado : R.string.rac_sin_practica));
 
             semana.addView(columna, new LinearLayout.LayoutParams(0, -2, 1f));
 

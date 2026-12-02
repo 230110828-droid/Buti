@@ -37,6 +37,8 @@ import com.itsoeh.sbsc.buti.ButiAviso;
 import com.itsoeh.sbsc.buti.ButiDialogo;
 import com.itsoeh.sbsc.buti.ProgresoButi;
 import com.itsoeh.sbsc.buti.R;
+import com.itsoeh.sbsc.buti.TextosButi;
+import com.itsoeh.sbsc.buti.TextoConIconos;
 
 
 /**
@@ -65,6 +67,14 @@ public class LeccionesFragment extends Fragment {
     // Hasta qué nivel está abierto (1 = solo el primero).
     private int nivelDesbloqueado = 1;
     private boolean[] completados = new boolean[TOTAL_NIVELES];
+    // Porcentaje completado de cada nivel (0-100).
+    private int[] porcentajes = new int[TOTAL_NIVELES];
+    // Estrellas de cada nivel (0 a 3).
+    private int[] estrellas = new int[TOTAL_NIVELES];
+
+    private static final String TAG_ESTRELLAS = "estrellasNivel";
+    private static final String TAG_MASCOTA = "mascotaCamino";
+    private ObjectAnimator vueloMascota;
 
     private ObjectAnimator latido;
     private NavController navController;
@@ -115,6 +125,7 @@ public class LeccionesFragment extends Fragment {
     public void onDestroyView() {
         super.onDestroyView();
         detenerLatido();
+        if (vueloMascota != null) vueloMascota.cancel();
     }
 
     // =========================================================
@@ -165,6 +176,8 @@ public class LeccionesFragment extends Fragment {
                             }
 
                             completados[n - 1] = todas;
+                            porcentajes[n - 1] = ProgresoButi.porcentajeNivel(snapshot, n);
+                            estrellas[n - 1] = ProgresoButi.estrellasNivel(snapshot, n);
                         }
 
                         // Se abre el siguiente al último nivel terminado en orden.
@@ -184,8 +197,8 @@ public class LeccionesFragment extends Fragment {
                         if (recienAbierto > 0) {
                             ButiAviso.mostrar(
                                     LeccionesFragment.this,
-                                    "¡Desbloqueaste el Nivel " + recienAbierto + " · "
-                                            + TITULOS[recienAbierto - 1] + "!",
+                                    getString(R.string.lec_desbloqueaste, recienAbierto,
+                                            TextosButi.categoria(requireContext(), TITULOS[recienAbierto - 1])),
                                     ButiAviso.Tipo.EXITO
                             );
                         }
@@ -224,6 +237,9 @@ public class LeccionesFragment extends Fragment {
             }
         }
 
+        // El colibrí (mascota) acompaña al nivel donde vas.
+        ponerMascota(nivelActual > 0 ? nivelActual : ultimoAbierto());
+
         // El nivel en el que vas "late" suavemente.
         if (nivelActual > 0) {
             iniciarLatido(tarjetas[nivelActual - 1]);
@@ -257,7 +273,7 @@ public class LeccionesFragment extends Fragment {
 
         tarjeta.setStrokeColor(ColorStateList.valueOf(ContextCompat.getColor(c, R.color.buti_borde)));
         tarjeta.setCardElevation(dp(2));
-        tarjeta.setContentDescription("Nivel " + (i + 1) + ", " + TITULOS[i] + ". Bloqueado");
+        tarjeta.setContentDescription(getString(R.string.lec_nivel_bloqueado, i + 1, TextosButi.categoria(requireContext(), TITULOS[i])));
 
         TextView insignia = insigniaDe(tarjeta);
         if (insignia != null) {
@@ -267,6 +283,7 @@ public class LeccionesFragment extends Fragment {
         }
 
         ponerAlfaEtiqueta(tarjeta, 0.45f);
+        ponerPorcentaje(tarjeta, i + 1, -1);
         ponerCandado(tarjeta, true);
     }
 
@@ -282,8 +299,9 @@ public class LeccionesFragment extends Fragment {
 
         if (bordesOriginales[i] != null) tarjeta.setStrokeColor(bordesOriginales[i]);
         tarjeta.setCardElevation(dp(8));
-        tarjeta.setContentDescription("Nivel " + (i + 1) + ", " + TITULOS[i]
-                + (completado ? ". Completado" : ". Disponible"));
+        tarjeta.setContentDescription(getString(
+                completado ? R.string.lec_nivel_completado : R.string.lec_nivel_disponible,
+                i + 1, TextosButi.categoria(requireContext(), TITULOS[i])));
 
         TextView insignia = insigniaDe(tarjeta);
         if (insignia != null) {
@@ -292,6 +310,7 @@ public class LeccionesFragment extends Fragment {
         }
 
         ponerAlfaEtiqueta(tarjeta, 1f);
+        ponerPorcentaje(tarjeta, i + 1, porcentajes[i]);
         ponerCandado(tarjeta, false);
     }
 
@@ -360,27 +379,59 @@ public class LeccionesFragment extends Fragment {
             sacudir(tarjetas[nivel - 1]);
 
             new ButiDialogo(requireContext()).mostrarInfo(
-                    "Nivel " + nivel + " bloqueado",
-                    "Termina las 5 etapas del Nivel " + (nivel - 1) + " · "
-                            + TITULOS[nivel - 2] + " para desbloquearlo.\n\n"
-                            + "¡Paso a paso se aprende mejor!",
+                    getString(R.string.lec_nivel_bloqueado_titulo, nivel),
+                    getString(R.string.lec_bloqueado_msg, nivel - 1,
+                            TextosButi.categoria(requireContext(), TITULOS[nivel - 2])),
                     null
             );
             return;
         }
 
-        new ButiDialogo(requireContext()).mostrarConfirmacion(
-                "Nivel " + nivel + " · " + titulo,
-                completados[nivel - 1]
-                        ? "Ya completaste este nivel. Puedes repasarlo para mejorar tus puntos."
-                        : "5 etapas de aprendizaje.\n\n"
-                          + "Completa los desafíos para avanzar "
-                          + "en tu camino hñähñu.",
-                completados[nivel - 1] ? "Repasar" : "Empezar",
-                "Ahora no",
-                () -> abrirNivel(nivel, titulo),
-                null
-        );
+        // Primero se lee el Top 3 del nivel para mostrarlo en la ventana.
+        ProgresoButi.leerRanking(nivel, 3, lugares -> {
+
+            if (!isAdded()) return;
+
+            StringBuilder mensaje = new StringBuilder();
+
+            if (completados[nivel - 1]) {
+                int e = estrellas[nivel - 1];
+                mensaje.append(getString(R.string.t_ya_completaste_este_nivel));
+                if (e > 0) {
+                    mensaje.append(e == 1 ? getString(R.string.lec_con_1_estrella)
+                            : getString(R.string.lec_con_n_estrellas, e));
+                }
+                mensaje.append(getString(R.string.lec_repasar_msg));
+            } else {
+                mensaje.append(getString(R.string.lec_5_etapas_msg));
+            }
+
+            mensaje.append(getString(R.string.lec_top3));
+
+            if (lugares.isEmpty()) {
+                mensaje.append(getString(R.string.t_todavia_nadie_lo_completa_se_el_primero));
+            } else {
+                String[] medallas = {"[oro]", "[plata]", "[bronce]"};
+                for (int i = 0; i < lugares.size() && i < 3; i++) {
+                    ProgresoButi.Lugar l = lugares.get(i);
+                    mensaje.append(medallas[i]).append(" ").append(l.nombre)
+                            .append(" · ").append(l.xp).append(" XP");
+                    if (l.tiempo > 0) {
+                        mensaje.append(" · ").append(ProgresoButi.formatoTiempo(l.tiempo));
+                    }
+                    mensaje.append("\n");
+                }
+            }
+
+            new ButiDialogo(requireContext()).mostrarConfirmacion(
+                    getString(R.string.lec_nivel_titulo, nivel, TextosButi.categoria(requireContext(), titulo)),
+                    mensaje.toString().trim(),
+                    completados[nivel - 1] ? getString(R.string.t_repasar) : getString(R.string.t_empezar),
+                    getString(R.string.t_ahora_no),
+                    () -> abrirNivel(nivel, titulo),
+                    null
+            );
+        });
     }
 
     private void abrirNivel(int nivel, String titulo) {
@@ -479,6 +530,100 @@ public class LeccionesFragment extends Fragment {
     }
 
     // La etiqueta "NIVEL N / Título" está en la misma fila que el marco.
+    // «NIVEL 3 · 40 %» en la etiqueta del nivel (sin porcentaje si está bloqueado).
+    private void ponerPorcentaje(MaterialCardView tarjeta, int nivel, int porcentaje) {
+
+        if (!(tarjeta.getParent() instanceof View)) return;
+        View marco = (View) tarjeta.getParent();
+        if (!(marco.getParent() instanceof ViewGroup)) return;
+        ViewGroup fila = (ViewGroup) marco.getParent();
+
+        for (int i = 0; i < fila.getChildCount(); i++) {
+
+            View hijo = fila.getChildAt(i);
+            if (hijo == marco || !(hijo instanceof ViewGroup)) continue;
+
+            ViewGroup etiqueta = (ViewGroup) hijo;
+            if (etiqueta.getChildCount() == 0 || !(etiqueta.getChildAt(0) instanceof TextView)) continue;
+
+            TextView txtNivel = (TextView) etiqueta.getChildAt(0);
+            txtNivel.setText(porcentaje >= 0 && porcentaje < 100
+                    ? getString(R.string.lec_nivel_mayus_pct, nivel, porcentaje)
+                    : getString(R.string.lec_nivel_mayus, nivel));
+
+            // Estrellas: solo en los niveles completados.
+            int cuantas = porcentaje >= 0 ? estrellas[nivel - 1] : 0;
+            TextView txtEstrellas = etiqueta.findViewWithTag(TAG_ESTRELLAS);
+
+            if (cuantas <= 0) {
+                if (txtEstrellas != null) txtEstrellas.setVisibility(View.GONE);
+                continue;
+            }
+
+            if (txtEstrellas == null) {
+                txtEstrellas = new TextView(requireContext());
+                txtEstrellas.setTag(TAG_ESTRELLAS);
+                txtEstrellas.setTextSize(17);
+                txtEstrellas.setLetterSpacing(0.1f);
+                txtEstrellas.setTextColor(ContextCompat.getColor(requireContext(), R.color.buti_dorado));
+                etiqueta.addView(txtEstrellas);
+            }
+
+            txtEstrellas.setText(TextoConIconos.aplicar(requireContext(),
+                    TextoConIconos.estrellas(cuantas), txtEstrellas.getTextSize()));
+            txtEstrellas.setContentDescription(cuantas + (cuantas == 1 ? " estrella" : " estrellas"));
+            txtEstrellas.setVisibility(View.VISIBLE);
+        }
+    }
+
+    private int ultimoAbierto() {
+        return Math.max(1, Math.min(TOTAL_NIVELES, nivelDesbloqueado));
+    }
+
+    /** El colibrí guía se posa junto al nivel donde vas y revolotea. */
+    private void ponerMascota(int nivel) {
+
+        // Quitarlo de donde estaba.
+        if (vueloMascota != null) {
+            vueloMascota.cancel();
+            vueloMascota = null;
+        }
+
+        for (MaterialCardView t : tarjetas) {
+            if (t != null && t.getParent() instanceof FrameLayout) {
+                View vieja = ((FrameLayout) t.getParent()).findViewWithTag(TAG_MASCOTA);
+                if (vieja != null) ((FrameLayout) t.getParent()).removeView(vieja);
+            }
+        }
+
+        if (nivel < 1 || nivel > TOTAL_NIVELES || tarjetas[nivel - 1] == null
+                || !(tarjetas[nivel - 1].getParent() instanceof FrameLayout)) return;
+
+        FrameLayout marco = (FrameLayout) tarjetas[nivel - 1].getParent();
+
+        ImageView mascota = new ImageView(requireContext());
+        mascota.setTag(TAG_MASCOTA);
+        mascota.setImageResource(R.drawable.ic_colibri_normal);
+        mascota.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        mascota.setElevation(dp(14));
+        mascota.setContentDescription(getString(R.string.t_aqui_vas));
+        mascota.setOnClickListener(v -> tarjetas[nivel - 1].performClick());
+
+        FrameLayout.LayoutParams p = new FrameLayout.LayoutParams(dp(46), dp(46));
+        p.gravity = Gravity.TOP | Gravity.START;
+        mascota.setLayoutParams(p);
+
+        marco.setClipChildren(false);
+        if (marco.getParent() instanceof ViewGroup) ((ViewGroup) marco.getParent()).setClipChildren(false);
+        marco.addView(mascota);
+
+        // Revolotea arriba y abajo.
+        vueloMascota = ObjectAnimator.ofFloat(mascota, View.TRANSLATION_Y, 0f, -dp(8), 0f);
+        vueloMascota.setDuration(1300);
+        vueloMascota.setRepeatCount(ValueAnimator.INFINITE);
+        vueloMascota.start();
+    }
+
     private void ponerAlfaEtiqueta(MaterialCardView tarjeta, float alfa) {
         if (!(tarjeta.getParent() instanceof View)) return;
         View marco = (View) tarjeta.getParent();

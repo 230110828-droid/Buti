@@ -29,6 +29,8 @@ import com.google.android.material.card.MaterialCardView;
 import com.itsoeh.sbsc.buti.ButiAviso;
 import com.itsoeh.sbsc.buti.ProgresoButi;
 import com.itsoeh.sbsc.buti.R;
+import com.itsoeh.sbsc.buti.vocabulario.PalabrasIngles;
+import com.itsoeh.sbsc.buti.TextosButi;
 import com.itsoeh.sbsc.buti.SonidosJuego;
 import com.itsoeh.sbsc.buti.ResultadoButi;
 
@@ -212,8 +214,7 @@ public class RompecabezasFragment extends Fragment {
             TextView etiqueta =
                     new TextView(requireContext());
 
-            etiqueta.setText(String.format(
-                    java.util.Locale.getDefault(), "POSTAL %02d", i + 1));
+            etiqueta.setText(getString(R.string.jue_postal, i + 1));
             etiqueta.setTextColor(color(R.color.buti_resalte));
             etiqueta.setTextSize(10);
             etiqueta.setLetterSpacing(0.1f);
@@ -222,7 +223,7 @@ public class RompecabezasFragment extends Fragment {
             TextView nombre =
                     new TextView(requireContext());
 
-            nombre.setText(nombres[i]);
+            nombre.setText(TextosButi.texto(requireContext(), nombres[i]));
             nombre.setTextColor(color(R.color.buti_titulo));
             nombre.setTextSize(16);
             nombre.setTypeface(null, 1);
@@ -231,7 +232,7 @@ public class RompecabezasFragment extends Fragment {
             TextView jugar =
                     new TextView(requireContext());
 
-            jugar.setText("Armar postal");
+            jugar.setText(getString(R.string.t_armar_postal));
             jugar.setTextColor(color(R.color.nivel_verde));
             jugar.setTextSize(12);
             jugar.setTypeface(null, 1);
@@ -277,7 +278,7 @@ public class RompecabezasFragment extends Fragment {
 
         TextView txtLugar = ventana.findViewById(R.id.txtLugarDificultad);
         if (txtLugar != null) {
-            txtLugar.setText(nombres[imagenSeleccionada].toUpperCase());
+            txtLugar.setText(TextosButi.texto(requireContext(), nombres[imagenSeleccionada]).toUpperCase());
         }
 
         int[] botones = {
@@ -344,7 +345,7 @@ public class RompecabezasFragment extends Fragment {
 
             ButiAviso.mostrar(
                     this,
-                    "No se pudo cargar la imagen",
+                    getString(R.string.t_no_se_pudo_cargar_la_imagen),
                     ButiAviso.Tipo.ERROR
             );
 
@@ -388,15 +389,15 @@ public class RompecabezasFragment extends Fragment {
 
         actualizarContadores();
 
-        txtNombre.setText(nombres[imagenSeleccionada]);
+        txtNombre.setText(TextosButi.texto(requireContext(), nombres[imagenSeleccionada]));
 
         String nivel = dificultad == 3
-                ? "Fácil · 9 piezas"
+                ? getString(R.string.t_facil_9_piezas)
                 : dificultad == 4
-                  ? "Intermedio · 16 piezas"
-                  : "Difícil · 25 piezas";
+                  ? getString(R.string.t_intermedio_16_piezas)
+                  : getString(R.string.t_dificil_25_piezas);
 
-        txtDificultad.setText("Dificultad: " + nivel);
+        txtDificultad.setText(getString(R.string.jue_dificultad, nivel));
 
         layoutSeleccion.setVisibility(View.GONE);
         layoutJuego.setVisibility(View.VISIBLE);
@@ -571,7 +572,7 @@ public class RompecabezasFragment extends Fragment {
     private void actualizarContadores() {
 
         txtMovimientos.setText(
-                "Movimientos: " + movimientos);
+                getString(R.string.jue_movimientos, movimientos));
     }
 
     // Felicitación al terminar.
@@ -591,16 +592,15 @@ public class RompecabezasFragment extends Fragment {
         if (palabra != null) {
             SonidosJuego.decirPalabra(requireContext(), palabra[0], palabra[1], 1300);
             String hnahnu = SonidosJuego.hnahnu(palabra[0], palabra[1]);
-            if (hnahnu != null) extra = "\n" + palabra[1] + " en hñähñu: " + hnahnu;
+            if (hnahnu != null) extra = getString(R.string.jue_x_en_hnahnu, PalabrasIngles.traducir(palabra[1]), hnahnu);
         }
 
         // Pantalla del colibrí: más piezas = más puntos (3x3=10, 4x4=20, 5x5=30).
         ResultadoButi.Datos datos = new ResultadoButi.Datos();
-        datos.etiqueta = "ROMPECABEZAS " + dificultad + "×" + dificultad;
-        datos.titulo = "¡Excelente trabajo!";
-        datos.mensaje = "¡Completaste el rompecabezas!\n"
-                + "Lugar: " + nombres[imagenSeleccionada]
-                + " · Movimientos: " + movimientos
+        datos.etiqueta = getString(R.string.jue_rompe_etiqueta, dificultad);
+        datos.titulo = getString(R.string.t_excelente_trabajo);
+        datos.mensaje = getString(R.string.jue_rompe_msg,
+                TextosButi.texto(requireContext(), nombres[imagenSeleccionada]), movimientos)
                 + extra;
         datos.correctas = dificultad * dificultad;
         datos.total = dificultad * dificultad;
@@ -610,9 +610,9 @@ public class RompecabezasFragment extends Fragment {
         ResultadoButi.mostrarYGuardar(
                 requireContext(),
                 datos,
-                "Volver a jugar",
+                getString(R.string.t_volver_a_jugar),
                 this::iniciarJuego,
-                "Elegir otro lugar",
+                getString(R.string.t_elegir_otro_lugar),
                 this::mostrarSeleccion
         );
     }

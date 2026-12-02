@@ -64,7 +64,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
                     android:gravity="center"
-                    android:text="Estamos arreglando el nido"
+                    android:text="@string/t_estamos_arreglando_el_nido"
                     android:textColor="@color/buti_titulo"
                     android:textSize="23sp"
                     android:textStyle="bold" />
@@ -75,7 +75,7 @@
                     android:layout_marginTop="10dp"
                     android:gravity="center"
                     android:lineSpacingExtra="4dp"
-                    android:text="B'ÜTI está en mantenimiento para traerte nuevas palabras y mejoras para aprender hñähñu.\n\nVuelve en un ratito."
+                    android:text="@string/t_b_uti_esta_en_mantenimiento_para_traerte"
                     android:textColor="@color/buti_texto"
                     android:textSize="15sp" />
 
@@ -90,7 +90,7 @@
                     android:paddingTop="6dp"
                     android:paddingEnd="14dp"
                     android:paddingBottom="6dp"
-                    android:text="Te avisaremos aquí en cuanto esté lista"
+                    android:text="@string/t_te_avisaremos_aqui_en_cuanto_este_lista"
                     android:textColor="@color/buti_titulo"
                     android:textSize="13sp" />
 
@@ -99,7 +99,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="56dp"
                     android:layout_marginTop="22dp"
-                    android:text="Revisar de nuevo"
+                    android:text="@string/t_revisar_de_nuevo"
                     android:textAllCaps="false"
                     android:textColor="@color/buti_sobre_acento"
                     android:textSize="16sp"
@@ -113,7 +113,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="54dp"
                     android:layout_marginTop="10dp"
-                    android:text="Cerrar sesión"
+                    android:text="@string/t_cerrar_sesion"
                     android:textAllCaps="false"
                     android:textColor="@color/buti_rosa"
                     app:cornerRadius="16dp"

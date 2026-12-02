@@ -35,6 +35,7 @@ import com.itsoeh.sbsc.buti.ElegirAvatar;
 import com.itsoeh.sbsc.buti.FotoPerfil;
 import com.itsoeh.sbsc.buti.R;
 import com.itsoeh.sbsc.buti.RecuperarContrasenaActivity;
+import com.itsoeh.sbsc.buti.TiendaButi;
 
 import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
@@ -109,6 +110,12 @@ public class PerfilFragment extends Fragment {
         Button btnCerrarSesion =
                 view.findViewById(R.id.btnCerrarSesionPerfil);
 
+        // Tienda de diamantes y marco del avatar.
+        view.findViewById(R.id.btnTiendaPerfil).setOnClickListener(v ->
+                Navigation.findNavController(v).navigate(R.id.tiendaFragment));
+
+        TiendaButi.mostrarMarco(getViewLifecycleOwner(), view.findViewById(R.id.imgMarcoPerfil));
+
         FirebaseUser usuario =
                 FirebaseAuth.getInstance().getCurrentUser();
 
@@ -159,7 +166,7 @@ public class PerfilFragment extends Fragment {
                 FirebaseAuth.getInstance().getCurrentUser();
 
         if (usuario == null) {
-            mostrarNombre("Usuario");
+            mostrarNombre(getString(R.string.t_usuario));
             mostrarIniciales();
             return;
         }
@@ -229,7 +236,7 @@ public class PerfilFragment extends Fragment {
 
                 ButiAviso.mostrar(
                         PerfilFragment.this,
-                        "No se pudieron cargar los datos del perfil.",
+                        getString(R.string.t_no_se_pudieron_cargar_los_datos_del_perf),
                         ButiAviso.Tipo.ERROR
                 );
 
@@ -246,7 +253,7 @@ public class PerfilFragment extends Fragment {
     private String nombreDesdeCorreo(String correo) {
 
         if (TextUtils.isEmpty(correo)) {
-            return "Usuario";
+            return getString(R.string.t_usuario);
         }
 
         int posicionArroba = correo.indexOf("@");
@@ -268,7 +275,7 @@ public class PerfilFragment extends Fragment {
         }
 
         if (TextUtils.isEmpty(nombre)) {
-            nombre = "Usuario";
+            nombre = getString(R.string.t_usuario);
         }
 
         txtNombrePerfil.setText(nombre);
@@ -314,7 +321,7 @@ public class PerfilFragment extends Fragment {
 
         ButiAviso.mostrar(
                 PerfilFragment.this,
-                "Guardando fotografía...",
+                getString(R.string.t_guardando_fotografia),
                 ButiAviso.Tipo.INFO
         );
 
@@ -328,7 +335,7 @@ public class PerfilFragment extends Fragment {
                         if (isAdded()) {
                             ButiAviso.mostrar(
                                     PerfilFragment.this,
-                                    "No se pudo procesar la fotografía.",
+                                    getString(R.string.t_no_se_pudo_procesar_la_fotografia),
                                     ButiAviso.Tipo.ERROR
                             );
                         }
@@ -349,13 +356,13 @@ public class PerfilFragment extends Fragment {
                         if (task.isSuccessful()) {
                             ButiAviso.mostrar(
                                     PerfilFragment.this,
-                                    "Fotografía guardada en Firebase.",
+                                    getString(R.string.t_fotografia_guardada_en_firebase),
                                     ButiAviso.Tipo.EXITO
                             );
                         } else {
                             ButiAviso.mostrar(
                                     PerfilFragment.this,
-                                    "No se pudo guardar. Revisa tu conexión y las reglas de Firebase.",
+                                    getString(R.string.t_no_se_pudo_guardar_revisa_tu_conexion_y),
                                     ButiAviso.Tipo.ERROR
                             );
                         }
@@ -552,10 +559,10 @@ public class PerfilFragment extends Fragment {
 
         // Mensaje personalizado de B'ÜTI (antes AlertDialog).
         new ButiDialogo(requireContext()).mostrarConfirmacion(
-                "Cerrar sesión",
-                "¿Seguro que quieres salir de tu cuenta?",
-                "Sí, cerrar sesión",
-                "Cancelar",
+                getString(R.string.t_cerrar_sesion),
+                getString(R.string.t_seguro_que_quieres_salir_de_tu_cuenta),
+                getString(R.string.t_si_cerrar_sesion),
+                getString(R.string.t_cancelar),
                 this::cerrarSesion,
                 null
         );

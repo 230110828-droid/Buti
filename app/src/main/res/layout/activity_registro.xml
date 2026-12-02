@@ -59,7 +59,7 @@
                     android:id="@+id/imgLogoRegistro"
                     android:layout_width="84dp"
                     android:layout_height="84dp"
-                    android:contentDescription="Logo de B'ÜTI"
+                    android:contentDescription="@string/comun_logo"
                     android:scaleType="fitCenter"
                     android:src="@drawable/principla_logo" />
 
@@ -70,7 +70,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
                     android:fontFamily="sans-serif-black"
-                    android:text="B'ÜTI"
+                    android:text="@string/app_nombre_buti"
                     android:textColor="@color/buti_titulo"
                     android:textSize="30sp"
                     android:textStyle="bold" />
@@ -81,7 +81,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-                    android:text="Crea tu cuenta"
+                    android:text="@string/reg_titulo"
                     android:textColor="@color/buti_titulo"
                     android:textSize="24sp"
                     android:textStyle="bold" />
@@ -108,7 +108,7 @@
                         android:layout_weight="1"
                         android:gravity="center"
                         android:paddingHorizontal="8dp"
-                        android:text="Empieza a aprender hñähñu"
+                        android:text="@string/reg_subtitulo"
                         android:textColor="@color/buti_texto_secundario"
                         android:textSize="15sp"
                         android:textStyle="bold" />
@@ -142,7 +142,7 @@
                         <TextView
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="Nombre completo"
+                            android:text="@string/reg_nombre"
                             android:textColor="@color/buti_texto"
                             android:textSize="13sp"
                             android:textStyle="bold" />
@@ -172,7 +172,7 @@
                                 android:layout_marginStart="12dp"
                                 android:layout_weight="1"
                                 android:background="@android:color/transparent"
-                                android:hint="Escribe tu nombre completo"
+                                android:hint="@string/reg_hint_nombre"
                                 android:inputType="textPersonName|textCapWords"
                                 android:maxLines="1"
                                 android:textColor="@color/buti_texto"
@@ -185,7 +185,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="15dp"
-                            android:text="Correo electrónico"
+                            android:text="@string/comun_correo"
                             android:textColor="@color/buti_texto"
                             android:textSize="13sp"
                             android:textStyle="bold" />
@@ -215,7 +215,7 @@
                                 android:layout_marginStart="12dp"
                                 android:layout_weight="1"
                                 android:background="@android:color/transparent"
-                                android:hint="Correo electrónico"
+                                android:hint="@string/comun_correo"
                                 android:inputType="textEmailAddress"
                                 android:maxLines="1"
                                 android:textColor="@color/buti_texto"
@@ -228,7 +228,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="15dp"
-                            android:text="Contraseña"
+                            android:text="@string/comun_contrasena"
                             android:textColor="@color/buti_texto"
                             android:textSize="13sp"
                             android:textStyle="bold" />
@@ -270,7 +270,7 @@
                                     android:layout_height="56dp"
                                     android:autofillHints="newPassword"
                                     android:background="@android:color/transparent"
-                                    android:hint="Crea una contraseña"
+                                    android:hint="@string/reg_hint_contrasena"
                                     android:inputType="textPassword"
                                     android:maxLines="1"
                                     android:paddingStart="10dp"
@@ -295,7 +295,7 @@
                                 android:id="@+id/txtNivelContrasena"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:text="Seguridad de la contraseña"
+                                android:text="@string/reg_seguridad"
                                 android:textColor="@color/buti_texto"
                                 android:textSize="13sp"
                                 android:textStyle="bold" />
@@ -320,7 +320,7 @@
                                 android:drawableStart="@drawable/ic_req_pendiente"
                                 android:drawablePadding="8dp"
                                 android:gravity="center_vertical"
-                                android:text="Mínimo 8 caracteres"
+                                android:text="@string/reg_req_8"
                                 android:textColor="@color/buti_texto_secundario"
                                 android:textSize="12sp" />
 
@@ -332,7 +332,7 @@
                                 android:drawableStart="@drawable/ic_req_pendiente"
                                 android:drawablePadding="8dp"
                                 android:gravity="center_vertical"
-                                android:text="Una letra mayúscula (A-Z)"
+                                android:text="@string/reg_req_mayus"
                                 android:textColor="@color/buti_texto_secundario"
                                 android:textSize="12sp" />
 
@@ -344,7 +344,7 @@
                                 android:drawableStart="@drawable/ic_req_pendiente"
                                 android:drawablePadding="8dp"
                                 android:gravity="center_vertical"
-                                android:text="Una letra minúscula (a-z)"
+                                android:text="@string/reg_req_minus"
                                 android:textColor="@color/buti_texto_secundario"
                                 android:textSize="12sp" />
 
@@ -356,7 +356,7 @@
                                 android:drawableStart="@drawable/ic_req_pendiente"
                                 android:drawablePadding="8dp"
                                 android:gravity="center_vertical"
-                                android:text="Un número (0-9)"
+                                android:text="@string/reg_req_numero"
                                 android:textColor="@color/buti_texto_secundario"
                                 android:textSize="12sp" />
 
@@ -368,7 +368,7 @@
                                 android:drawableStart="@drawable/ic_req_pendiente"
                                 android:drawablePadding="8dp"
                                 android:gravity="center_vertical"
-                                android:text="Un carácter especial (!@#$...)"
+                                android:text="@string/reg_req_especial"
                                 android:textColor="@color/buti_texto_secundario"
                                 android:textSize="12sp" />
                         </LinearLayout>
@@ -378,7 +378,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="15dp"
-                            android:text="Confirmar contraseña"
+                            android:text="@string/reg_confirmar"
                             android:textColor="@color/buti_texto"
                             android:textSize="13sp"
                             android:textStyle="bold" />
@@ -420,7 +420,7 @@
                                     android:layout_height="56dp"
                                     android:autofillHints="newPassword"
                                     android:background="@android:color/transparent"
-                                    android:hint="Repite tu contraseña"
+                                    android:hint="@string/reg_hint_confirmar"
                                     android:inputType="textPassword"
                                     android:maxLines="1"
                                     android:paddingStart="10dp"
@@ -439,7 +439,7 @@
                             android:layout_marginTop="14dp"
                             android:button="@drawable/ic_check_terminos"
                             android:paddingStart="12dp"
-                            android:text="Acepto los términos y condiciones"
+                            android:text="@string/reg_terminos"
                             android:textColor="@color/buti_texto"
                             android:textSize="13sp"
                             android:textStyle="bold" />
@@ -450,7 +450,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="56dp"
                             android:layout_marginTop="14dp"
-                            android:text="Crear cuenta"
+                            android:text="@string/reg_crear"
                             android:textAllCaps="false"
                             android:textColor="@color/buti_sobre_acento"
                             android:textSize="17sp"
@@ -471,7 +471,7 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="¿Ya tienes una cuenta?"
+                                android:text="@string/reg_ya_tienes"
                                 android:textColor="@color/buti_texto_secundario"
                                 android:textSize="13sp" />
 
@@ -483,7 +483,7 @@
                                 android:clickable="true"
                                 android:focusable="true"
                                 android:padding="5dp"
-                                android:text="Inicia sesión"
+                                android:text="@string/comun_inicia_sesion"
                                 android:textColor="@color/buti_resalte"
                                 android:textSize="13sp"
                                 android:textStyle="bold" />
@@ -499,7 +499,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
                     android:gravity="center"
-                    android:text="Tu lengua, tu cultura, tus raíces."
+                    android:text="@string/comun_lema"
                     android:textColor="@color/buti_titulo"
                     android:textSize="14sp"
                     android:textStyle="italic" />

@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Un lugar del podio: avatar, nombre, XP y el escalón. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_horizontal"
+    android:orientation="vertical">
+
+    <ImageView
+        android:id="@+id/imgMedallaLugar"
+        android:layout_width="34dp"
+        android:layout_height="34dp"
+        android:contentDescription="@null"
+        android:importantForAccessibility="no"
+        android:scaleType="fitCenter"
+        android:src="@drawable/ic_medalla_oro" />
+
+    <FrameLayout
+        android:layout_width="58dp"
+        android:layout_height="58dp"
+        android:layout_marginTop="2dp"
+        android:background="@drawable/bg_podio_avatar">
+
+        <ImageView
+            android:id="@+id/imgAvatarLugar"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@null"
+            android:importantForAccessibility="no"
+            android:padding="4dp"
+            android:scaleType="fitCenter"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/txtInicialesLugar"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:text="—"
+            android:textColor="@color/buti_titulo"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/txtNombreLugar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:ellipsize="end"
+        android:gravity="center"
+        android:maxLines="1"
+        android:text="—"
+        android:textColor="@color/buti_crema"
+        android:textSize="13sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/txtXpLugar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="0 XP"
+        android:textColor="@color/buti_dorado"
+        android:textSize="12sp"
+        android:textStyle="bold" />
+
+    <!-- Escalón: su altura cambia según el lugar -->
+    <TextView
+        android:id="@+id/escalonLugar"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:layout_marginTop="6dp"
+        android:background="@drawable/bg_practicar_tarjeta"
+        android:gravity="center"
+        android:text="1"
+        android:textColor="@color/buti_titulo"
+        android:textSize="22sp"
+        android:textStyle="bold" />
+
+</LinearLayout>

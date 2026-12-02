@@ -47,7 +47,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="7dp"
                         android:letterSpacing="0.12"
-                        android:text="ZONA DE DIVERSIÓN"
+                        android:text="@string/t_zona_de_diversion"
                         android:textColor="@color/buti_resalte"
                         android:textSize="11sp"
                         android:textStyle="bold" />
@@ -58,7 +58,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-                    android:text="¡Vamos a jugar!"
+                    android:text="@string/t_vamos_a_jugar"
                     android:textColor="@color/buti_titulo"
                     android:textSize="28sp"
                     android:textStyle="bold" />
@@ -67,7 +67,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="3dp"
-                    android:text="Diviértete explorando y superando retos."
+                    android:text="@string/t_diviertete_explorando_y_superando_retos"
                     android:textColor="@color/buti_texto_secundario"
                     android:textSize="13sp" />
 
@@ -76,7 +76,7 @@
             <ImageView
                 android:layout_width="78dp"
                 android:layout_height="78dp"
-                android:contentDescription="Colibrí de B'ÜTI"
+                android:contentDescription="@string/t_colibri_de_b_uti"
                 android:scaleType="fitCenter"
                 android:src="@drawable/ic_colibri_feliz" />
 
@@ -107,7 +107,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:letterSpacing="0.1"
-                    android:text="TU MOMENTO DE DIVERSIÓN"
+                    android:text="@string/t_tu_momento_de_diversion"
                     android:textColor="@color/buti_dorado"
                     android:textSize="10sp"
                     android:textStyle="bold" />
@@ -116,7 +116,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="6dp"
-                    android:text="Descubre, juega y disfruta"
+                    android:text="@string/t_descubre_juega_y_disfruta"
                     android:textColor="@color/buti_crema"
                     android:textSize="20sp"
                     android:textStyle="bold" />
@@ -131,7 +131,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
-                    android:text="¡Elige tu próximo desafío!"
+                    android:text="@string/t_elige_tu_proximo_desafio"
                     android:textColor="#F5DCCB"
                     android:textSize="13sp" />
 
@@ -169,7 +169,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Elige un juego"
+                    android:text="@string/t_elige_un_juego"
                     android:textColor="@color/buti_titulo"
                     android:textSize="21sp"
                     android:textStyle="bold" />
@@ -178,7 +178,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="Pequeños retos para pasarla bien."
+                    android:text="@string/t_pequenos_retos_para_pasarla_bien"
                     android:textColor="@color/buti_texto_secundario"
                     android:textSize="12sp" />
 
@@ -244,7 +244,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="10dp"
                         android:gravity="center"
-                        android:text="Memorama"
+                        android:text="@string/t_memorama_2"
                         android:textColor="@color/buti_titulo"
                         android:textSize="17sp"
                         android:textStyle="bold" />
@@ -254,7 +254,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="3dp"
                         android:gravity="center"
-                        android:text="Encuentra las parejas"
+                        android:text="@string/t_encuentra_las_parejas"
                         android:textColor="@color/buti_texto_secundario"
                         android:textSize="11sp" />
 
@@ -271,7 +271,7 @@
                         android:paddingTop="4dp"
                         android:paddingEnd="6dp"
                         android:paddingBottom="4dp"
-                        android:text="JUGAR"
+                        android:text="@string/t_jugar"
                         android:textColor="@color/nivel_naranja"
                         android:textSize="11sp"
                         android:textStyle="bold" />
@@ -331,7 +331,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="10dp"
                         android:gravity="center"
-                        android:text="Rompecabezas"
+                        android:text="@string/t_rompecabezas_2"
                         android:textColor="@color/buti_titulo"
                         android:textSize="16sp"
                         android:textStyle="bold" />
@@ -341,7 +341,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="3dp"
                         android:gravity="center"
-                        android:text="Arma las ilustraciones"
+                        android:text="@string/t_arma_las_ilustraciones"
                         android:textColor="@color/buti_texto_secundario"
                         android:textSize="11sp" />
 
@@ -358,7 +358,7 @@
                         android:paddingTop="4dp"
                         android:paddingEnd="6dp"
                         android:paddingBottom="4dp"
-                        android:text="JUGAR"
+                        android:text="@string/t_jugar"
                         android:textColor="@color/nivel_verde"
                         android:textSize="11sp"
                         android:textStyle="bold" />
@@ -427,7 +427,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="10dp"
                         android:gravity="center"
-                        android:text="Atrapa la palabra"
+                        android:text="@string/t_atrapa_la_palabra"
                         android:textColor="@color/buti_titulo"
                         android:textSize="15sp"
                         android:textStyle="bold" />
@@ -437,7 +437,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="3dp"
                         android:gravity="center"
-                        android:text="Pon a prueba tus reflejos"
+                        android:text="@string/t_pon_a_prueba_tus_reflejos"
                         android:textColor="@color/buti_texto_secundario"
                         android:textSize="11sp" />
 
@@ -454,7 +454,7 @@
                         android:paddingTop="4dp"
                         android:paddingEnd="6dp"
                         android:paddingBottom="4dp"
-                        android:text="JUGAR"
+                        android:text="@string/t_jugar"
                         android:textColor="@color/nivel_rosa"
                         android:textSize="11sp"
                         android:textStyle="bold" />
@@ -514,7 +514,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="10dp"
                         android:gravity="center"
-                        android:text="Encuentra diferencias"
+                        android:text="@string/t_encuentra_diferencias"
                         android:textColor="@color/buti_titulo"
                         android:textSize="14sp"
                         android:textStyle="bold" />
@@ -524,7 +524,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="3dp"
                         android:gravity="center"
-                        android:text="Observa con atención"
+                        android:text="@string/t_observa_con_atencion"
                         android:textColor="@color/buti_texto_secundario"
                         android:textSize="11sp" />
 
@@ -541,7 +541,7 @@
                         android:paddingTop="4dp"
                         android:paddingEnd="6dp"
                         android:paddingBottom="4dp"
-                        android:text="JUGAR"
+                        android:text="@string/t_jugar"
                         android:textColor="@color/nivel_azul"
                         android:textSize="11sp"
                         android:textStyle="bold" />
@@ -551,6 +551,282 @@
             </com.google.android.material.card.MaterialCardView>
 
         </LinearLayout>
+
+        <!-- Tercera fila: juegos nuevos -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:orientation="horizontal">
+
+            <!-- CONTRA RELOJ -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardContraReloj"
+                android:layout_width="0dp"
+                android:layout_height="196dp"
+                android:layout_weight="1"
+                android:layout_marginEnd="6dp"
+                android:clickable="true"
+                android:focusable="true"
+                app:cardBackgroundColor="@color/buti_superficie"
+                app:cardCornerRadius="22dp"
+                app:cardElevation="3dp"
+                app:rippleColor="@color/nivel_rosa"
+                app:strokeColor="@color/nivel_rosa"
+                app:strokeWidth="1.5dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:padding="12dp">
+
+                    <FrameLayout
+                        android:layout_width="80dp"
+                        android:layout_height="80dp">
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:alpha="0.16"
+                            android:background="@drawable/bg_punto_categoria"
+                            android:backgroundTint="@color/nivel_rosa" />
+
+                        <!-- Tu icono en punto de cruz (si existe, el código lo pone) -->
+                        <ImageView
+                            android:id="@+id/imgJuegoContraReloj"
+                            android:layout_width="68dp"
+                            android:layout_height="68dp"
+                            android:layout_gravity="center"
+                            android:importantForAccessibility="no"
+                            android:scaleType="fitCenter"
+                            android:src="@drawable/ic_reloj" />
+
+                    </FrameLayout>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:gravity="center"
+                        android:text="@string/t_contra_reloj"
+                        android:textColor="@color/buti_titulo"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="3dp"
+                        android:gravity="center"
+                        android:text="@string/t_60_s_vidas_y_combos"
+                        android:textColor="@color/buti_texto_secundario"
+                        android:textSize="11sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="9dp"
+                        android:background="@drawable/bg_practicar_etiqueta"
+                        android:drawableEnd="@drawable/ic_flecha_mini"
+                        android:drawableTint="@color/nivel_rosa"
+                        android:gravity="center_vertical"
+                        android:letterSpacing="0.08"
+                        android:paddingStart="12dp"
+                        android:paddingTop="4dp"
+                        android:paddingEnd="6dp"
+                        android:paddingBottom="4dp"
+                        android:text="@string/t_jugar"
+                        android:textColor="@color/nivel_rosa"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- SOPA DE LETRAS -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardSopaLetras"
+                android:layout_width="0dp"
+                android:layout_height="196dp"
+                android:layout_weight="1"
+                android:layout_marginStart="6dp"
+                android:clickable="true"
+                android:focusable="true"
+                app:cardBackgroundColor="@color/buti_superficie"
+                app:cardCornerRadius="22dp"
+                app:cardElevation="3dp"
+                app:rippleColor="@color/nivel_verde"
+                app:strokeColor="@color/nivel_verde"
+                app:strokeWidth="1.5dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:padding="12dp">
+
+                    <FrameLayout
+                        android:layout_width="80dp"
+                        android:layout_height="80dp">
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:alpha="0.16"
+                            android:background="@drawable/bg_punto_categoria"
+                            android:backgroundTint="@color/nivel_verde" />
+
+                        <!-- Tu icono en punto de cruz (si existe, el código lo pone) -->
+                        <ImageView
+                            android:id="@+id/imgJuegoSopa"
+                            android:layout_width="68dp"
+                            android:layout_height="68dp"
+                            android:layout_gravity="center"
+                            android:importantForAccessibility="no"
+                            android:scaleType="fitCenter"
+                            android:src="@drawable/ic_libro2" />
+
+                    </FrameLayout>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:gravity="center"
+                        android:text="@string/t_sopa_de_letras"
+                        android:textColor="@color/buti_titulo"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="3dp"
+                        android:gravity="center"
+                        android:text="@string/t_palabras_en_hnahnu"
+                        android:textColor="@color/buti_texto_secundario"
+                        android:textSize="11sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="9dp"
+                        android:background="@drawable/bg_practicar_etiqueta"
+                        android:drawableEnd="@drawable/ic_flecha_mini"
+                        android:drawableTint="@color/nivel_verde"
+                        android:gravity="center_vertical"
+                        android:letterSpacing="0.08"
+                        android:paddingStart="12dp"
+                        android:paddingTop="4dp"
+                        android:paddingEnd="6dp"
+                        android:paddingBottom="4dp"
+                        android:text="@string/t_jugar"
+                        android:textColor="@color/nivel_verde"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+        </LinearLayout>
+
+        <!-- DUELO CON CÓDIGO (PvP) -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardDuelo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:clickable="true"
+            android:focusable="true"
+            app:cardBackgroundColor="@color/buti_superficie"
+            app:cardCornerRadius="22dp"
+            app:cardElevation="3dp"
+            app:rippleColor="@color/buti_dorado"
+            app:strokeColor="@color/buti_dorado"
+            app:strokeWidth="1.5dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="14dp">
+
+                <FrameLayout
+                    android:layout_width="76dp"
+                    android:layout_height="76dp">
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:alpha="0.16"
+                        android:background="@drawable/bg_punto_categoria"
+                        android:backgroundTint="@color/buti_dorado" />
+
+                    <!-- Tu icono en punto de cruz (si existe, el código lo pone) -->
+                    <ImageView
+                        android:id="@+id/imgJuegoDuelo"
+                        android:layout_width="62dp"
+                        android:layout_height="62dp"
+                        android:layout_gravity="center"
+                        android:importantForAccessibility="no"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/ic_trofeo" />
+                </FrameLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="14dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_practicar_etiqueta"
+                        android:paddingStart="8dp"
+                        android:paddingTop="2dp"
+                        android:paddingEnd="8dp"
+                        android:paddingBottom="2dp"
+                        android:text="@string/t_nuevo_2_jugadores"
+                        android:textColor="@color/buti_resalte"
+                        android:textSize="10sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:text="@string/t_duelo_con_un_amigo"
+                        android:textColor="@color/buti_titulo"
+                        android:textSize="17sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="@string/t_crea_una_sala_y_compartele_el_codigo"
+                        android:textColor="@color/buti_texto_secundario"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <ImageView
+                    android:layout_width="28dp"
+                    android:layout_height="28dp"
+                    android:background="@drawable/bg_practicar_etiqueta"
+                    android:importantForAccessibility="no"
+                    android:padding="7dp"
+                    android:src="@drawable/ic_flecha_mini"
+                    app:tint="@color/buti_dorado" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
 
         <!-- Pie decorativo -->
         <LinearLayout
@@ -572,7 +848,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="8dp"
                 android:layout_marginEnd="8dp"
-                android:text="B'ÜTI · Diversión con identidad"
+                android:text="@string/t_b_uti_diversion_con_identidad"
                 android:textColor="@color/buti_resalte"
                 android:textSize="12sp"
                 android:textStyle="bold" />

@@ -25,7 +25,7 @@
             android:layout_width="44dp"
             android:layout_height="44dp"
             android:background="@drawable/bg_boton_volver"
-            android:contentDescription="Regresar"
+            android:contentDescription="@string/t_regresar"
             android:padding="11dp"
             android:scaleType="fitCenter"
             android:src="@drawable/ic_flecha_atras" />
@@ -58,7 +58,7 @@
                     android:layout_marginStart="7dp"
                     android:layout_marginEnd="7dp"
                     android:letterSpacing="0.1"
-                    android:text="NUESTRA LENGUA, NUESTRAS RAÍCES"
+                    android:text="@string/t_nuestra_lengua_nuestras_raices_2"
                     android:textColor="@color/buti_dorado"
                     android:textSize="10sp"
                     android:textStyle="bold" />
@@ -89,7 +89,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:fontFamily="sans-serif"
-                        android:text="Saludos"
+                        android:text="@string/cat_saludos"
                         android:textColor="@color/buti_crema"
                         android:textSize="30sp"
                         android:textStyle="bold" />
@@ -100,7 +100,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="6dp"
                         android:lineSpacingExtra="3dp"
-                        android:text="Cada palabra guarda una parte de nuestra historia."
+                        android:text="@string/t_cada_palabra_guarda_una_parte_de_nuestra"
                         android:textColor="#F5DCCB"
                         android:textSize="14sp" />
 
@@ -112,7 +112,7 @@
                     android:layout_height="78dp"
                     android:layout_marginStart="10dp"
                     android:background="@drawable/bg_icono_reto"
-                    android:contentDescription="Ilustración de categoría"
+                    android:contentDescription="@string/t_ilustracion_de_categoria"
                     android:padding="10dp"
                     android:scaleType="fitCenter"
                     android:src="@drawable/ic_rombo7" />
@@ -130,7 +130,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
                 android:letterSpacing="0.08"
-                android:text="APRENDE  ·  ESCUCHA  ·  COMPARTE"
+                android:text="@string/t_aprende_escucha_comparte"
                 android:textColor="@color/buti_dorado"
                 android:textSize="11sp"
                 android:textStyle="bold" />
@@ -155,7 +155,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="10dp"
                 android:layout_weight="1"
-                android:text="Explora las palabras"
+                android:text="@string/t_explora_las_palabras"
                 android:textColor="@color/buti_titulo"
                 android:textSize="19sp"
                 android:textStyle="bold" />
@@ -170,7 +170,7 @@
                 android:paddingTop="6dp"
                 android:paddingEnd="12dp"
                 android:paddingBottom="6dp"
-                android:text="0 PALABRAS"
+                android:text="@string/t_0_palabras"
                 android:textColor="@color/buti_sobre_acento"
                 android:textSize="11sp"
                 android:textStyle="bold" />
@@ -192,7 +192,7 @@
             <ImageView
                 android:layout_width="30dp"
                 android:layout_height="30dp"
-                android:contentDescription="Buscar palabras"
+                android:contentDescription="@string/t_buscar_palabras"
                 android:scaleType="fitCenter"
                 android:src="@drawable/ic_buscar_bordado" />
 
@@ -203,7 +203,7 @@
                 android:layout_marginStart="10dp"
                 android:layout_weight="1"
                 android:background="@android:color/transparent"
-                android:hint="¿Qué palabra quieres descubrir?"
+                android:hint="@string/t_que_palabra_quieres_descubrir"
                 android:inputType="text"
                 android:padding="0dp"
                 android:singleLine="true"
@@ -232,7 +232,7 @@
             <ImageView
                 android:layout_width="28dp"
                 android:layout_height="28dp"
-                android:contentDescription="Favoritos"
+                android:contentDescription="@string/t_favoritos"
                 android:scaleType="fitCenter"
                 android:src="@drawable/ic_favorito_bordado" />
 
@@ -241,7 +241,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="8dp"
-                android:text="Mis palabras favoritas"
+                android:text="@string/t_mis_palabras_favoritas"
                 android:textColor="@color/buti_titulo"
                 android:textSize="13sp"
                 android:textStyle="bold" />
@@ -268,7 +268,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="8dp"
                 android:layout_marginEnd="8dp"
-                android:text="Una palabra nueva es una historia por descubrir"
+                android:text="@string/t_una_palabra_nueva_es_una_historia_por_de"
                 android:textColor="@color/buti_resalte"
                 android:textSize="12sp"
                 android:textStyle="italic" />

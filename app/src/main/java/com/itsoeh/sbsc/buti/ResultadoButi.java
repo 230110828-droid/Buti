@@ -103,15 +103,14 @@ public final class ResultadoButi {
         Window ventana = dialog.getWindow();
         if (ventana != null) {
             ventana.setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
-            ventana.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            ventana.setLayout(PantallaButi.anchoDialogo(context), ViewGroup.LayoutParams.WRAP_CONTENT);
             ventana.setDimAmount(0.72f);
         }
 
         resultado.animar(datos);
 
-        LectorVoz.hablar(context, datos.titulo + ". " + datos.mensaje
-                + ". Respuestas correctas: " + datos.correctas + " de " + datos.total
-                + ". Puntos: " + datos.puntos);
+        LectorVoz.hablar(context, context.getString(R.string.res_lector,
+                datos.titulo, datos.mensaje, datos.correctas, datos.total, datos.puntos));
 
         return resultado;
     }
@@ -150,7 +149,7 @@ public final class ResultadoButi {
         ((TextView) dialog.findViewById(R.id.txtTituloResultadoFinal)).setText(datos.titulo);
 
         TextView mensaje = dialog.findViewById(R.id.txtMensajeResultadoFinal);
-        mensaje.setText(datos.mensaje);
+        mensaje.setText(TextoConIconos.aplicar(context, datos.mensaje, mensaje.getTextSize()));
         mensaje.setVisibility(datos.mensaje == null || datos.mensaje.isEmpty() ? View.GONE : View.VISIBLE);
 
         ((TextView) dialog.findViewById(R.id.txtCorrectasResultadoFinal))

@@ -50,7 +50,7 @@
                     android:layout_marginStart="7dp"
                     android:layout_marginEnd="7dp"
                     android:letterSpacing="0.14"
-                    android:text="MI PERFIL"
+                    android:text="@string/t_mi_perfil"
                     android:textColor="@color/buti_dorado"
                     android:textSize="11sp"
                     android:textStyle="bold" />
@@ -78,7 +78,7 @@
                     android:background="@drawable/bg_avatar_crema"
                     android:clickable="true"
                     android:clipToOutline="true"
-                    android:contentDescription="Elegir avatar o fotografía de perfil"
+                    android:contentDescription="@string/t_elegir_avatar_o_fotografia_de_perfil"
                     android:elevation="3dp"
                     android:focusable="true">
 
@@ -86,7 +86,7 @@
                         android:id="@+id/imgFotoPerfil"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
-                        android:contentDescription="Fotografía de perfil"
+                        android:contentDescription="@string/t_fotografia_de_perfil"
                         android:scaleType="centerCrop"
                         android:visibility="gone" />
 
@@ -101,6 +101,16 @@
                         android:textStyle="bold" />
 
                 </FrameLayout>
+
+                <!-- Marco comprado en la tienda (encima del avatar) -->
+                <ImageView
+                    android:id="@+id/imgMarcoPerfil"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:elevation="4dp"
+                    android:importantForAccessibility="no"
+                    android:scaleType="fitCenter"
+                    android:visibility="gone" />
 
                 <!-- Insignia decorativa (el toque lo recibe el avatar) -->
                 <ImageView
@@ -132,7 +142,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
-                android:text="Toca tu foto para elegir un avatar"
+                android:text="@string/t_toca_tu_foto_para_elegir_un_avatar"
                 android:textColor="#F5DCCB"
                 android:textSize="12sp" />
 
@@ -169,7 +179,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Hola, aprendiz"
+                    android:text="@string/ini_hola_aprendiz"
                     android:textColor="@color/buti_titulo"
                     android:textSize="22sp"
                     android:textStyle="bold" />
@@ -178,7 +188,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="¡Qué bueno verte de nuevo!"
+                    android:text="@string/ini_que_bueno"
                     android:textColor="@color/buti_resalte"
                     android:textSize="14sp"
                     android:textStyle="bold" />
@@ -210,7 +220,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="10dp"
                     android:letterSpacing="0.08"
-                    android:text="MI CUENTA"
+                    android:text="@string/t_mi_cuenta"
                     android:textColor="@color/buti_titulo"
                     android:textSize="13sp"
                     android:textStyle="bold" />
@@ -233,7 +243,7 @@
                     android:insetBottom="0dp"
                     android:paddingStart="78dp"
                     android:paddingEnd="56dp"
-                    android:text="Editar perfil"
+                    android:text="@string/t_editar_perfil"
                     android:textAlignment="viewStart"
                     android:textAllCaps="false"
                     android:textColor="@color/buti_titulo"
@@ -287,7 +297,7 @@
                     android:insetBottom="0dp"
                     android:paddingStart="78dp"
                     android:paddingEnd="56dp"
-                    android:text="Cambiar contraseña"
+                    android:text="@string/t_cambiar_contrasena"
                     android:textAlignment="viewStart"
                     android:textAllCaps="false"
                     android:textColor="@color/buti_titulo"
@@ -325,6 +335,60 @@
                     app:tint="@color/nivel_naranja" />
             </FrameLayout>
 
+            <!-- Tienda de diamantes -->
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="70dp"
+                android:layout_marginBottom="10dp">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnTiendaPerfil"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="start|center_vertical"
+                    android:stateListAnimator="@null"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:paddingStart="78dp"
+                    android:paddingEnd="56dp"
+                    android:text="@string/t_tienda_de_diamantes"
+                    android:textAlignment="viewStart"
+                    android:textAllCaps="false"
+                    android:textColor="@color/buti_titulo"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    app:backgroundTint="@color/buti_superficie"
+                    app:cornerRadius="22dp"
+                    app:rippleColor="@color/nivel_rosa"
+                    app:strokeColor="@color/buti_borde"
+                    app:strokeWidth="1dp" />
+
+                <!-- Iconos decorativos: no reciben toques, el botón de abajo sí -->
+                <ImageView
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:layout_gravity="start|center_vertical"
+                    android:layout_marginStart="12dp"
+                    android:background="@drawable/bg_icono_perfil_rosa"
+                    android:elevation="1dp"
+                    android:importantForAccessibility="no"
+                    android:padding="9dp"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/ic_diamante" />
+
+                <ImageView
+                    android:layout_width="30dp"
+                    android:layout_height="30dp"
+                    android:layout_gravity="end|center_vertical"
+                    android:layout_marginEnd="16dp"
+                    android:background="@drawable/bg_practicar_etiqueta"
+                    android:elevation="1dp"
+                    android:importantForAccessibility="no"
+                    android:padding="8dp"
+                    android:src="@drawable/ic_flecha_mini"
+                    app:tint="@color/nivel_rosa" />
+            </FrameLayout>
+
             <!-- Configuración -->
             <FrameLayout
                 android:layout_width="match_parent"
@@ -341,7 +405,7 @@
                     android:insetBottom="0dp"
                     android:paddingStart="78dp"
                     android:paddingEnd="56dp"
-                    android:text="Configuración"
+                    android:text="@string/t_configuracion"
                     android:textAlignment="viewStart"
                     android:textAllCaps="false"
                     android:textColor="@color/buti_titulo"
@@ -400,7 +464,7 @@
                     android:insetBottom="0dp"
                     android:paddingStart="78dp"
                     android:paddingEnd="56dp"
-                    android:text="Cerrar sesión"
+                    android:text="@string/t_cerrar_sesion"
                     android:textAlignment="viewStart"
                     android:textAllCaps="false"
                     android:textColor="@color/nivel_rosa"
@@ -459,7 +523,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="8dp"
                 android:layout_marginEnd="8dp"
-                android:text="B'ÜTI · Nuestra lengua, nuestras raíces"
+                android:text="@string/t_b_uti_nuestra_lengua_nuestras_raices"
                 android:textColor="@color/buti_resalte"
                 android:textSize="12sp"
                 android:textStyle="italic" />

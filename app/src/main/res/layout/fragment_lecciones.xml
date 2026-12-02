@@ -35,7 +35,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Tu camino hñähñu"
+                    android:text="@string/t_tu_camino_hnahnu"
                     android:textColor="@color/buti_crema"
                     android:textSize="24sp"
                     android:textStyle="bold" />
@@ -44,7 +44,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-                    android:text="11 niveles de lengua y cultura"
+                    android:text="@string/t_11_niveles_de_lengua_y_cultura"
                     android:textColor="@color/buti_crema_oscuro"
                     android:textSize="13sp" />
             </LinearLayout>
@@ -116,7 +116,7 @@
                             android:layout_width="66dp"
                             android:layout_height="66dp"
                             android:layout_gravity="center"
-                            android:contentDescription="Saludos"
+                            android:contentDescription="@string/cat_saludos"
                             android:scaleType="centerInside"
                             android:src="@drawable/img_cat_saludos" />
                     </com.google.android.material.card.MaterialCardView>
@@ -156,7 +156,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:letterSpacing="0.1"
-                            android:text="NIVEL 1"
+                            android:text="@string/t_nivel_1"
                             android:textColor="@color/nivel_rosa"
                             android:textSize="11sp"
                             android:textStyle="bold" />
@@ -164,7 +164,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Saludos"
+                            android:text="@string/cat_saludos"
                             android:textColor="@color/buti_texto"
                             android:textSize="16sp"
                             android:textStyle="bold" />
@@ -223,7 +223,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:letterSpacing="0.1"
-                            android:text="NIVEL 2"
+                            android:text="@string/t_nivel_2"
                             android:textColor="@color/nivel_naranja"
                             android:textSize="11sp"
                             android:textStyle="bold" />
@@ -231,7 +231,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Números"
+                            android:text="@string/cat_numeros"
                             android:textColor="@color/buti_texto"
                             android:textSize="16sp"
                             android:textStyle="bold" />
@@ -258,7 +258,7 @@
                             android:layout_width="66dp"
                             android:layout_height="66dp"
                             android:layout_gravity="center"
-                            android:contentDescription="Números"
+                            android:contentDescription="@string/cat_numeros"
                             android:scaleType="centerInside"
                             android:src="@drawable/img_cat_numeros" />
                     </com.google.android.material.card.MaterialCardView>
@@ -340,7 +340,7 @@
                             android:layout_width="66dp"
                             android:layout_height="66dp"
                             android:layout_gravity="center"
-                            android:contentDescription="Colores"
+                            android:contentDescription="@string/cat_colores"
                             android:scaleType="centerInside"
                             android:src="@drawable/img_cat_colores" />
                     </com.google.android.material.card.MaterialCardView>
@@ -380,7 +380,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:letterSpacing="0.1"
-                            android:text="NIVEL 3"
+                            android:text="@string/t_nivel_3"
                             android:textColor="@color/nivel_verde"
                             android:textSize="11sp"
                             android:textStyle="bold" />
@@ -388,7 +388,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Colores"
+                            android:text="@string/cat_colores"
                             android:textColor="@color/buti_texto"
                             android:textSize="16sp"
                             android:textStyle="bold" />
@@ -447,7 +447,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:letterSpacing="0.1"
-                            android:text="NIVEL 4"
+                            android:text="@string/t_nivel_4"
                             android:textColor="@color/nivel_azul"
                             android:textSize="11sp"
                             android:textStyle="bold" />
@@ -455,7 +455,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Animales"
+                            android:text="@string/cat_animales"
                             android:textColor="@color/buti_texto"
                             android:textSize="16sp"
                             android:textStyle="bold" />
@@ -482,7 +482,7 @@
                             android:layout_width="66dp"
                             android:layout_height="66dp"
                             android:layout_gravity="center"
-                            android:contentDescription="Animales"
+                            android:contentDescription="@string/cat_animales"
                             android:scaleType="centerInside"
                             android:src="@drawable/img_cat_animales" />
                     </com.google.android.material.card.MaterialCardView>
@@ -564,7 +564,7 @@
                             android:layout_width="66dp"
                             android:layout_height="66dp"
                             android:layout_gravity="center"
-                            android:contentDescription="Plantas"
+                            android:contentDescription="@string/cat_plantas"
                             android:scaleType="centerInside"
                             android:src="@drawable/img_cat_plantas" />
                     </com.google.android.material.card.MaterialCardView>
@@ -604,7 +604,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:letterSpacing="0.1"
-                            android:text="NIVEL 5"
+                            android:text="@string/t_nivel_5"
                             android:textColor="@color/nivel_siena"
                             android:textSize="11sp"
                             android:textStyle="bold" />
@@ -612,7 +612,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Plantas"
+                            android:text="@string/cat_plantas"
                             android:textColor="@color/buti_texto"
                             android:textSize="16sp"
                             android:textStyle="bold" />
@@ -671,7 +671,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:letterSpacing="0.1"
-                            android:text="NIVEL 6"
+                            android:text="@string/t_nivel_6"
                             android:textColor="@color/nivel_vino"
                             android:textSize="11sp"
                             android:textStyle="bold" />
@@ -679,7 +679,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Objetos"
+                            android:text="@string/cat_objetos"
                             android:textColor="@color/buti_texto"
                             android:textSize="16sp"
                             android:textStyle="bold" />
@@ -706,7 +706,7 @@
                             android:layout_width="66dp"
                             android:layout_height="66dp"
                             android:layout_gravity="center"
-                            android:contentDescription="Objetos"
+                            android:contentDescription="@string/cat_objetos"
                             android:scaleType="centerInside"
                             android:src="@drawable/img_cat_objetos" />
                     </com.google.android.material.card.MaterialCardView>
@@ -788,7 +788,7 @@
                             android:layout_width="66dp"
                             android:layout_height="66dp"
                             android:layout_gravity="center"
-                            android:contentDescription="Cuerpo"
+                            android:contentDescription="@string/cat_cuerpo"
                             android:scaleType="centerInside"
                             android:src="@drawable/img_cat_cuerpo" />
                     </com.google.android.material.card.MaterialCardView>
@@ -828,7 +828,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:letterSpacing="0.1"
-                            android:text="NIVEL 7"
+                            android:text="@string/t_nivel_7"
                             android:textColor="@color/nivel_rosa"
                             android:textSize="11sp"
                             android:textStyle="bold" />
@@ -836,7 +836,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Cuerpo"
+                            android:text="@string/cat_cuerpo"
                             android:textColor="@color/buti_texto"
                             android:textSize="16sp"
                             android:textStyle="bold" />
@@ -895,7 +895,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:letterSpacing="0.1"
-                            android:text="NIVEL 8"
+                            android:text="@string/t_nivel_8"
                             android:textColor="@color/nivel_naranja"
                             android:textSize="11sp"
                             android:textStyle="bold" />
@@ -903,7 +903,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Comida"
+                            android:text="@string/cat_comida"
                             android:textColor="@color/buti_texto"
                             android:textSize="16sp"
                             android:textStyle="bold" />
@@ -930,7 +930,7 @@
                             android:layout_width="66dp"
                             android:layout_height="66dp"
                             android:layout_gravity="center"
-                            android:contentDescription="Comida"
+                            android:contentDescription="@string/cat_comida"
                             android:scaleType="centerInside"
                             android:src="@drawable/img_cat_comida" />
                     </com.google.android.material.card.MaterialCardView>
@@ -1012,7 +1012,7 @@
                             android:layout_width="66dp"
                             android:layout_height="66dp"
                             android:layout_gravity="center"
-                            android:contentDescription="Tiempo y celebraciones"
+                            android:contentDescription="@string/t_tiempo_y_celebraciones"
                             android:scaleType="centerInside"
                             android:src="@drawable/img_cat_tiempo" />
                     </com.google.android.material.card.MaterialCardView>
@@ -1052,7 +1052,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:letterSpacing="0.1"
-                            android:text="NIVEL 9"
+                            android:text="@string/t_nivel_9"
                             android:textColor="@color/nivel_verde"
                             android:textSize="11sp"
                             android:textStyle="bold" />
@@ -1060,7 +1060,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Tiempo y celebraciones"
+                            android:text="@string/t_tiempo_y_celebraciones"
                             android:textColor="@color/buti_texto"
                             android:textSize="16sp"
                             android:textStyle="bold" />
@@ -1119,7 +1119,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:letterSpacing="0.1"
-                            android:text="NIVEL 10"
+                            android:text="@string/t_nivel_10"
                             android:textColor="@color/nivel_azul"
                             android:textSize="11sp"
                             android:textStyle="bold" />
@@ -1127,7 +1127,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Naturaleza"
+                            android:text="@string/cat_naturaleza"
                             android:textColor="@color/buti_texto"
                             android:textSize="16sp"
                             android:textStyle="bold" />
@@ -1154,7 +1154,7 @@
                             android:layout_width="66dp"
                             android:layout_height="66dp"
                             android:layout_gravity="center"
-                            android:contentDescription="Naturaleza"
+                            android:contentDescription="@string/cat_naturaleza"
                             android:scaleType="centerInside"
                             android:src="@drawable/img_cat_naturaleza" />
                     </com.google.android.material.card.MaterialCardView>
@@ -1236,7 +1236,7 @@
                             android:layout_width="66dp"
                             android:layout_height="66dp"
                             android:layout_gravity="center"
-                            android:contentDescription="Lugares"
+                            android:contentDescription="@string/cat_lugares"
                             android:scaleType="centerInside"
                             android:src="@drawable/img_cat_lugares" />
                     </com.google.android.material.card.MaterialCardView>
@@ -1276,7 +1276,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:letterSpacing="0.1"
-                            android:text="NIVEL 11"
+                            android:text="@string/t_nivel_11"
                             android:textColor="@color/nivel_siena"
                             android:textSize="11sp"
                             android:textStyle="bold" />
@@ -1284,7 +1284,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Lugares"
+                            android:text="@string/cat_lugares"
                             android:textColor="@color/buti_texto"
                             android:textSize="16sp"
                             android:textStyle="bold" />
@@ -1298,7 +1298,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="26dp"
             android:gravity="center"
-            android:text="Cada palabra cuenta. ¡Sigue avanzando!"
+            android:text="@string/t_cada_palabra_cuenta_sigue_avanzando"
             android:textColor="@color/buti_resalte"
             android:textSize="14sp"
             android:textStyle="italic" />
